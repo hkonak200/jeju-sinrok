@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주신록(神錄) 중간평가 발표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2421;--paper:#F6F3EC;--teal:#1F6F78;--tealL:#E3EFEE;--tang:#E0761C;--tangL:#FCE3CC;--gray:#6B6F6A;--line:#D9D2C3;--purple:#5B4A8A;--red:#D0342C;--brown:#9A4A08}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2A2E2B;overflow:hidden}
+body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink)}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.s{position:absolute;inset:0;background:var(--paper);padding:90px 120px 80px;display:none;flex-direction:column;overflow:hidden}
+.s.on{display:flex}
+.s.dark{background:var(--ink);color:#fff}
+.s.teal{background:var(--teal);color:#fff}
+.kick{font-size:26px;font-weight:700;color:var(--tang);letter-spacing:.02em;margin-bottom:14px}
+h1,h2{font-family:'Gowun Batang',Georgia,serif;font-weight:700;line-height:1.25}
+h1{font-size:110px}
+h2{font-size:64px;margin-bottom:40px}
+.lead{font-size:34px;line-height:1.6;color:var(--gray)}
+.dark .lead,.teal .lead{color:#D8D4CC}
+p,li,td,th{font-size:28px;line-height:1.6}
+.small{font-size:22px;color:var(--gray)}
+.dark .small{color:#B9B5AD}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#fff;border-radius:24px;padding:30px 32px;box-shadow:0 2px 0 var(--line)}
+.card h3{font-size:32px;margin-bottom:10px;line-height:1.35}
+.card p,.card li{font-size:24px}
+.card ul{padding-left:28px}
+.tag{display:inline-block;font-size:20px;font-weight:700;border-radius:20px;padding:4px 14px;background:var(--tealL);color:var(--teal);margin-bottom:12px}
+.tag.o{background:var(--tangL);color:var(--brown)}.tag.p{background:#ECE8F4;color:var(--purple)}.tag.r{background:#FBE5E3;color:var(--red)}.tag.d{background:var(--ink);color:#fff}
+.big{font-family:'Gowun Batang',serif;font-size:120px;font-weight:700;line-height:1;color:var(--teal)}
+.big.o{color:var(--tang)}.big.r{color:var(--red)}
+.foot{position:absolute;left:120px;right:120px;bottom:34px;display:flex;justify-content:space-between;font-size:20px;color:var(--gray)}
+.dark .foot,.teal .foot{color:#9FA39D}
+.warn{display:inline-block;background:#FBE5E3;color:var(--red);font-weight:700;font-size:22px;border-radius:12px;padding:6px 16px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:2px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top;font-size:24px}
+th{background:#EFE9DC;font-size:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 18px;font-size:24px;font-weight:700;white-space:nowrap}
+.chip.r{border-color:var(--red);color:var(--red);background:#FFF4F3}
+.chip.t{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.o{background:var(--tang);color:#fff;border-color:var(--tang)}
+.chip.dm{background:#F1ECE0;border-style:dashed;border-color:var(--gray);color:var(--gray)}
+.arrow{font-size:30px;color:var(--gray);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.num{display:inline-flex;min-width:34px;padding:0 6px;height:34px;border-radius:17px;background:var(--red);color:#fff;font-size:20px;font-weight:700;align-items:center;justify-content:center}
+.god{background:#fff;border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.god .pic{width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--tangL);display:flex;align-items:center;justify-content:center;font-size:80px}
+.god .pic img{width:100%;height:100%;object-fit:cover}
+.god b{font-size:26px}.god span{font-size:19px;color:var(--gray);line-height:1.4}
+.bar{height:34px;background:#E8E2D4;border-radius:10px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:10px}
+.bar i.o{background:var(--tang)}.bar i.g{background:#A7ABA4}
+.phone{width:400px;height:820px;border-radius:44px;background:#1F2421;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.25);flex:none}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+a{color:var(--teal)}
+.dark a,.teal a{color:#FFD7B0}
+.mini{background:#fff;border-radius:18px;border:2px solid var(--line);height:300px;position:relative;overflow:hidden}
+.mini .mp{position:absolute;inset:0 0 auto 0;height:200px;background:#DCEBE7}
+.mini .tb{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;border-top:2px solid var(--line);background:#fff}
+.mini .tb span{flex:1;text-align:center;font-size:18px;line-height:52px}
+.hl{background:linear-gradient(transparent 60%,var(--tangL) 60%)}
+#ui{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:9;font:600 14px 'Noto Sans KR',sans-serif;color:#ddd}
+#ui button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--tang);z-index:9;transition:width .25s}
+@media print{
+ html,body{overflow:visible;background:#fff}
+ #deck{position:static;transform:none!important;width:1920px;height:auto}
+ .s{position:relative;display:flex!important;page-break-after:always;height:1080px}
+ #ui,#prog{display:none}
+ @page{size:1920px 1080px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="deck">
+
+<!-- 1 표지 -->
+<section class="s dark" data-title="표지">
+ <div style="margin:auto 0">
+  <p class="kick">제주 콘텐츠 AI 부트캠프 초·중급 3기 · 중간평가</p>
+  <h1>제주신록<span style="color:var(--tang)">(神錄)</span></h1>
+  <p class="lead" style="font-size:44px;margin-top:20px;color:#fff;font-family:'Gowun Batang',serif">신화로 걷는 제주의 자연</p>
+  <p class="lead" style="margin-top:36px">제주에 깃든 1만8천 신의 이야기를 모으는 책,<br>그 책을 들고 떠나는 위치 기반 수집 게임</p>
+ </div>
+ <div class="foot"><span>개인 프로젝트 · 2026.12.16 (Day 3까지의 결과)</span><span>← → 키로 넘겨요</span></div>
+</section>
+
+<!-- 2 목차 -->
+<section class="s" data-title="목차">
+ <p class="kick">3일 동안 한 일</p>
+ <h2>오늘 보여 드릴 것</h2>
+ <div class="grid g4" style="margin-top:10px">
+  <div class="card"><span class="tag">01</span><h3>무엇을 왜</h3><p>콘셉트 · 문제 · 데이터 근거 · 신 9명</p></div>
+  <div class="card"><span class="tag">02</span><h3>누구에게</h3><p>공통 설문 · 가상 응답 100건 · 대표 그룹 4개 · 페르소나 4명</p></div>
+  <div class="card"><span class="tag o">03</span><h3>어떻게 쓰나</h3><p>기능 우선순위 · 메뉴 세 안과 결정 · 이용 흐름 · 화면 5개</p></div>
+  <div class="card"><span class="tag o">04</span><h3>직접 눌러 보기</h3><p>시연 앱 1차 → 2차 · 1분 미니 게임 · 발표자 메뉴</p></div>
+  <div class="card"><span class="tag p">05</span><h3>AI 설계</h3><p>상태 기반 에이전트 · 도구 4개 · RAG · 안전 장치</p></div>
+  <div class="card"><span class="tag p">06</span><h3>지키는 선</h3><p>신앙 공간 예절 · 자연 보호 · 아이 안전 · AI 그림 표시</p></div>
+  <div class="card"><span class="tag d">07</span><h3>일정과 남은 일</h3><p>Day 1~8 진행 상황 · Demo Day까지 할 일</p></div>
+  <div class="card"><span class="tag d">08</span><h3>링크</h3><p>GitHub Pages로 누구나 여는 결과물 모음</p></div>
+ </div>
+</section>
+
+<!-- 3 한 줄 소개 -->
+<section class="s" data-title="콘셉트">
+ <p class="kick">01 · 콘셉트</p>
+ <h2>그 자리에 가야 만나는 제주의 신</h2>
+ <div class="grid g2" style="gap:50px">
+  <div>
+   <p class="lead" style="color:var(--ink)">여행자는 신록(神錄)의 새 주인이 되어 <b>수호신</b>과 함께 제주를 걷고, 신화가 전해지는 그 자리에서 신을 만나 <b>신록에 모십니다</b>.</p>
+   <p class="lead" style="margin-top:24px">모신 신은 여행을 돕는 <b style="color:var(--teal)">수호 길벗</b>이 되고, 이야기를 나눌수록 숨은 사연이 열립니다.</p>
+   <p class="small" style="margin-top:30px">이름: '신들의 기록(神錄)' + 초록빛 '신록'</p>
+  </div>
+  <div class="grid" style="gap:20px">
+   <div class="card"><span class="tag">과제 연계</span><p>제로포인트트레일(ZPT): 제주의 자연을 기존과 다른 방식으로 경험하는 관광 콘텐츠 → 한라산·바다·오름·숲길을 '신이 사는 곳'으로</p></div>
+   <div class="card"><span class="tag o">빌려 온 형식</span><p>걸어가서 모으는 위치 기반 수집 게임 + 모은 존재와 지내며 사연을 알아 가는 수집 이야기. 다른 작품의 캐릭터·그림은 쓰지 않음</p></div>
+   <div class="card"><span class="tag p">말 고르기</span><p>'포획 · 봉인 · 부리기' 대신 <b>"신록에 인연을 맺어 수호 길벗으로 모신다"</b></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 문제 -->
+<section class="s" data-title="문제">
+ <p class="kick">01 · 문제</p>
+ <h2>제주의 자연은 '풍경'으로만 소비됩니다</h2>
+ <div class="grid g2" style="gap:60px;align-items:center">
+  <div>
+   <div style="display:flex;gap:60px;align-items:flex-end">
+    <div><div class="big">99.8%</div><p style="margin-top:10px">자연경관 감상</p></div>
+    <div><div class="big o">2.1%</div><p style="margin-top:10px">전통문화 체험</p></div>
+   </div>
+   <p class="small" style="margin-top:24px">2025년 내국인 관광객 주요 활동(복수 응답) · 제주관광공사 방문관광객 실태조사</p>
+  </div>
+  <div class="grid" style="gap:18px">
+   <div class="card"><h3>1. 자연이 풍경으로만</h3><p>경치 보고 사진 찍고 떠남. 같은 곳을 다시 찾을 이유가 없음</p></div>
+   <div class="card"><h3>2. 신화는 많지만 현장에 없음</h3><p>'1만8천 신'이지만 본풀이는 길고 제주어라 책·박물관에 머묾</p></div>
+   <div class="card"><h3>3. 아이에게는 더 낯섦</h3><p>가족 여행에서 아이는 따라다니는 사람</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 데이터 -->
+<section class="s" data-title="데이터 근거">
+ <p class="kick">01 · 데이터 근거</p>
+ <h2>사람은 몰리고, 이야기는 흐려지고 있습니다</h2>
+ <div class="grid g4">
+  <div class="card"><div class="big" style="font-size:84px">130.5%</div><p style="margin-top:14px">새별오름 도착 건수 한 달 증가 (2026.10)</p><p class="small">"경관 감상과 사진 촬영 목적"</p></div>
+  <div class="card"><div class="big o" style="font-size:84px">29%</div><p style="margin-top:14px">산·오름 상위 10곳 중 성산일출봉 한 곳 비중</p><p class="small">7,106 / 24,460건</p></div>
+  <div class="card"><div class="big" style="font-size:84px">58.3%</div><p style="margin-top:14px">오름 주변 주민 중 오름 전설을 들어 본 비율</p><p class="small">주민 254명 조사 (2025)</p></div>
+  <div class="card"><div class="big o" style="font-size:84px">0개</div><p style="margin-top:14px">비짓제주 여행지 키워드 상위 30위 중 신화·신당</p><p class="small">탐라문화제는 5위</p></div>
+ </div>
+ <p class="small" style="margin-top:40px">출처: 제주관광공사 「2025 방문관광객 실태조사」, 「제주 관광시장 동향 보고서」 2026년 11월호 · 제주자연문화유산연구회 2025 오름 콘퍼런스(미디어제주 2025.6.9 보도)</p>
+</section>
+
+<!-- 6 해결 -->
+<section class="s" data-title="해결 방향">
+ <p class="kick">01 · 해결 방향</p>
+ <h2>자연을 '신이 사는 곳'으로 다시 봅니다</h2>
+ <table>
+  <thead><tr><th style="width:24%"></th><th>기존 제주 자연 여행</th><th style="color:var(--teal)">제주신록으로 하는 여행</th></tr></thead>
+  <tbody>
+   <tr><td><b>자연을 보는 방식</b></td><td>경치, 사진 명소</td><td><b>신이 사는 곳</b></td></tr>
+   <tr><td><b>이야기</b></td><td>안내판을 읽거나 모름</td><td><b>그곳의 신이 직접 들려줌</b> (출처와 함께)</td></tr>
+   <tr><td><b>다음 장소로 가는 이유</b></td><td>유명해서, 추천받아서</td><td><b>신록의 빈 카드를 채우려고</b>, 가족 신과 다른 마을 이야기를 찾으려고</td></tr>
+   <tr><td><b>아이의 역할</b></td><td>따라다니는 사람</td><td><b>미니 게임을 풀고 신을 모으는 주인공</b></td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- 7 신 9명 -->
+<section class="s" data-title="신 9명">
+ <p class="kick">01 · 신과 장소</p>
+ <h2 style="margin-bottom:26px">자연 네 가지에 신을 짝 지었습니다</h2>
+ <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:18px">
+  <div class="god"><div class="pic"><img src="제주신록 시연 앱 2차/img/samseung.webp" alt="삼승할망"></div><b>삼승할망</b><span>수호신 · 아이를 돌봄</span></div>
+  <div class="god"><div class="pic"><img src="제주신록 시연 앱 2차/img/jacheongbi.webp" alt="자청비"></div><b>자청비</b><span>수호신 · 오곡 씨앗</span></div>
+  <div class="god"><div class="pic"><img src="제주신록 시연 앱 2차/img/seolmundae.webp" alt="설문대할망"></div><b>설문대할망</b><span>한라산 · 제주돌문화공원</span></div>
+  <div class="god"><div class="pic"><img src="제주신록 시연 앱 2차/img/baekjutto.webp" alt="백주또"></div><b>백주또</b><span>오름 · 송당 본향당</span></div>
+  <div class="god"><div class="pic"><img src="제주신록 시연 앱 2차/img/yeongdeung.webp" alt="영등할망"></div><b>영등할망</b><span>바다 · 칠머리당 · 음력 2월</span></div>
+  <div class="god"><div class="pic" style="background:#3f9c9a">🌊</div><b>요왕</b><span>바다 · 해녀박물관 일대</span></div>
+  <div class="god"><div class="pic" style="background:#cfe3c3">🌳</div><b>백조 십일도령</b><span>숲길 · 와흘 본향당</span></div>
+ </div>
+ <div class="grid g2" style="margin-top:26px;gap:24px">
+  <div class="card" style="padding:20px 28px"><p style="font-size:22px"><b>확장 단계:</b> 궤네깃또(김녕 궤네기동굴) · 칠성신(함덕 해변·칠성골). 첫 시연(MVP)은 수호신 2 + 수집 신 5 + 장소 5곳</p></div>
+  <div class="card" style="padding:20px 28px"><p style="font-size:22px"><span class="warn" style="font-size:18px">AI 생성 그림</span> Gemini로 5장 완성. 요왕·십일도령은 임시 그림이고, 네 장이 남은 작업입니다</p></div>
+ </div>
+</section>
+
+<!-- 8 게임 요소 -->
+<section class="s" data-title="핵심 게임 요소">
+ <p class="kick">01 · 핵심 게임 요소</p>
+ <h2>다섯 가지로 다음 장소에 가고 싶게 만듭니다</h2>
+ <div class="grid g5">
+  <div class="card"><span class="tag">①</span><h3>직접 가야 만나는 신</h3><p>지도엔 '?' 기운만. 반경 300~500m 안에서 모습을 드러냄. 계절·밤·날씨 잠금</p></div>
+  <div class="card"><span class="tag o">②</span><h3>1분 미니 게임과 신록 인장</h3><p>신과 싸우지 않고 신의 일을 잠시 도움. 마치면 인장이 찍힘</p></div>
+  <div class="card"><span class="tag p">③</span><h3>대화와 친밀도</h3><p>모신 신과 일상 대화, 5단계로 숨은 사연·성격이 열림</p></div>
+  <div class="card"><span class="tag d">④</span><h3>가족관계도</h3><p>백주또 → 궤네깃또 · 십일도령처럼 신들의 관계와 비밀 메모</p></div>
+  <div class="card"><span class="tag r">⑤</span><h3>여러 곳에서 다시 만나기</h3><p>같은 신을 다른 마을에서 만나 판본 이야기를 모음</p></div>
+ </div>
+ <p class="lead" style="margin-top:40px;font-size:28px">한 번의 만남: 장소 도착 → <b>예절 약속</b> → 짧은 이야기·현장 관찰 → <b>1분 미니 게임</b> → <b>신록 인장</b> → 일상 대화</p>
+</section>
+
+<!-- 9 설문 설계 -->
+<section class="s" data-title="설문 설계">
+ <p class="kick">02 · 누구에게</p>
+ <h2>공통 설문 하나로 동행마다 다르게 물었습니다</h2>
+ <div class="grid g2" style="gap:50px">
+  <div>
+   <div class="flow" style="margin-bottom:30px">
+    <span class="chip">공통 문항</span><span class="arrow">→</span><span class="chip t">Q2 누구와?</span>
+   </div>
+   <div class="grid" style="gap:14px;padding-left:40px">
+    <div class="flow"><span class="arrow">↳</span><span class="chip">가족 섹션</span><span class="small">아이 · 화면 시간 · 미니 게임</span></div>
+    <div class="flow"><span class="arrow">↳</span><span class="chip">친구·연인 섹션</span><span class="small">다시 만나기 · 인증</span></div>
+    <div class="flow"><span class="arrow">↳</span><span class="chip">혼자 섹션</span><span class="small">대화 · 버스 · 대체 신</span></div>
+    <div class="flow"><span class="arrow">↳</span><span class="chip dm">그 밖의 동행 → 마무리</span></div>
+   </div>
+  </div>
+  <div class="grid" style="gap:18px">
+   <div class="card"><h3>만든 것</h3><ul><li>Google Form 동행별 5섹션 분기 (Apps Script)</li><li>설문 사본에 AI 가상 응답 100건 (가족 51 · 친구·연인 29 · 혼자 20)</li><li>웹 리포트 · Word · Excel(차트 연결)</li></ul></div>
+   <div class="card" style="border:3px solid var(--red)"><span class="warn">꼭 알아 둘 점</span><p style="margin-top:12px">이 응답은 <b>AI로 만든 가상 응답</b>입니다. 실제 결과가 아니며, 리포트 형식과 분석 흐름을 점검하는 용도입니다. 실제 응답이 모이면 숫자를 다시 확인합니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 설문 결과 -->
+<section class="s" data-title="설문 결과">
+ <p class="kick">02 · 설문 결과 <span class="warn" style="margin-left:12px">가상 응답 100건</span></p>
+ <h2>짧고 가볍게, 출처와 예절은 지킨다</h2>
+ <div class="grid g3" style="gap:40px">
+  <div class="card">
+   <h3>다음 여행에서 써 보고 싶다</h3>
+   <p style="font-size:22px">가족 61%</p><div class="bar"><i style="width:61%"></i></div>
+   <p style="font-size:22px">친구·연인 31%</p><div class="bar"><i class="g" style="width:31%"></i></div>
+   <p style="font-size:22px">혼자 30%</p><div class="bar"><i class="g" style="width:30%"></i></div>
+   <p class="small">→ 1차 타깃은 가족</p>
+  </div>
+  <div class="card">
+   <h3>짧게 머문다</h3>
+   <p style="font-size:22px">한 명소에서 30분 안에 떠남 73%</p><div class="bar"><i class="o" style="width:73%"></i></div>
+   <p style="font-size:22px">미니 게임은 1분 이하가 좋다 79%</p><div class="bar"><i class="o" style="width:79%"></i></div>
+   <p class="small">→ 한 스팟 20~30분, 게임 1분</p>
+  </div>
+  <div class="card">
+   <h3>걱정과 예절</h3>
+   <p style="font-size:22px">가장 큰 걱정 'AI의 틀린 정보' 45%</p><div class="bar"><i style="width:45%;background:var(--red)"></i></div>
+   <p style="font-size:22px">예절 안내 '의미 있다' 50% · '번거롭다' 12%</p><div class="bar"><i style="width:50%"></i></div>
+   <p class="small">→ 출처 표시와 예절 약속 유지</p>
+  </div>
+ </div>
+ <p class="small" style="margin-top:30px">자세히: <a href="report.html">설문 리포트(웹)</a> · <a href="report.docx">Word</a> · <a href="report.xlsx">Excel</a></p>
+</section>
+
+<!-- 11 대표 그룹 -->
+<section class="s" data-title="대표 그룹">
+ <p class="kick">02 · 대표 사용자 그룹 <span class="warn" style="margin-left:12px">가상 응답 100건</span></p>
+ <h2>응답자를 네 그룹으로 묶었습니다</h2>
+ <div class="grid g4">
+  <div class="card" style="border-top:10px solid var(--tang)"><div class="big o" style="font-size:90px">31%</div><h3 style="margin-top:12px">A. 아이와 모으는 가족</h3><p>40대 · 렌터카 97% · 덜 알려진 마을도 가겠다 94%</p><p class="small" style="margin-top:10px">미니 게임 55% · 대화 48% · 화면 시간 걱정 55%</p></div>
+  <div class="card" style="border-top:10px solid #A7ABA4"><div class="big" style="font-size:90px;color:#7D817B">20%</div><h3 style="margin-top:12px">B. 망설이는 가족</h3><p>사용 의향 '보통' 65% · 10분 안에 떠남 40%</p><p class="small" style="margin-top:10px">짧은 게임으로 첫 재미 · 출처로 AI 걱정(45%) 덜기</p></div>
+  <div class="card" style="border-top:10px solid var(--purple)"><div class="big" style="font-size:90px;color:var(--purple)">25%</div><h3 style="margin-top:12px">C. 신화 탐방러</h3><p>친구·연인·혼자 · 신화 이야기에 끌림 76%</p><p class="small" style="margin-top:10px">다시 만나기 52% · 직접 가야 만나는 신 44%</p></div>
+  <div class="card" style="border-top:10px solid var(--teal)"><div class="big" style="font-size:90px">24%</div><h3 style="margin-top:12px">D. 실속형 뚜벅이</h3><p>혼자·친구 · 버스 50% · 아는 신 없음 42%</p><p class="small" style="margin-top:10px">대화 46% · 길·버스 같은 여행 도움 42%</p></div>
+ </div>
+</section>
+
+<!-- 12 페르소나 -->
+<section class="s" data-title="페르소나">
+ <p class="kick">02 · 페르소나 (가상 인물)</p>
+ <h2>그룹마다 한 명, 핵심은 박서연</h2>
+ <div class="grid g4">
+  <div class="card" style="border:4px solid var(--tang)"><span class="tag o">핵심 · A</span><h3>박서연 (41)</h3><p>마케팅 과장. 9살 아들과 렌터카 여행, 아들은 카드를 모음</p><p class="small" style="margin-top:10px">불편: 오름에서 사진만 찍고 "차에 가자" 할 때 들려줄 이야기가 없음</p><p class="small" style="margin-top:10px"><b>오후 2시 · 송당 본향당 주차장</b></p></div>
+  <div class="card"><span class="tag">B</span><h3>이준호 (36)</h3><p>개발자. 7·5살 두 딸과 2박 3일. 아이용 앱과 AI 이야기가 조심스러움</p><p class="small" style="margin-top:10px">불편: 해변에서 10분 만에 "심심해"</p><p class="small" style="margin-top:10px"><b>오전 11시 · 함덕 해변 벤치</b></p></div>
+  <div class="card"><span class="tag p">C</span><h3>최유나 (27)</h3><p>어린이책 편집자. 연인과 하루 4~5km 걷기, 신사 도장 수집 경험</p><p class="small" style="margin-top:10px">불편: 안내판이 짧고 블로그마다 이야기가 다름</p><p class="small" style="margin-top:10px"><b>오전 9시 · 와흘 본향당 문 밖</b></p></div>
+  <div class="card"><span class="tag d">D</span><h3>정민재 (25)</h3><p>대학생. 혼자 버스로 5일, 아는 제주 신이 없음</p><p class="small" style="margin-top:10px">불편: 칠머리당이 뭔지 모르고 버스 20분을 그냥 기다림</p><p class="small" style="margin-top:10px"><b>오후 4시 · 칠머리당 근처 정류장</b></p></div>
+ </div>
+</section>
+
+<!-- 13 기능 우선순위 -->
+<section class="s" data-title="기능 우선순위">
+ <p class="kick">03 · 기능 우선순위</p>
+ <h2>후보 10개 중 '꼭 필요'는 4개만</h2>
+ <div class="grid g3" style="gap:36px">
+  <div class="card" style="border-top:10px solid var(--tang)"><h3>꼭 필요</h3><ul><li>1. 신마다 다른 <b>1분 미니 게임</b></li><li>2. 20~30분 · 하루 2~3곳 <b>가족 코스</b></li><li>3. <b>예절 약속과 출처</b> 표시</li><li>4. <b>화면은 짧게</b>: 소리 안내 · 보호자 사용 시간</li></ul></div>
+  <div class="card" style="border-top:10px dashed var(--gray)"><h3>있으면 좋음</h3><ul><li>5. 신과 대화 · 친밀도</li><li>6. 동행별 첫 화면</li><li>7. 버스 표시 · 대체 신</li><li>8. 다시 만나는 신 (판본 이야기)</li></ul></div>
+  <div class="card" style="border-top:10px solid #C9C1B0"><h3>나중에</h3><ul><li>9. SNS 신 카드 공유</li><li>10. 가족관계도 (26%)</li></ul></div>
+ </div>
+ <p class="lead" style="margin-top:36px;font-size:26px">근거: 설문 인사이트 5가지 + 핵심 페르소나 박서연에게 가장 중요한 순서. 6·7번은 다른 페르소나 점검 뒤 첫 화면에 작은 요소로 먼저 넣었습니다.</p>
+</section>
+
+<!-- 14 메뉴 세 안 -->
+<section class="s" data-title="메뉴 구성">
+ <p class="kick">03 · 메뉴 구성</p>
+ <h2>세 안을 그려 보고 안 C로 정했습니다</h2>
+ <div class="grid g3" style="gap:36px">
+  <div class="card"><span class="tag">안 A</span><h3>지도 중심 · 탭 3개</h3>
+   <div class="mini"><div class="mp"></div><div style="position:absolute;top:70px;left:40%;font-size:40px">📍</div><div class="tb"><span style="font-weight:700;color:var(--teal)">지도</span><span>신록</span><span>보호자</span></div></div>
+   <p style="margin-top:14px">＋ 직접 가야 만나는 신이 바로 보임<br>－ 모으는 재미가 두 번째 탭에 숨음</p></div>
+  <div class="card"><span class="tag o">안 B</span><h3>신록 책 중심 · 탭 없음</h3>
+   <div class="mini" style="background:#FFFDF8;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px"><div style="background:var(--tangL);border:2px solid var(--tang);border-radius:10px"></div><div style="border:2px dashed var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700">?</div><div style="border:2px dashed var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700">?</div><div style="background:var(--tangL);border:2px solid var(--tang);border-radius:10px"></div></div>
+   <p style="margin-top:14px">＋ 빈 카드로 모으는 동기가 가장 강함<br>－ 같은 장의 신이 멀리 떨어져 동선이 어려움</p></div>
+  <div class="card" style="border:5px solid var(--purple)"><span class="tag p">안 C · 결정</span><h3>지도 + 신록 책 띠</h3>
+   <div class="mini"><div class="mp" style="height:180px"></div><div style="position:absolute;top:60px;left:40%;font-size:40px">📍</div><div style="position:absolute;left:10px;right:10px;bottom:10px;height:96px;background:#FFF6EA;border:2px solid var(--tang);border-radius:12px;display:flex;gap:8px;padding:10px"><div style="flex:1;border:2px solid var(--tang);border-radius:8px;background:#fff;text-align:center;font-weight:700;font-size:26px;line-height:70px;color:var(--tang)">?</div><div style="flex:1;border:2px solid var(--ink);border-radius:8px;background:#fff;text-align:center;font-weight:700;font-size:26px;line-height:70px">?</div><div style="flex:1;border:2px solid var(--tang);border-radius:8px;background:var(--tangL)"></div></div></div>
+   <p style="margin-top:14px">＋ 부모는 '가까운 곳', 아이는 '빈 카드'를 한 화면에서<br>＋ 카드를 가까운 순으로 놓아 동선 문제 없음</p></div>
+ </div>
+ <p class="small" style="margin-top:24px">그림과 비교표: <a href="flow.html">메뉴 구조도 (flow.html)</a></p>
+</section>
+
+<!-- 15 이용 흐름 -->
+<section class="s" data-title="이용 흐름">
+ <p class="kick">03 · 핵심 페르소나의 이용 흐름</p>
+ <h2 style="margin-bottom:26px">박서연, 처음 온 송당에서 백주또를 모시기까지</h2>
+ <div class="flow" style="gap:12px;margin-bottom:34px">
+  <span class="chip">앱 열기</span><span class="arrow">→</span><span class="chip r"><span class="num">1</span>수호신 고르기</span><span class="arrow">→</span><span class="chip r"><span class="num">2</span>위치 허용?</span><span class="arrow">→</span><span class="chip">지도 홈 + 책 띠</span><span class="arrow">→</span><span class="chip r"><span class="num">3</span>빈 카드 고르기</span><span class="arrow">→</span><span class="chip">길 따라 걷기</span><span class="arrow">→</span><span class="chip r"><span class="num">4</span>도착했나?</span>
+  <span class="arrow">→</span><span class="chip">신을 만나기</span><span class="arrow">→</span><span class="chip r"><span class="num">5</span>지금 인사해도 되나?</span><span class="arrow">→</span><span class="chip">예절 약속</span><span class="arrow">→</span><span class="chip">이야기</span><span class="arrow">→</span><span class="chip t">1분 게임</span><span class="arrow">→</span><span class="chip r"><span class="num">6</span>성공?</span><span class="arrow">→</span><span class="chip o">신록 인장</span><span class="arrow">→</span><span class="chip r"><span class="num">7</span>⚙ 보호자</span><span class="arrow">→</span><span class="chip" style="background:var(--ink);color:#fff">끝</span>
+ </div>
+ <table>
+  <thead><tr><th style="width:5%"></th><th style="width:21%">헤맬 만한 지점</th><th>줄이는 방법 (시연 앱 2차에 넣음)</th></tr></thead>
+  <tbody>
+   <tr><td><span class="num">1</span></td><td>수호신 차이를 모름</td><td>한 줄 소개 · 동행에 맞춘 '추천' · 나중에 바꿀 수 있음</td></tr>
+   <tr><td><span class="num">2</span></td><td>권한 창을 거부</td><td>권한 창 전에 이유 안내, 거부해도 목록으로 계속</td></tr>
+   <tr><td><span class="num">3</span></td><td>'?'만 보여 갈 곳을 모름</td><td>가장 가까운 카드에 '지금 여기'와 장소 이름 · 거리</td></tr>
+   <tr><td><span class="num">4</span></td><td>돌담 골목 안 입구가 안 보임</td><td>넉넉한 도착 반경, 마지막 50m 입구 안내</td></tr>
+   <tr><td><span class="num">5</span></td><td>제를 지내는 분이 있으면?</td><td>만남 전 한 번 묻고 '멀리서 이야기만 듣기'</td></tr>
+   <tr><td><span class="num">6~7</span></td><td>게임 실패 · ⚙를 못 찾음</td><td>힌트 · 세 번째엔 수호신 도움 / '보호자' 글자와 5분 전 알림</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- 16 다른 페르소나 -->
+<section class="s" data-title="다른 페르소나 점검">
+ <p class="kick">03 · 다른 페르소나로 따라가 보기</p>
+ <h2>세 명이 막히는 곳 11곳 → 메뉴 11개 추가</h2>
+ <div class="grid g3" style="gap:30px">
+  <div class="card"><span class="tag">이준호 · 함덕 해변</span><ul><li>시작 전에 고를 게 많음 → <b style="color:var(--purple)">건너뛰고 1분 맛보기</b></li><li>근처에 신이 없음 → <b style="color:var(--purple)">가장 가까운 신 안내</b></li><li>AI 이야기를 믿어도 되나 → <b style="color:var(--purple)">출처 보기</b></li><li>아이에게 주기 전 시간 설정 → <b style="color:var(--purple)">첫 실행의 보호자 시간</b></li></ul></div>
+  <div class="card"><span class="tag p">최유나 · 와흘</span><ul><li>가족용 수호신 추천이 안 맞음 → <b style="color:var(--purple)">동행 고르기</b></li><li>어느 판본인지 안 보임 → <b style="color:var(--purple)">출처 보기</b></li><li>모신 신을 다시 만날 길이 없음 → <b style="color:var(--purple)">다시 만나기 자리</b> (나중 단계)</li></ul></div>
+  <div class="card"><span class="tag d">정민재 · 칠머리당 정류장</span><ul><li>버스로 갈 수 있나 → <b style="color:var(--purple)">카드에 버스 표시 · 거르기</b></li><li>영등철이 아니면? → <b style="color:var(--purple)">이야기만 · '영등철에 다시'</b></li><li>'차로 이동'만 있음 → <b style="color:var(--purple)">다음 카드의 버스 안내</b></li><li>말 상대가 없음 → <b style="color:var(--purple)">수호신에게 물어보기</b></li></ul></div>
+ </div>
+ <p class="small" style="margin-top:28px">추가 메뉴는 새 화면을 만들지 않고 다섯 화면 안에 넣었습니다 · 전문: <a href="flow.html#others">flow.html</a></p>
+</section>
+
+<!-- 17 화면 5개 -->
+<section class="s" data-title="화면 5개">
+ <p class="kick">03 · 처음 만들 화면</p>
+ <h2>화면은 다섯 개로 충분합니다</h2>
+ <div class="grid g5" style="gap:22px">
+  <div class="card" style="border-top:10px solid var(--ink)"><h3>① 첫 실행</h3><p class="small">누구와 왔는지 고르고 바로 시작</p><ul style="margin-top:10px"><li>동행 고르기</li><li>수호신 추천</li><li>위치 이유 안내</li><li>보호자 시간 (가족)</li><li>1분 맛보기</li></ul></div>
+  <div class="card" style="border-top:10px solid var(--teal)"><h3>② 홈</h3><p class="small">지도 + 신록 책 띠로 다음 갈 곳 고르기</p><ul style="margin-top:10px"><li>가까운 순 카드</li><li>'지금 여기'</li><li>버스 표시 · 거르기</li><li>걷는 중 화면 쉬기</li><li>💬 물어보기</li></ul></div>
+  <div class="card" style="border-top:10px solid var(--tang)"><h3>③ 만남</h3><p class="small">예절 → 이야기 → 게임 → 인장</p><ul style="margin-top:10px"><li>당에 사람이 있나?</li><li>네 가지 약속</li><li>읽어 주기 · 출처</li><li>1분 게임 · 힌트</li><li>신록 인장</li></ul></div>
+  <div class="card" style="border-top:10px solid var(--brown)"><h3>④ 신록 책</h3><p class="small">모은 카드와 빈 카드</p><ul style="margin-top:10px"><li>한라산 · 오름 · 바다 · 숲길</li><li>카드 앞 · 뒷면</li><li>본풀이 요약 · 출처</li><li>다시 만나기 자리</li></ul></div>
+  <div class="card" style="border-top:10px solid #555"><h3>⑤ 보호자</h3><p class="small">어른만 여는 곳</p><ul style="margin-top:10px"><li>하루 사용 시간</li><li>5분 전 알림</li><li>예절 · 안전 약속</li><li>수호신 바꾸기</li></ul></div>
+ </div>
+ <p class="lead" style="margin-top:30px;font-size:26px">① → ② → (③ · ④ · ⑤) → ② 로 돌아오는 단순한 구조</p>
+</section>
+
+<!-- 18 시연 앱 진화 -->
+<section class="s" data-title="시연 앱 1차→2차">
+ <p class="kick">04 · 구동 시연 앱</p>
+ <h2>1차에서 2차로</h2>
+ <table>
+  <thead><tr><th style="width:22%">요소</th><th>1차 (12/15)</th><th style="color:var(--teal)">2차 (12/16)</th></tr></thead>
+  <tbody>
+   <tr><td><b>메뉴</b></td><td>지도 + 아래 버튼(주변 신 · 도감 · 물어보기)</td><td>안 C: 지도 + 신록 책 띠, 위쪽 '신록 n/5' · ⚙ 보호자</td></tr>
+   <tr><td><b>첫 실행</b></td><td>수호신 고르기</td><td>동행 → 수호신 추천 → 위치 안내 → 보호자 시간, 1분 맛보기</td></tr>
+   <tr><td><b>이동</b></td><td>지도를 눌러 걷기, 먼 곳은 차로</td><td>카드를 눌러 길 따라 이동(걷기 · 차 · 버스), 걷는 중 화면 쉬기, 마지막 50m 안내</td></tr>
+   <tr><td><b>모시기</b></td><td>관찰 안내 + 3지선다 퀴즈, 도장</td><td><b>신별 1분 미니 게임</b>(힌트 · 수호신 도움), 신록 인장 모션</td></tr>
+   <tr><td><b>예절 · 출처</b></td><td>당 예절 약속 4가지</td><td>당에 사람이 있는지 묻기 → 멀리서 이야기만, 📖 출처 보기</td></tr>
+   <tr><td><b>보호자</b></td><td>없음</td><td>어른 확인, 하루 사용 시간, 5분 전 알림, 쉬어 가기 화면</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- 19 라이브 -->
+<section class="s" data-title="시연 앱 2차 라이브">
+ <p class="kick">04 · 직접 눌러 보기</p>
+ <div style="display:flex;gap:80px;align-items:center;flex:1">
+  <div class="phone"><iframe data-src="제주신록 시연 앱 2차/index.html" title="제주신록 시연 앱 2차"></iframe></div>
+  <div style="flex:1">
+   <h2>시연 앱 2차</h2>
+   <p class="lead" style="color:var(--ink)">왼쪽 화면은 실제 앱입니다. 바로 눌러 볼 수 있어요.</p>
+   <div class="card" style="margin-top:30px"><h3>3분 시연 순서 (안)</h3>
+    <ol style="padding-left:30px"><li>가족 → 삼승할망 → 보호자 시간 1시간</li><li>발표자 메뉴로 <b>송당 주차장</b> → '신을 만나기'</li><li>예절 약속 → 이야기 · 출처 → <b>자손 신 보내기 게임</b> → 인장</li><li><b>함덕 해변</b>: 근처에 신이 없을 때 안내 (이준호)</li><li><b>칠머리당 정류장</b>: 혼자 · 버스 · 영등철 (정민재)</li><li>신록 책 네 장과 카드 뒷면 출처</li></ol>
+   </div>
+   <p class="small" style="margin-top:20px">발표자 메뉴는 넓은 화면에서 새 창으로 열면 보입니다 · <a href="제주신록 시연 앱 2차/" target="_blank">새 창으로 열기</a></p>
+  </div>
+ </div>
+</section>
+
+<!-- 20 미니 게임 -->
+<section class="s" data-title="미니 게임">
+ <p class="kick">04 · 1분 미니 게임 (2차)</p>
+ <h2>신의 일을 잠시 도와드립니다</h2>
+ <div class="grid g5" style="gap:22px">
+  <div class="card"><div style="font-size:60px">🐚🌿🦪</div><h3>영등할망</h3><p>할망이 뿌린 바다 씨앗만 모으기</p></div>
+  <div class="card"><div style="font-size:60px">🥤🧴🛍️</div><h3>요왕</h3><p>바닷가 쓰레기 줍기 (게 · 소라는 그대로)</p></div>
+  <div class="card"><div style="font-size:60px">🟫🟫🟫</div><h3>설문대할망</h3><p>치마폭의 흙덩이로 오름 쌓기</p></div>
+  <div class="card"><div style="font-size:60px">👦👧</div><h3>백주또</h3><p>흩어진 자손 신들을 마을로 보내기</p></div>
+  <div class="card"><div style="font-size:60px">🐦</div><h3>백조 십일도령</h3><p>문 밖에서 신목에 날아온 새 세기</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:30px;gap:30px">
+  <div class="card"><h3>지금</h3><p>'나타나는 것 중 맞는 것만 누르기' 한 가지 조작에 소재만 다름. 실수 3번이면 힌트, 세 번째엔 수호신이 반짝이는 것만 보여 줌</p></div>
+  <div class="card"><h3>다음 (Day 6)</h3><p>기획한 신별 조작으로: 백주또 자손 길 잇기(선 긋기) · 설문대 흙 나르기(흔들기) · 요왕 테왁 지키기(박자) · 십일도령 고요히 기다리기</p></div>
+ </div>
+</section>
+
+<!-- 21 AI 에이전트 -->
+<section class="s dark" data-title="AI 에이전트">
+ <p class="kick">05 · AI 설계</p>
+ <h2>질문에만 답하는 챗봇이 아니라<br>상황을 읽고 먼저 말을 거는 에이전트</h2>
+ <div class="grid g4" style="margin-top:10px">
+  <div class="card" style="background:#2E3430;color:#fff"><span class="tag">도구 1</span><h3>위치 매칭</h3><p style="color:#D8D4CC">도착한 장소와 반경 확인 (시연: 가상 이동 → 서비스: GPS)</p></div>
+  <div class="card" style="background:#2E3430;color:#fff"><span class="tag o">도구 2</span><h3>신 캐릭터</h3><p style="color:#D8D4CC">신마다 말투 · 성격 · 친밀도에 맞는 대사</p></div>
+  <div class="card" style="background:#2E3430;color:#fff"><span class="tag p">도구 3</span><h3>신화 자료 검색 (RAG)</h3><p style="color:#D8D4CC">본풀이 원문 단락에서만 근거를 찾고 출처를 붙임</p></div>
+  <div class="card" style="background:#2E3430;color:#fff"><span class="tag">도구 4</span><h3>도감 저장</h3><p style="color:#D8D4CC">모은 신 · 친밀도 · 판본 · 게임 결과 기록</p></div>
+ </div>
+ <p class="lead" style="margin-top:40px;font-size:28px">읽는 상태: 위치 · 시간 · 날씨 · 친밀도 · 도감 → 안전·예절 규칙으로 거른 뒤 답함</p>
+ <p class="small" style="margin-top:14px">지금 시연 앱에는 대화형 AI를 아직 연결하지 않았고, 정해 둔 질문과 답으로 흐름을 보여 줍니다.</p>
+</section>
+
+<!-- 22 지키는 선 -->
+<section class="s" data-title="지키는 선">
+ <p class="kick">06 · 지키는 선</p>
+ <h2>즐겁게 모으되, 신앙과 자연은 지킵니다</h2>
+ <div class="grid g3" style="gap:30px">
+  <div class="card"><h3>⛩ 신앙 공간</h3><p>본향당은 지금도 마을이 모시는 곳. <b>당 안 미션 없음</b>, 출입문 밖에서만. 사람이 있으면 멀리서 이야기만</p></div>
+  <div class="card"><h3>🌊 안전</h3><p><b>물에 들어가는 미션 없음</b>, 탐방로 밖 미션 없음. 밤 · 궂은 날엔 해안 · 오름 미션 잠금</p></div>
+  <div class="card"><h3>📱 아이 화면 시간</h3><p>걷는 중엔 소리 · 진동만, 보호자가 하루 사용 시간을 정함</p></div>
+  <div class="card"><h3>📖 정확성</h3><p>출처 있는 자료만, 판본은 나란히. 공개 자료와 대조했고 <b>원서 대조는 아직 남음</b></p></div>
+  <div class="card"><h3>🎨 AI 그림 표시</h3><p>생성형 AI로 만든 그림에는 모두 그 사실을 밝힘</p></div>
+  <div class="card"><h3>🗣 말 고르기</h3><p>신과 싸우거나 붙잡지 않음. '신록에 인연을 맺어 수호 길벗으로 모신다'</p></div>
+ </div>
+</section>
+
+<!-- 23 일정 -->
+<section class="s" data-title="일정">
+ <p class="kick">07 · 일정</p>
+ <h2>8일 중 3일을 마쳤습니다</h2>
+ <table>
+  <thead><tr><th style="width:15%">일차</th><th>제주신록 작업</th><th style="width:12%">상태</th></tr></thead>
+  <tbody>
+   <tr><td>Day 1 · 12/14</td><td>콘셉트 · 신 설정 · 기획서 1차</td><td><span class="tag">완료</span></td></tr>
+   <tr><td>Day 2 · 12/15</td><td>핵심 게임 요소 통합 · 신앙 존중 원칙 · 기획서 2차 · 시연 앱 1차</td><td><span class="tag">완료</span></td></tr>
+   <tr><td>Day 3 · 12/16</td><td>궤네깃또 · 칠성신 추가, 공개 자료 대조, 공통 설문과 가상 응답 리포트, 페르소나 4명, 기능 우선순위, 메뉴 결정, 이용 흐름, 화면 5개, <b>시연 앱 2차</b>, GitHub 공개</td><td><span class="tag">완료</span></td></tr>
+   <tr><td>Day 4 · 12/17</td><td>남은 일러스트 4장 → 2차 앱에 넣기, 실제 휴대폰 점검</td><td><span class="tag o">예정</span></td></tr>
+   <tr><td>Day 5 · 12/18</td><td>AI 에이전트 도구 연결 · 발표 시연 토글</td><td><span class="tag o">예정</span></td></tr>
+   <tr><td>Day 6 · 12/21</td><td>신별 조작 미니 게임 · 인장 모션 · 친밀도 1→2단계</td><td><span class="tag o">예정</span></td></tr>
+   <tr><td>Day 7~8 · 12/22~23</td><td>안전 · 예절 사전 점검, 3분 시연 리허설, 비상용 녹화 → <b>Demo Day</b></td><td><span class="tag o">예정</span></td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- 24 남은 일 -->
+<section class="s" data-title="남은 일">
+ <p class="kick">07 · 남은 일과 위험</p>
+ <h2>Demo Day까지 솔직하게</h2>
+ <div class="grid g2" style="gap:36px">
+  <div class="card"><h3>아직 없는 것</h3><ul><li>캐릭터 그림 4장 (요왕 · 백조 십일도령 · 궤네깃또 · 칠성신)</li><li>신별 조작 미니 게임 (지금은 누르기 게임 하나)</li><li>대화형 AI 연결 · 친밀도 · 가족관계도</li><li>여러 곳에서 다시 만나기 (자리만 있음)</li><li>실제 GPS (지금은 가상 이동)</li></ul></div>
+  <div class="card" style="border:3px solid var(--red)"><h3 style="color:var(--red)">확인이 필요한 것</h3><ul><li>설문 숫자는 <b>AI 가상 응답</b> → 실제 응답으로 다시 확인</li><li>본풀이 <b>원서(현용준 1980 · 진성기 1991) 대조</b></li><li>버스 정보 · 걸리는 시간은 시연용 예시</li><li>시안 캔버스 · 신 설정집은 아직 공개 링크가 아님</li></ul></div>
+ </div>
+</section>
+
+<!-- 25 링크 -->
+<section class="s teal" data-title="링크">
+ <p class="kick" style="color:#FFD7B0">08 · 결과물 링크 (로그인 없이 열림)</p>
+ <h2>GitHub Pages에서 바로 볼 수 있습니다</h2>
+ <div class="grid g2" style="gap:24px 50px">
+  <p><b>시연 앱 2차</b><br><a href="제주신록 시연 앱 2차/">hkonak200.github.io/jeju-sinrok/제주신록 시연 앱 2차/</a></p>
+  <p><b>시연 앱 1차</b><br><a href="제주신록 시연 앱/">hkonak200.github.io/jeju-sinrok/제주신록 시연 앱/</a></p>
+  <p><b>메뉴 구조도 · 이용 흐름도</b><br><a href="flow.html">hkonak200.github.io/jeju-sinrok/flow.html</a></p>
+  <p><b>설문 리포트 (가상 응답)</b><br><a href="report.html">hkonak200.github.io/jeju-sinrok/report.html</a></p>
+  <p><b>기획서 3일차 (PDF)</b><br><a href="기획서/제주신록 기획서 3일차.pdf">hkonak200.github.io/jeju-sinrok/기획서/제주신록 기획서 3일차.pdf</a></p>
+  <p><b>이 발표 자료</b><br><a href="midterm.html">hkonak200.github.io/jeju-sinrok/midterm.html</a></p>
+  <p><b>저장소 (기획서 · 페르소나 · 기능목록 · 화면목록)</b><br><a href="https://github.com/hkonak200/jeju-sinrok">github.com/hkonak200/jeju-sinrok</a></p>
+ </div>
+</section>
+
+<!-- 26 끝 -->
+<section class="s dark" data-title="마무리">
+ <div style="margin:auto 0">
+  <p class="kick">고맙습니다</p>
+  <h1 style="font-size:90px">풍경 너머의 이야기를<br>아이와 함께 걷게</h1>
+  <p class="lead" style="margin-top:36px">제주신록(神錄) · 피드백을 2차 앱과 Day 4~6 작업에 반영하겠습니다</p>
+ </div>
+ <div class="foot"><span>제주 콘텐츠 AI 부트캠프 초·중급 3기 중간평가</span><span>2026.12.16</span></div>
+</section>
+
+</div>
+<div id="ui"><button type="button" id="prev" aria-label="이전">◀</button><span id="pg">1 / 1</span><button type="button" id="next" aria-label="다음">▶</button><button type="button" id="fs">전체 화면</button></div>
+<script>
+(()=>{
+const S=[...document.querySelectorAll('.s')],deck=document.getElementById('deck');
+S.forEach((s,i)=>{if(s.querySelector('.foot'))return;const f=document.createElement('div');f.className='foot';f.innerHTML=`<span>제주신록(神錄) · ${s.dataset.title}</span><span>${i+1} / ${S.length}</span>`;s.appendChild(f)});
+let cur=Math.min(S.length-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
+function show(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle('on',i===cur));
+ const fr=S[cur].querySelector('iframe[data-src]');if(fr&&!fr.src)fr.src=fr.dataset.src;
+ document.getElementById('pg').textContent=`${cur+1} / ${S.length}`;document.getElementById('prog').style.width=((cur+1)/S.length*100)+'%';history.replaceState(null,'','#'+(cur+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.target.tagName==='IFRAME')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1)});
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));tx=null});
+fit();show(cur);
+window.addEventListener('beforeprint',()=>S.forEach(s=>{const fr=s.querySelector('iframe[data-src]');if(fr&&!fr.src)fr.src=fr.dataset.src}));
+})();
+</script>
+</body>
+</html>
