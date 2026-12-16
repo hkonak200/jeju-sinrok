@@ -15,11 +15,23 @@ const COPY_TITLE = '[테스트·가상응답] 제주신록 제주 여행자 설�
 const RESPONSE_COUNT = 100;
 
 function runTestSubmissions() {
-  const copyFile = DriveApp.getFileById(SOURCE_FORM_ID).makeCopy(COPY_TITLE);
+  // 이미 만든 사본이 있으면 다시 쓰고, 없으면 새로 만든다
+  const found = DriveApp.getFilesByName(COPY_TITLE);
+  const copyFile = found.hasNext() ? found.next()
+                                   : DriveApp.getFileById(SOURCE_FORM_ID).makeCopy(COPY_TITLE);
   const form = FormApp.openById(copyFile.getId());
   form.setTitle(COPY_TITLE);
-  form.setDescription('※ 테스트용 사본입니다. 이 폼의 응답은 스크립트로 만든 가상 응답 ' +
-    RESPONSE_COUNT + '건이며 실제 설문 결과가 아닙니다.\n\n' + form.getDescription());
+  const note = '※ 테스트용 사본입니다. 이 폼의 응답은 스크립트로 만든 가상 응답 ' +
+    RESPONSE_COUNT + '건이며 실제 설문 결과가 아닙니다.';
+  if (form.getDescription().indexOf(note) !== 0) {
+    form.setDescription(note + '\n\n' + form.getDescription());
+  }
+  // 사본은 게시되지 않은 상태로 만들어지므로 잠시 응답을 받게 한다
+  if (typeof form.setPublished === 'function' && !form.isPublished()) form.setPublished(true);
+  form.setAcceptingResponses(true);
+  if (form.getResponses().length > 0) {
+    throw new Error('사본에 이미 응답 ' + form.getResponses().length + '건이 있어 중단합니다.');
+  }
 
   const items = {};
   form.getItems().forEach(function (it) {
@@ -43,6 +55,8 @@ function runTestSubmissions() {
     res.submit();
     Utilities.sleep(150);
   }
+  // 다 넣었으면 바깥에서 응답이 들어오지 않게 다시 닫는다
+  form.setAcceptingResponses(false);
   Logger.log('사본 편집 주소: ' + form.getEditUrl());
   Logger.log('제출 ' + RESPONSE_COUNT + '건: ' + JSON.stringify(tally));
 }
