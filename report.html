@@ -115,6 +115,21 @@
   h3.grp .sw { width: 14px; height: 14px; }
   p.grp-note { color: var(--ink-2); font-size: 13px; margin: 0 0 10px; }
 
+  /* 핵심 인사이트 */
+  section.insights { margin: 0 0 28px; scroll-margin-top: 12px; }
+  section.insights h2 { font-size: 19px; margin: 0 0 4px; }
+  section.insights > p { color: var(--ink-2); font-size: 13px; margin: 0 0 12px; }
+  ol.ins { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: ins; }
+  ol.ins li { counter-increment: ins; background: var(--surface); border: 1px solid var(--ring); border-radius: 10px;
+    padding: 14px 18px 14px 56px; position: relative; }
+  ol.ins li::before { content: counter(ins); position: absolute; left: 18px; top: 14px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--s1); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  ol.ins h3 { font-size: 16px; margin: 0 0 6px; line-height: 1.45; }
+  ol.ins p { margin: 0; font-size: 14px; display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
+  ol.ins p + p { margin-top: 4px; }
+  ol.ins p b { color: var(--ink-2); font-weight: 600; font-size: 13px; padding-top: 1px; }
+  ol.ins a { color: var(--ink-2); font-size: 12px; }
+
   #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px;
     padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; max-width: 260px; z-index: 10; line-height: 1.4; }
   [data-tip] { cursor: default; }
@@ -142,6 +157,39 @@
   </div>
 
   <div class="tiles" id="tiles"></div>
+
+  <section class="insights" id="insights">
+    <h2>핵심 인사이트 5가지</h2>
+    <p>아래 문항별 결과에서 뽑았습니다. 가상 응답에서 나온 숫자라 실제 응답이 모이면 다시 확인해야 합니다.</p>
+    <ol class="ins">
+      <li>
+        <h3>가족이 가장 확실한 첫 사용자다</h3>
+        <p><b>근거</b><span>사용 의향은 가족 61%로 친구·연인 31%, 혼자 30%의 두 배이고, 첫인상 긍정도 가족 61% 대 38%·35%입니다. <a href="#Q11">Q11</a> · <a href="#Q9">Q9</a></span></p>
+        <p><b>반영</b><span>MVP의 첫 화면·추천 코스·대사를 아이와 보호자 기준으로 먼저 다듬고, 다른 동행은 그다음 단계에서 넓힙니다.</span></p>
+      </li>
+      <li>
+        <h3>한 스팟은 짧고 가볍게 끝나야 한다</h3>
+        <p><b>근거</b><span>자연 명소에 30분 안에 머무는 사람 73%, 미니 게임 1분 이하 79%, 하루 2~3곳 66%, 걸을 거리 500m 이하 65%, 가족의 화면 시간 걱정 53%입니다. <a href="#Q6">Q6</a> · <a href="#Q14">Q14</a> · <a href="#Q17">Q17</a> · <a href="#Q16">Q16</a> · <a href="#Q19">Q19</a></span></p>
+        <p><b>반영</b><span>만남·이야기·미니 게임(1분)·인장을 한 스팟 20~30분 안에 마치고, 하루 2~3곳, 주차장·정류장에서 500m 안쪽 스팟으로 코스를 묶습니다.</span></p>
+      </li>
+      <li>
+        <h3>믿을 수 있는 정보와 신앙 존중이 가장 큰 숙제다</h3>
+        <p><b>근거</b><span>가장 큰 걱정이 ‘AI의 틀린 정보’ 45%이고, 혼자 여행자는 50%가 ‘신앙을 가볍게 다룰까 봐’ 걱정합니다. 반면 예절 약속은 50%가 의미 있다고 했고 번거롭다는 12%뿐입니다. <a href="#Q19">Q19</a> · <a href="#Q21">Q21</a></span></p>
+        <p><b>반영</b><span>신의 대답마다 본풀이 출처를 붙이고 모르는 것은 모른다고 답하게 하며, 신당 앞 예절 약속을 만남의 첫 단계로 고정합니다.</span></p>
+      </li>
+      <li>
+        <h3>동행마다 끌리는 기능이 다르다</h3>
+        <p><b>근거</b><span>가장 끌리는 요소가 가족은 미니 게임 55%, 혼자는 신과 대화 60%, 친구·연인은 여러 곳에서 다시 만나기 41%로 1위가 모두 다르고, 친구·연인은 SNS 신 카드(45%)도 많이 골랐습니다. <a href="#Q12">Q12</a> · <a href="#Q24">Q24</a></span></p>
+        <p><b>반영</b><span>첫 실행에서 동행을 고르게 하고, 가족에게는 미니 게임, 혼자에게는 대화, 친구·연인에게는 다시 만나기와 신 카드 공유를 먼저 보여 줍니다.</span></p>
+      </li>
+      <li>
+        <h3>혼자 여행자에게는 대중교통이 관건이다</h3>
+        <p><b>근거</b><span>혼자 여행자의 50%가 버스로 다니고 60%가 덜 알려진 마을까지는 가고 싶지 않다고 했으며, 수호 길벗에게 길·버스 안내를 바라는 사람이 60%, 갈 수 없으면 가까운 다른 신을 찾겠다는 사람이 45%입니다. <a href="#Q4">Q4</a> · <a href="#Q15">Q15</a> · <a href="#Q25">Q25</a> · <a href="#Q26">Q26</a></span></p>
+        <p><b>반영</b><span>스팟마다 ‘버스로 갈 수 있음’ 표시와 정류장 거리를 넣고, 수호 길벗이 버스 길을 안내하며 가기 어려운 곳은 가까운 대체 신을 추천합니다.</span></p>
+      </li>
+    </ol>
+  </section>
+
   <nav class="toc" id="toc"></nav>
   <div id="report"></div>
 
@@ -410,7 +458,7 @@ function grouped(q) {
 
 const R = { hbar, cols, donut, likert, text };
 document.getElementById('tiles').innerHTML = TILES.map(([v, l]) => `<div class="tile"><div class="num">${v}</div><div class="lab">${l}</div></div>`).join('');
-document.getElementById('toc').innerHTML = PARTS.map((p, i) => `<a href="#part${i}">${esc(p.title)}</a>`).join('');
+document.getElementById('toc').innerHTML = `<a href="#insights">핵심 인사이트</a>` + PARTS.map((p, i) => `<a href="#part${i}">${esc(p.title)}</a>`).join('');
 document.getElementById('report').innerHTML = PARTS.map((p, i) => {
   let lastGrp = null;
   return `<h2 class="part" id="part${i}">${esc(p.title)}</h2>` + (p.intro ? `<p class="grp-note">${esc(p.intro)}</p>` : '') + p.qs.map(q => {
