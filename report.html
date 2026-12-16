@@ -130,6 +130,26 @@
   ol.ins p b { color: var(--ink-2); font-weight: 600; font-size: 13px; padding-top: 1px; }
   ol.ins a { color: var(--ink-2); font-size: 12px; }
 
+  /* 대표 그룹 */
+  section.segs { margin: 0 0 28px; scroll-margin-top: 12px; }
+  section.segs h2 { font-size: 19px; margin: 0 0 4px; }
+  section.segs > p { color: var(--ink-2); font-size: 13px; margin: 0 0 12px; }
+  .seg-bar { display: flex; gap: 2px; height: 34px; margin: 4px 0 14px; }
+  .seg-bar div { background: var(--mid); color: var(--ink); font-size: 12px; display: flex; align-items: center; justify-content: center;
+    white-space: nowrap; overflow: hidden; padding: 0 6px; }
+  .seg-bar div:first-child { border-radius: 6px 0 0 6px; } .seg-bar div:last-child { border-radius: 0 6px 6px 0; }
+  .seg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; }
+  .seg-card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px 18px; }
+  .seg-card .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .seg-card h3 { font-size: 16px; margin: 0; }
+  .seg-card .pc { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .seg-card .who { color: var(--ink-2); font-size: 13px; margin: 2px 0 10px; }
+  .seg-card dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 6px 10px; font-size: 14px; }
+  .seg-card dt { white-space: nowrap; }
+  .seg-card dt { color: var(--ink-2); font-size: 13px; font-weight: 600; padding-top: 1px; }
+  .seg-card dd { margin: 0; }
+  @media (max-width: 600px) { .seg-cards { grid-template-columns: 1fr; } }
+
   #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px;
     padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; max-width: 260px; z-index: 10; line-height: 1.4; }
   [data-tip] { cursor: default; }
@@ -188,6 +208,56 @@
         <p><b>반영</b><span>스팟마다 ‘버스로 갈 수 있음’ 표시와 정류장 거리를 넣고, 수호 길벗이 버스 길을 안내하며 가기 어려운 곳은 가까운 대체 신을 추천합니다.</span></p>
       </li>
     </ol>
+  </section>
+
+  <section class="segs" id="segments">
+    <h2>대표 응답자 그룹 4가지</h2>
+    <p>동행(Q2), 사용 의향(Q11), 신화 관심(Q8에서 신을 3명 이상 알거나 Q18에서 ‘신화 속 이야기’를 고름)으로 100명을 차례로 나눴습니다.
+      가족은 사용 의향이 ‘써 보고 싶다’ 이상인지로, 가족이 아닌 사람은 신화 관심이 있는지로 갈랐습니다. 비율은 100명 기준이고 괄호 안 비율은 그 그룹 안에서의 비율입니다.</p>
+    <div class="seg-bar" role="img" aria-label="그룹 비율: 아이와 모으는 가족 31%, 망설이는 가족 20%, 신화 탐방러 25%, 실속형 뚜벅이 24%">
+      <div style="flex:31" data-tip="아이와 모으는 가족<br>31명 · 31%">아이와 모으는 가족 31%</div>
+      <div style="flex:20" data-tip="망설이는 가족<br>20명 · 20%">망설이는 가족 20%</div>
+      <div style="flex:25" data-tip="신화 탐방러<br>25명 · 25%">신화 탐방러 25%</div>
+      <div style="flex:24" data-tip="실속형 뚜벅이<br>24명 · 24%">실속형 뚜벅이 24%</div>
+    </div>
+    <div class="seg-cards">
+      <div class="seg-card">
+        <div class="hd"><h3>① 아이와 모으는 가족</h3><span class="pc">31%</span></div>
+        <div class="who">가족 중 써 보고 싶다고 답한 31명 · 40대가 52%</div>
+        <dl>
+          <dt>주요 특징</dt><dd>렌터카로 다니고(97%), 덜 알려진 마을까지 가 보고 싶다는 사람이 94%입니다. 예절 약속도 65%가 의미 있다고 봅니다.</dd>
+          <dt>가장 큰 불편</dt><dd>명소에서 사진만 찍고 금방 떠난다(42%). 앱을 쓸 때는 아이의 화면 시간이 늘까 봐 걱정합니다(55%).</dd>
+          <dt>가장 원하는 것</dt><dd>신마다 다른 미니 게임(55%)과 신과 대화하며 친해지기(48%)</dd>
+        </dl>
+      </div>
+      <div class="seg-card">
+        <div class="hd"><h3>② 망설이는 가족</h3><span class="pc">20%</span></div>
+        <div class="who">가족 중 사용 의향이 ‘보통’ 이하인 20명 · 30대가 60%</div>
+        <dl>
+          <dt>주요 특징</dt><dd>첫인상이 좋다는 사람이 20%뿐이고, 사용 의향은 65%가 ‘보통’입니다. 한 명소에 10분도 안 머무는 사람이 40%입니다.</dd>
+          <dt>가장 큰 불편</dt><dd>그곳의 이야기를 알 수 없었고(30%) 금방 지루해졌다(30%). 앱을 쓸 때는 화면 시간(50%)과 AI의 틀린 정보(45%)를 걱정합니다.</dd>
+          <dt>가장 원하는 것</dt><dd>미니 게임(55%)과 대화에서 듣는 신화 속 이야기(50%)</dd>
+        </dl>
+      </div>
+      <div class="seg-card">
+        <div class="hd"><h3>③ 신화 탐방러</h3><span class="pc">25%</span></div>
+        <div class="who">친구·연인 19명, 혼자 6명 · 20대가 52%</div>
+        <dl>
+          <dt>주요 특징</dt><dd>하루 3km 넘게 걷는 사람이 52%이고, 대화에서 신화 속 이야기를 기대하는 사람이 76%입니다. 사용 의향은 32%입니다.</dd>
+          <dt>가장 큰 불편</dt><dd>그곳에 얽힌 이야기를 알 수 없었다(40%). 앱을 쓸 때는 AI가 틀린 정보를 알려 줄까 봐 걱정합니다(52%).</dd>
+          <dt>가장 원하는 것</dt><dd>여러 곳에서 같은 신을 다시 만나 다른 이야기 모으기(52%)와 그 장소에 가야만 만나는 신(44%)</dd>
+        </dl>
+      </div>
+      <div class="seg-card">
+        <div class="hd"><h3>④ 실속형 뚜벅이</h3><span class="pc">24%</span></div>
+        <div class="who">혼자 14명, 친구·연인 10명 · 20대가 54%</div>
+        <dl>
+          <dt>주요 특징</dt><dd>버스로 다니는 사람이 50%이고, 아는 제주 신이 없는 사람이 42%입니다. 사용 의향은 29%이고, 덜 알려진 마을까지는 가고 싶지 않다는 사람이 42%입니다.</dd>
+          <dt>가장 큰 불편</dt><dd>그곳에 얽힌 이야기를 알 수 없었다(46%). 앱을 쓸 때는 AI의 틀린 정보(42%)와 신앙을 가볍게 다루는 것(33%)을 걱정합니다.</dd>
+          <dt>가장 원하는 것</dt><dd>신과 대화하며 친해지기(46%), 대화에서는 날씨·길·안전 같은 여행 도움(42%)</dd>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <nav class="toc" id="toc"></nav>
@@ -458,7 +528,7 @@ function grouped(q) {
 
 const R = { hbar, cols, donut, likert, text };
 document.getElementById('tiles').innerHTML = TILES.map(([v, l]) => `<div class="tile"><div class="num">${v}</div><div class="lab">${l}</div></div>`).join('');
-document.getElementById('toc').innerHTML = `<a href="#insights">핵심 인사이트</a>` + PARTS.map((p, i) => `<a href="#part${i}">${esc(p.title)}</a>`).join('');
+document.getElementById('toc').innerHTML = `<a href="#insights">핵심 인사이트</a><a href="#segments">대표 그룹</a>` +PARTS.map((p, i) => `<a href="#part${i}">${esc(p.title)}</a>`).join('');
 document.getElementById('report').innerHTML = PARTS.map((p, i) => {
   let lastGrp = null;
   return `<h2 class="part" id="part${i}">${esc(p.title)}</h2>` + (p.intro ? `<p class="grp-note">${esc(p.intro)}</p>` : '') + p.qs.map(q => {
