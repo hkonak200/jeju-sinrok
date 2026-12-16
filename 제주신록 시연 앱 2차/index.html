@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주신록 시연 앱 2차</title>
+<style>
+:root{--ink:#1F2421;--paper:#F6F3EC;--teal:#1F6F78;--tang:#E0761C;--tangL:#FCE3CC;--gray:#6B6F6A;--line:#C9C1B0;--purple:#5B4A8A;--red:#D0342C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#E9E3D6;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.stage{min-height:100%;display:flex;gap:28px;align-items:center;justify-content:center;padding:24px}
+/* 발표자 메뉴 */
+#pres{width:280px;background:#fff;border-radius:18px;padding:18px;font-size:13px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.08);align-self:center}
+#pres h1{font-size:17px}
+#pres h2{font-size:12.5px;margin:14px 0 6px;color:var(--gray)}
+#pres .fine{font-size:11.5px;color:var(--gray);margin-top:12px}
+#pres .jump{display:grid;gap:6px}
+#pres .jump button,#pres .row button{text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+#pres .jump button small{display:block;color:var(--gray);font-size:11.5px}
+#pres .row{display:flex;flex-wrap:wrap;gap:6px}
+#pres .row button{flex:1 1 auto;text-align:center}
+#pres .row button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#presBtn{display:none}
+/* 휴대폰 */
+.phone{position:relative;width:390px;height:800px;max-height:calc(100vh - 48px);border-radius:40px;overflow:hidden;background:#BFDCE0;box-shadow:0 0 0 10px #1F2421,0 20px 50px rgba(0,0,0,.25)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:absolute;top:14px;left:12px;right:12px;display:flex;gap:8px;align-items:center;z-index:5}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:20px;padding:4px 10px 4px 4px;font-size:12.5px}
+.chip img,.chip .gl{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--tangL)}
+.top .sp{flex:1}
+.pill{background:var(--tang);color:#fff;font-weight:700;border-radius:20px;padding:7px 13px;font-size:13px}
+.pgBtn{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:6px 11px;font-size:12.5px;font-weight:700}
+#banner{position:absolute;top:60px;left:12px;right:12px;z-index:6;display:none;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px}
+#banner.show{display:block}
+.bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
+#say{background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 2px 10px rgba(0,0,0,.08);display:none}
+#say.show{display:block}
+#say b{color:var(--teal)}
+#say .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+.btn.o{background:var(--tang)}
+.btn.t{background:var(--teal)}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+#meet{align-self:center;background:var(--tang);color:#fff;font-weight:700;font-size:16px;border-radius:26px;padding:12px 28px;box-shadow:0 4px 14px rgba(224,118,28,.45);display:none;animation:pulse 1.6s infinite}
+#meet.show{display:block}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.strip{background:#FFF6EA;border:2px solid var(--tang);border-radius:16px;padding:8px 8px 10px}
+.strip .hd{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-bottom:6px;padding:0 2px}
+.strip .hd .sp{flex:1}
+.tg{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 9px;font-size:11.5px;font-weight:400}
+.tg.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.ask{background:var(--purple);color:#fff;border-radius:14px;padding:4px 10px;font-size:12px}
+.cards{display:flex;gap:7px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 76px;height:92px;border-radius:10px;background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.3;padding:4px}
+.card .q{font-size:22px;font-weight:700}
+.card .nm{font-weight:700;font-size:12px}
+.card .ds{color:var(--gray)}
+.card.got{background:var(--tangL);border-color:var(--tang)}
+.card.got img,.card.got .gl{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-bottom:2px}
+.card.heard{border-style:dashed}
+.card.sel{box-shadow:0 0 0 3px var(--teal)}
+.card .here{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--tang);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 6px;white-space:nowrap}
+.card .bus{position:absolute;top:3px;right:4px;font-size:10px}
+.empty{font-size:12px;color:var(--gray);padding:12px}
+/* 덮는 화면 */
+.ov{position:absolute;inset:0;z-index:20;background:var(--paper);display:none;flex-direction:column;overflow-y:auto}
+.ov.show{display:flex}
+.ovh{display:flex;align-items:center;gap:8px;padding:18px 16px 8px}
+.ovh h2{font-size:18px;flex:1}
+.x{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:16px}
+.pad{padding:8px 18px 22px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6}
+.pad h3{font-size:20px;line-height:1.35}
+.pad .sub{color:var(--gray);font-size:13px}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.opt.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.opt .em{font-size:26px}
+.opt b{display:block;font-size:15px}
+.opt small{color:var(--gray);font-size:12.5px}
+.rec{display:inline-block;background:var(--tang);color:#fff;font-size:11px;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.opt img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--tangL)}
+.link{color:var(--purple);font-weight:700;text-decoration:underline;font-size:13.5px;align-self:center}
+.dots{display:flex;gap:6px;justify-content:center;padding-top:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--teal);width:20px;border-radius:4px}
+.note{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--gray);line-height:1.55}
+.note.p{border-left:4px solid var(--purple)}
+.foot{margin-top:auto;padding:0 18px 22px;display:flex;flex-direction:column;gap:8px}
+.foot .btn{padding:13px;font-size:15px;border-radius:14px}
+/* 걷는 중 */
+#walk{background:#14302f;color:#fff;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px}
+#walk .big{font-size:22px;font-weight:700}
+#walk .bar{width:80%;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+#walk .bar i{display:block;height:100%;width:0;background:var(--tang)}
+#walk .talk{font-size:14px;line-height:1.6;opacity:.9;min-height:46px}
+/* 만남 */
+.hero{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.hero .face{width:150px;height:150px;border-radius:50%;overflow:hidden;background:var(--tangL);border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.hero .face img,.hero .face svg{width:100%;height:100%;object-fit:cover;display:block}
+.hero .ai{font-size:11px;color:var(--gray)}
+.promise label{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;border:1.5px solid var(--line)}
+.promise input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal)}
+.story p{background:#fff;border-radius:12px;padding:10px 12px}
+.src{display:none}
+.src.show{display:block}
+.game{position:relative;height:300px;border-radius:16px;background:linear-gradient(#BFDCE0,#9CC9C9);overflow:hidden;user-select:none}
+.game.land{background:linear-gradient(#DCEBE7,#C9DDB8)}
+.game .it{position:absolute;font-size:34px;line-height:1;transition:transform .15s;cursor:pointer;padding:6px}
+.game .it.glow{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px var(--tang))}
+.game .it.hit{transform:scale(1.6);opacity:0;transition:.3s}
+.game .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(246,243,236,.92);text-align:center;padding:20px;font-size:14px}
+.ghd{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.meter{height:10px;background:#fff;border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.stamp{width:170px;height:170px;border-radius:50%;border:6px double var(--red);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px;transform:rotate(-8deg);animation:stamp .5s ease-out;background:#fff}
+.stamp small{font-size:12px}
+@keyframes stamp{from{transform:scale(2.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+/* 신록 책 */
+.tabs{display:flex;gap:6px;padding:0 16px 8px;overflow-x:auto}
+.tabs button{border:1.5px solid var(--teal);color:var(--teal);border-radius:16px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.tabs button.on{background:var(--teal);color:#fff}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 22px}
+.bcard{perspective:800px;height:230px}
+.bcard .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.bcard.flip .in{transform:rotateY(180deg)}
+.bcard .fc,.bcard .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.45;overflow:hidden}
+.bcard .fc{background:#fff;border:2px solid var(--tang);align-items:center;text-align:center}
+.bcard .fc img,.bcard .fc .gl{width:96px;height:96px;border-radius:12px;object-fit:cover}
+.bcard .bk{background:#FFF6EA;border:2px solid var(--tang);transform:rotateY(180deg)}
+.bcard.emp .fc{border:2px dashed var(--ink);justify-content:center}
+.bcard .nm{font-weight:700;font-size:15px}
+.bcard .later{margin-top:auto;border:1.5px dashed #8A8E88;border-radius:8px;padding:4px 6px;color:var(--gray);font-size:11px}
+/* 물어보기 */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:15;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px 20px;box-shadow:0 -6px 24px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .25s}
+.sheet.show{transform:none}
+.sheet h2{font-size:16px}
+.sheet .qs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sheet .qs button{border:1.5px solid var(--purple);color:var(--purple);border-radius:16px;padding:6px 11px;font-size:13px}
+.sheet .ans{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;min-height:44px}
+#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;font-size:13px;max-width:330px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+.set{background:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.set h4{font-size:14px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:8px;font-size:13px;background:var(--paper)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.use{height:12px;background:var(--paper);border-radius:6px;overflow:hidden}
+.use i{display:block;height:100%;background:var(--teal)}
+.set ul{padding-left:18px;font-size:13px;line-height:1.7}
+@media (max-width:760px){
+ .stage{padding:0;display:block}
+ .phone{width:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
+ #pres{display:none;position:fixed;inset:10px;z-index:100;width:auto;overflow-y:auto}
+ #pres.show{display:block}
+ #presBtn{display:block;position:fixed;left:6px;bottom:6px;z-index:101;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 7px}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<aside id="pres" aria-label="발표자 메뉴">
+ <h1>제주신록 시연 앱 2차</h1>
+ <p style="margin-top:6px">docs/화면목록.md의 화면 다섯 개(첫 실행 · 홈 · 만남 · 신록 책 · 보호자)로 만든 시연판입니다. 이 패널은 발표자용이라 실제 앱에는 없습니다.</p>
+ <h2>장소로 바로 가기 (위치 흉내)</h2>
+ <div class="jump" id="jump"></div>
+ <h2>시연 조건</h2>
+ <div class="row"><button type="button" id="pYd">영등철 (음력 2월)</button><button type="button" id="pWin">게임 바로 성공</button></div>
+ <div class="row" style="margin-top:6px"><button type="button" id="pTime">사용 시간 +15분</button><button type="button" id="pReset">처음부터 다시</button></div>
+ <p class="fine">신화 이야기는 원서 대조 전 초안입니다. 캐릭터 그림은 Gemini로 만든 AI 생성 이미지이며, 요왕과 백조 십일도령은 임시 그림입니다. 버스 정보와 걸리는 시간은 시연용 예시입니다. 지도는 제주 북동부를 단순하게 그린 것입니다.</p>
+ <button type="button" id="presClose" class="btn g" style="display:none;margin-top:10px">닫기</button>
+</aside>
+<button type="button" id="presBtn">발표자 메뉴</button>
+
+<main class="phone" id="phone">
+ <svg id="map" aria-label="제주 북동부 지도"></svg>
+ <div class="top">
+  <div class="chip" id="gChip"></div>
+  <span class="sp"></span>
+  <button type="button" class="pill" id="bookBtn">신록 0/5</button>
+  <button type="button" class="pgBtn" id="parentBtn">⚙ 보호자</button>
+ </div>
+ <div id="banner"></div>
+ <div class="bottom">
+  <div id="say"></div>
+  <button type="button" id="meet">신을 만나기</button>
+  <div class="strip">
+   <div class="hd">신록 책 띠 · 가까운 순<span class="sp"></span><button type="button" class="tg" id="busOnly">🚌 버스로 갈 곳만</button><button type="button" class="ask" id="askBtn">💬 물어보기</button></div>
+   <div class="cards" id="cards"></div>
+  </div>
+ </div>
+ <section class="sheet" id="ask" aria-label="수호신에게 물어보기">
+  <div style="display:flex;align-items:center"><h2 style="flex:1">수호신에게 물어보기</h2><button type="button" class="x" id="askClose" aria-label="닫기">✕</button></div>
+  <p class="sub" style="font-size:12px;color:var(--gray);margin-top:2px">시연에서는 정해진 질문만 할 수 있어요.</p>
+  <div class="qs" id="askQs"></div>
+  <div class="ans" id="askAns">궁금한 걸 눌러 보렴.</div>
+ </section>
+ <section class="ov" id="walk" aria-live="polite"></section>
+ <section class="ov" id="enc"></section>
+ <section class="ov" id="book"></section>
+ <section class="ov" id="parent"></section>
+ <section class="ov" id="rest"></section>
+ <section class="ov" id="start"></section>
+ <div id="toast"></div>
+</main>
+</div>
+
+<script>
+{
+const W0=126.48,N0=33.57,KX=9300,KY=11100,R=50,SPEED=85;
+const C=(lon,lat)=>[(lon-W0)*KX,(N0-lat)*KY];
+const coastLL=[[126.48,33.505],[126.51,33.515],[126.53,33.522],[126.545,33.523],[126.57,33.522],[126.6,33.528],[126.625,33.536],[126.645,33.545],[126.665,33.546],[126.69,33.553],[126.715,33.557],[126.74,33.562],[126.76,33.561],[126.79,33.559],[126.815,33.552],[126.835,33.54],[126.855,33.528],[126.875,33.522],[126.895,33.515],[126.905,33.497],[126.925,33.48],[126.94,33.468],[126.948,33.462],[126.932,33.455],[126.915,33.445],[126.91,33.425],[126.905,33.405],[126.895,33.37],[126.48,33.37]];
+const LAND=coastLL.map(p=>C(p[0],p[1]));
+const UC=C(126.953,33.505);
+const UDO=Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2;return[UC[0]+Math.cos(a)*125*(1+.12*Math.sin(3*a)),UC[1]+Math.sin(a)*185]});
+const inPoly=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const onLand=(x,y)=>inPoly(x,y,LAND)||inPoly(x,y,UDO);
+
+const GUARD={
+ samseung:{name:'삼승할망',role:'아기와 아이를 돌보는 생명의 신',img:'img/samseung.webp',fit:'처음 제주에 온 어린아이 가족',
+  L:{start:'아가, 반갑구나. 제주 곳곳에 신들이 숨어 계신단다. 지도를 눌러 천천히 걸어 보렴.',near:n=>`가까이에 ${n}의 기운이 느껴지는구나. 반짝이는 곳을 눌러 보렴.`,sea:'바다로는 들어가지 않는단다. 길로만 다니자꾸나.',lock:'어둡거나 날씨가 궂을 땐 바닷가와 오름 미션은 쉬어 간단다.',season:'영등할망은 음력 2월에만 제주에 머무신단다. 지금은 이야기만 듣고, 영등철에 다시 오자꾸나.',vow:'여기는 마을 분들이 지금도 소중히 모시는 당이란다. 약속부터 하자꾸나.',meet:n=>`저기 ${n}님이 계시는구나. 공손히 인사드리자.`,got:n=>`${n}님을 도감에 모셨구나. 참 잘했다.`,drive:'차로 가는 동안은 창밖 오름을 세어 보렴.',park:'여기서부터는 걸어가자꾸나.',all:'다섯 신을 모두 만났구나. 제주가 한결 가까워졌지?'}},
+ jacheongbi:{name:'자청비',role:'오곡 씨앗을 가져온 농사의 여신',img:'img/jacheongbi.webp',fit:'다시 온 활동형 가족',
+  L:{start:'안녕! 나는 자청비야. 제주 곳곳에 신들이 숨어 있어. 지도를 눌러서 같이 걸어 보자!',near:n=>`저기 ${n}의 기운이 반짝여! 눌러 봐!`,sea:'바다는 들어가면 위험해! 길로만 다니자.',lock:'지금은 바닷가랑 오름이 위험해. 밝고 맑은 날 다시 오자!',season:'영등할망은 음력 2월에만 제주에 계셔. 오늘은 이야기만 듣고 영등철에 다시 오자!',vow:'여기는 마을 사람들이 소중히 여기는 곳이야. 약속부터 하고 가자!',meet:n=>`${n}님이다! 우리 같이 인사하자!`,got:n=>`${n}님이 도감에 들어왔어! 최고야!`,drive:'출발! 창밖에 오름이 몇 개 보이는지 세어 봐!',park:'다 왔다! 여기부터는 걸어가자.',all:'다섯 신을 다 모았어! 우리 정말 멋진 탐험대야!'}}
+};
+
+const GODS=[
+ {id:'yeongdeung',name:'영등할망',role:'봄바람을 타고 바다를 찾아오는 바람의 신',place:'칠머리당',area:'사라봉 아래',ll:[126.5455,33.5185],img:'img/yeongdeung.webp',tag:'해안',dang:true,
+  story:['해마다 음력 2월 초하루가 되면, 영등할망이 바람을 타고 제주에 찾아와요.','할망은 바닷가 마을을 돌며 바다에 소라, 전복, 미역 씨앗을 뿌려 주고, 보름쯤 머문 뒤 우도 쪽으로 떠난대요.','할망이 딸을 데리고 오면 바람이 많이 불고, 며느리를 데리고 오면 비가 온다고 전해져요. 그래서 사람들은 그해 날씨를 보고 할망이 누구와 왔는지 짐작했대요.','제주 칠머리당 영등굿은 유네스코 인류무형문화유산이에요.'],
+  field:'사라봉 산책로 난간 안쪽에서 오늘 바람과 날씨를 살펴보고, 할망이 누구와 왔을지 가족이 함께 맞혀 보세요.',
+  q:'영등할망이 오는 날 바람이 많이 불면, 누구와 함께 왔다고 할까요?',a:['딸','며느리','손자'],ok:0,hint:'이야기에서 바람이 불 때와 비가 올 때를 다시 떠올려 봐요.',next:'yowang',season:true},
+ {id:'yowang',name:'요왕',role:'바닷속 궁궐에 사는 바다의 임금',place:'해녀박물관 일대',area:'구좌읍 하도리',ll:[126.8615,33.5215],img:null,glyph:'wave',tag:'해안',
+  story:['요왕은 깊은 바닷속 궁궐에 사는 바다의 임금이에요.','해녀들은 물에 들기 전, 오늘도 무사히 돌아오게 해 달라고 요왕에게 빌었대요. 굿에서 요왕을 맞이하는 순서를 요왕맞이라고 불러요.','요왕은 바다를 아끼는 사람을 좋아해요. 바닷가에 쓰레기를 남기지 않는 것도 요왕에게 하는 인사예요.'],
+  field:'해안 산책로에서 돌담으로 둥글게 둘러싼 불턱을 찾아보세요. 바닷물에는 들어가지 않아요.',
+  q:'해녀들이 불턱에서 불을 피운 까닭은 무엇일까요?',a:['물질 뒤 언 몸을 녹이려고','물고기를 구워 먹으려고','멀리 있는 배를 부르려고'],ok:0,hint:'차가운 바닷속에서 오래 일하고 나오면 몸이 어떨까요?',next:'baekjutto'},
+ {id:'seolmundae',name:'설문대할망',role:'치마폭에 흙을 날라 섬을 만든 거인 할망',place:'제주돌문화공원',area:'조천읍 교래리',ll:[126.6605,33.4475],img:'img/seolmundae.webp',tag:'공원',
+  story:['아주 먼 옛날, 구름보다 키가 큰 설문대할망이 치마폭에 흙을 담아 날라서 제주섬을 만들었대요.','흙을 쌓고 또 쌓아 한라산이 생겼고, 치마의 터진 구멍으로 흙이 조금씩 떨어진 자리마다 오름이 생겼대요.','그래서 제주에는 오름이 360개가 넘는대요. 할망 이야기는 마을마다 조금씩 다르게 전해져요.'],
+  field:'공원 산책로에서 한라산 쪽을 바라보며 이야기를 듣고, 눈에 보이는 오름이 몇 개인지 가족이 함께 세어 보세요.',
+  q:'설문대할망의 치마 구멍으로 떨어진 흙은 무엇이 되었을까요?',a:['오름','폭포','동굴'],ok:0,hint:'제주에 360개가 넘게 있는 작은 산이에요.',next:'baekjutto'},
+ {id:'baekjutto',name:'백주또',role:'제주 마을 당신들의 어머니',place:'송당 본향당',area:'구좌읍 송당리 · 출입문 밖',ll:[126.7895,33.4625],img:'img/baekjutto.webp',tag:'마을 당',dang:true,
+  story:['백주또는 송당 마을을 지키는 여신이에요. 멀리서 제주로 건너와 소로소천국과 짝을 이루었대요.','백주또는 아들 열여덟, 딸 스물여덟을 낳았고, 손자는 일흔여덟이나 되었대요.','자손들은 제주 곳곳의 마을로 흩어져 그 마을을 지키는 당신이 되었어요. 그래서 백주또를 많은 당신들의 어머니라고 불러요.'],
+  field:'예절 안내를 읽고, 당 밖에서 조용히 둘러보세요. 당 안에는 들어가지 않아요.',
+  q:'백주또의 자손들은 어디로 갔을까요?',a:['제주 곳곳의 마을','바닷속 궁궐','하늘나라'],ok:0,hint:'자손들은 마을을 지키는 신이 되었어요.',next:'sibil'},
+ {id:'sibil',name:'백조 십일도령',role:'와흘 마을을 지키는 조용한 젊은 신',place:'와흘 본향당',area:'조천읍 와흘리 · 출입문 밖',ll:[126.6975,33.4915],img:null,glyph:'tree',tag:'마을 당',dang:true,
+  story:['와흘 마을에는 송당 백주또의 열한째 아들로 전해지는 신이 있어요.','어머니 곁을 떠나 와흘로 와서, 마을의 신목 곁에서 마을 사람들을 조용히 지켜 준대요.','마을 사람들은 지금도 이 당을 소중히 여겨요. 그래서 우리는 출입문 밖에서만 조용히 인사해요.'],
+  field:'출입문 밖에서 인사한 뒤, 문 밖에서 보이는 새 신목을 찾아보세요. 나무는 만지지 않아요.',
+  q:'와흘 본향당에서 우리는 어디에서 인사할까요?',a:['출입문 밖','당 안 나무 옆','제단 앞'],ok:0,hint:'마을 사람들이 지금도 모시는 곳이라 안에는 들어가지 않아요.',next:'seolmundae'}
+];
+GODS.forEach(g=>{[g.x,g.y]=C(g.ll[0],g.ll[1])});
+const G=id=>GODS.find(g=>g.id===id);
+const START=C(126.528,33.512);
+const OREUM=[['거문오름',126.7185,33.4545,46],['다랑쉬오름',126.8215,33.4775,40],['용눈이오름',126.8315,33.4605,34],['사라봉',126.5445,33.5155,18],['지미봉',126.8985,33.5003,28],['아부오름',126.7735,33.4495,26],['백약이오름',126.807,33.433,30],['성산일출봉',126.9395,33.4595,26],['민오름',126.703,33.452,24]];
+const VIL=[['제주시',126.505,33.505],['삼양',126.595,33.519],['조천',126.638,33.532],['함덕',126.668,33.536],['북촌',126.703,33.543],['김녕',126.757,33.549],['월정',126.795,33.548],['세화',126.842,33.517],['하도',126.885,33.508],['종달',126.898,33.488],['송당',126.772,33.474],['교래',126.676,33.43],['선흘',126.715,33.512],['성산',126.915,33.452],['우도',126.953,33.505]];
+const FOREST=[[126.705,33.5],[126.725,33.495],[126.74,33.485],[126.715,33.485],[126.645,33.435],[126.66,33.425],[126.635,33.42]];
+
+const R2=30; // 도착 반경 300m (지도 1단위 ≈ 10m)
+const CH={seolmundae:'한라산',baekjutto:'오름',yeongdeung:'바다',yowang:'바다',sibil:'숲길'};
+const CHAPTERS=['한라산','오름','바다','숲길'];
+const EXTRA={
+ yeongdeung:{bus:true,busWalk:3,gate:'사라봉 산책로 아래, 바다 쪽 돌담 안이 칠머리당이에요. 출입문 밖에서 멈춰요.',
+  game:{title:'할망의 바다 씨앗 모으기',how:'영등할망이 뿌린 바다 씨앗(소라·미역·전복)만 눌러 모아요.',good:['🐚','🌿','🦪'],bad:['🛍️','🪨'],sea:true,hint:'소라, 미역, 전복이 씨앗이에요. 비닐과 돌은 그냥 두어요.'}},
+ yowang:{bus:true,busWalk:5,gate:'박물관 앞 해안 산책로로 가요. 바닷물에는 들어가지 않아요.',
+  game:{title:'바닷가 쓰레기 줍기',how:'요왕은 바다를 아끼는 사람을 좋아해요. 쓰레기만 눌러 주워요.',good:['🥤','🧴','🛍️'],bad:['🦀','🐚'],sea:true,hint:'게와 소라는 바다 식구예요. 쓰레기만 주워요.'}},
+ seolmundae:{bus:true,busWalk:2,gate:'공원 정문을 지나 산책로를 따라가요. 한라산이 보이는 곳에서 멈춰요.',
+  game:{title:'흙을 날라 오름 쌓기',how:'설문대할망 치마폭에서 떨어지는 흙덩이만 눌러 모아요.',good:['🟫'],bad:['💧','☁️'],hint:'갈색 흙덩이만 모아요. 물방울과 구름은 흙이 아니에요.'}},
+ baekjutto:{bus:false,gate:'주차장에서 돌담 골목 오른쪽으로 50m, 작은 표지가 있는 출입문이에요. 문 밖에서 멈춰요.',
+  game:{title:'자손 신들을 마을로 보내기',how:'흩어진 백주또의 자손 신들만 눌러 마을로 보내요.',good:['👦','👧'],bad:['🦊','🐗'],hint:'아이 모양이 자손 신이에요. 들짐승은 피해요.'}},
+ sibil:{bus:true,busWalk:8,gate:'마을 안길 끝, 신목이 보이는 출입문 밖에서 멈춰요.',
+  game:{title:'신목에 날아온 새 세기',how:'출입문 밖에서 보이는 신목에 새가 날아와요. 새만 눌러 세어요.',good:['🐦'],bad:['🐝','🍂'],hint:'날개가 있는 새만 세요. 벌과 낙엽은 아니에요.'}}
+};
+const SRC='현용준, 『제주도 무속자료사전』(1980) · 진성기, 『제주도 무가본풀이사전』(1991)의 본풀이를 바탕으로 쓴 초안이에요. 원서 대조 전이라 내용이 바뀔 수 있어요.';
+const SPOTS=[
+ {name:'제주시 출발',who:'처음 위치',ll:[126.528,33.512]},
+ {name:'송당 본향당 주차장',who:'박서연 · 오후 2시',ll:[126.7912,33.4610]},
+ {name:'함덕 해변 벤치',who:'이준호 · 근처에 신이 없음',ll:[126.668,33.543]},
+ {name:'와흘 본향당 앞',who:'최유나 · 오전 9시',ll:[126.6988,33.4902]},
+ {name:'칠머리당 근처 정류장',who:'정민재 · 버스 20분 대기',ll:[126.5468,33.5174]}
+];
+const COMP={family:{em:'👨‍👩‍👦',t:'가족',d:'아이와 함께 왔어요',g:'samseung'},pair:{em:'🧑‍🤝‍🧑',t:'친구 · 연인',d:'둘이서 천천히 둘러봐요',g:'jacheongbi'},solo:{em:'🎒',t:'혼자',d:'버스로 다니는 뚜벅이 여행',g:'jacheongbi'}};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='sinrok-demo-v2';
+const today=()=>{const d=new Date();return`${d.getMonth()+1}월 ${d.getDate()}일`};
+const fresh=()=>({started:false,comp:null,g:null,loc:null,limit:60,used:0,notify:true,col:{},heard:{},x:START[0],y:START[1],target:null,yd:false,busOnly:false});
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const gl=()=>GUARD[S.g]||GUARD.samseung;
+const dist=g=>Math.hypot(g.x-S.x,g.y-S.y);
+const fmt=d=>d<100?`${Math.max(10,Math.round(d)*10)}m`:`${(d/100).toFixed(1)}km`;
+const seasonLock=g=>g.season&&!S.yd;
+const solo=()=>S.comp==='solo';
+const jx=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?a:b};
+const ro=w=>{const c=(w.charCodeAt(w.length-1)-0xAC00)%28;return c&&c!==8?"으로":"로"};
+const mins=d=>Math.max(3,Math.round(d/100*(solo()?3:1.6)));
+
+/* ---------- 그림 ---------- */
+function glyph(g){
+ if(g.glyph==='wave')return`<svg class="gl" viewBox="0 0 100 100"><rect width="100" height="100" fill="#3f9c9a"/><path d="M0 70q12-10 25 0t25 0 25 0 25 0V100H0z" fill="#2f7f7d"/><path d="M30 46l8-16 12 12 12-12 8 16z" fill="#f0892b"/><circle cx="50" cy="56" r="10" fill="#f7f0e1"/></svg>`;
+ return`<svg class="gl" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cfe3c3"/><rect x="10" y="72" width="80" height="16" rx="4" fill="#3d3f42"/><circle cx="36" cy="44" r="18" fill="#5f8f4e"/><circle cx="64" cy="40" r="20" fill="#6f9f5b"/><rect x="33" y="52" width="6" height="22" fill="#7a5a3a"/><rect x="61" y="50" width="6" height="24" fill="#7a5a3a"/></svg>`;
+}
+const pic=g=>g.img?`<img src="${g.img}" alt="${esc(g.name)} 그림">`:glyph(g);
+const aiNote=g=>g.img?'AI 생성 그림':'임시 그림 (그리는 중)';
+
+/* ---------- 말하기 ---------- */
+let voiceOn=true;
+function speak(t){try{if(!voiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=1;speechSynthesis.speak(u)}catch(e){}}
+function toast(t,ms=2600){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),ms)}
+
+/* ---------- 지도 ---------- */
+const svg=$('#map'),NS='http://www.w3.org/2000/svg';
+function mapBase(){
+ const P=a=>a.map(p=>p.join(',')).join(' ');
+ let h=`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#BFDCE0"/>`;
+ h+=`<polygon points="${P(LAND)}" fill="#DCEBE7" stroke="#9CC4BE" stroke-width="3"/><polygon points="${P(UDO)}" fill="#DCEBE7" stroke="#9CC4BE" stroke-width="3"/>`;
+ FOREST.forEach(f=>{const[x,y]=C(f[0],f[1]);h+=`<circle cx="${x}" cy="${y}" r="70" fill="#C9DDB8" opacity=".8"/>`});
+ OREUM.forEach(o=>{const[x,y]=C(o[1],o[2]);h+=`<circle cx="${x}" cy="${y}" r="${o[3]}" fill="#B9D3A5" stroke="#97B985" stroke-width="2"/><text x="${x}" y="${y+o[3]+20}" font-size="17" text-anchor="middle" fill="#5d7a4f">${o[0]}</text>`});
+ VIL.forEach(v=>{const[x,y]=C(v[1],v[2]);h+=`<text x="${x}" y="${y}" font-size="20" text-anchor="middle" fill="#6B6F6A" font-weight="700">${v[0]}</text>`});
+ return h;
+}
+const BASE=mapBase();
+function drawMap(){
+ const W=svg.clientWidth||390,H=svg.clientHeight||800,vw=520,vh=vw*H/W;
+ const cx=S.x,cy=S.y+vh*0.18;
+ svg.setAttribute('viewBox',`${cx-vw/2} ${cy-vh/2} ${vw} ${vh}`);
+ let h=BASE;
+ const t=S.target&&G(S.target);
+ if(t)h+=`<line x1="${S.x}" y1="${S.y}" x2="${t.x}" y2="${t.y}" stroke="#E0761C" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 14" opacity=".95"/>`;
+ GODS.forEach(g=>{
+  const got=S.col[g.id],sel=S.target===g.id;
+  h+=`<g class="mk" data-id="${g.id}" style="cursor:pointer"><circle cx="${g.x}" cy="${g.y}" r="${R2}" fill="${got?'#FCE3CC':'#E0761C'}" opacity="${got?.5:.15}"/>`+
+  `<circle cx="${g.x}" cy="${g.y}" r="17" fill="${got?'#FCE3CC':'#fff'}" stroke="${sel?'#1F6F78':'#E0761C'}" stroke-width="${sel?5:3}"/>`+
+  `<text x="${g.x}" y="${g.y+7}" font-size="${got?15:20}" font-weight="700" text-anchor="middle" fill="${got?'#9A4A08':'#E0761C'}">${got?'✓':'?'}</text></g>`;
+ });
+ h+=`<circle cx="${S.x}" cy="${S.y}" r="22" fill="#1F6F78" opacity=".18"/><circle cx="${S.x}" cy="${S.y}" r="10" fill="#1F6F78" stroke="#fff" stroke-width="4"/>`;
+ svg.innerHTML=h;
+}
+svg.addEventListener('click',e=>{const m=e.target.closest('.mk');if(m)pick(m.dataset.id)});
+addEventListener('resize',drawMap);
+
+/* ---------- 홈 ---------- */
+function order(){return GODS.slice().sort((a,b)=>dist(a)-dist(b))}
+const isOpen=g=>!S.col[g.id]&&!(S.heard[g.id]==="season"&&seasonLock(g));
+function nearestOpen(){return order().find(isOpen)}
+function nearHere(){return GODS.find(g=>dist(g)<=R2)}
+function home(){
+ drawMap();
+ const g=gl();
+ $('#gChip').innerHTML=`${g.img?`<img src="${g.img}" alt="">`:''}<span>수호신 <b>${esc(g.name)}</b></span>`;
+ $('#bookBtn').textContent=`신록 ${Object.keys(S.col).length}/${GODS.length}`;
+ $('#busOnly').classList.toggle('on',S.busOnly);
+ const here=nearHere();
+ $('#meet').classList.toggle('show',!!here);
+ if(here)$('#meet').textContent=S.col[here.id]?`${here.name} 다시 만나기`:'신을 만나기';
+ const list=order().filter(x=>!S.busOnly||EXTRA[x.id].bus||S.col[x.id]);
+ const no=nearestOpen();
+ $('#cards').innerHTML=list.length?list.map(x=>{
+  const got=S.col[x.id],hd=S.heard[x.id],e=EXTRA[x.id];
+  const bus=got?'':e.bus?'<span class="bus" title="버스로 갈 수 있음">🚌</span>':'<span class="bus" title="버스가 드묾" style="opacity:.45">🚗</span>';
+  const badge=no&&x.id===no.id?'<span class="here">지금 여기</span>':'';
+  if(got)return`<button type="button" class="card got" data-id="${x.id}">${pic(x)}<span class="nm">${esc(x.name)}</span><span class="ds" style="color:#9A4A08">모심</span></button>`;
+  return`<button type="button" class="card${hd?' heard':''}${S.target===x.id?' sel':''}" data-id="${x.id}">${badge}${bus}<span class="q">?</span><span class="ds">${esc(x.place)}</span><span class="ds"><b style="color:var(--ink)">${fmt(dist(x))}</b>${hd==='season'?'<br>영등철에 다시':hd?'<br>이야기만 들음':''}</span></button>`;
+ }).join(''):'<p class="empty">버스로 갈 수 있는 빈 카드가 없어요.</p>';
+ save();
+}
+$('#cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)pick(c.dataset.id)});
+$('#busOnly').onclick=()=>{S.busOnly=!S.busOnly;home();toast(S.busOnly?'버스로 갈 수 있는 곳만 보여요':'모든 곳을 보여요')};
+
+function say(html,acts=[]){
+ const el=$('#say');
+ el.innerHTML=`<b>${esc(gl().name)}</b> ${html}`+(acts.length?`<div class="acts">${acts.map((a,i)=>`<button type="button" class="btn ${a.c||''}" data-i="${i}">${a.t}</button>`).join('')}</div>`:'');
+ el.classList.add('show');
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>acts[b.dataset.i].f());
+}
+function hush(){$('#say').classList.remove('show')}
+
+function travel(g){
+ const d=dist(g);
+ if(d<=150)return{mode:'걸어서',min:Math.max(2,Math.round(d/8))};
+ if(solo())return EXTRA[g.id].bus?{mode:'버스로',min:mins(d)}:{mode:'택시로',min:Math.round(d/100*1.4)};
+ return{mode:'차로',min:Math.max(3,Math.round(d/100*1.4))};
+}
+function pick(id){
+ const g=G(id);
+ if(S.col[id]&&dist(g)>R2){openBook(CH[id],id);return}
+ S.target=id;home();
+ if(dist(g)<=R2){say(`여기가 바로 <b>${esc(g.place)}</b>${jx(g.place,"이란다","란다")}. '신을 만나기'를 눌러 보렴.`);return}
+ const t=travel(g),e=EXTRA[id];
+ let line=`<b>${esc(g.place)}</b>까지 ${fmt(dist(g))}, ${t.mode} 약 ${t.min}분이야.`;
+ if(t.mode==='버스로')line+=` 정류장에서 걸어서 ${e.busWalk}분 (예시 정보).`;
+ if(solo()&&!e.bus){
+  const alt=order().find(x=>isOpen(x)&&EXTRA[x.id].bus&&x.id!==id&&dist(x)>R2);
+  line+=` 여기는 버스가 드물어.`+(alt?` 대신 버스로 갈 수 있는 <b>${esc(alt.place)}</b>${jx(alt.place,"은","는")} 어때?`:'');
+  say(line,[{t:'그래도 가기',f:()=>go(g)},...(alt?[{t:`${esc(alt.place)}${ro(alt.place)}`,c:'t',f:()=>pick(alt.id)}]:[])]);
+  return;
+ }
+ say(line,[{t:'길 따라 가기',c:'o',f:()=>go(g)},{t:'다른 카드',c:'g',f:()=>{S.target=null;hush();home()}}]);
+}
+
+function idle(){
+ const here=nearHere();
+ if(here){S.target=here.id;home();
+  if(S.col[here.id])say(`${esc(here.name)}${jx(here.name,"은","는")} 이미 신록에 모셨단다. 다른 마을 이야기는 다음 단계에서 들을 수 있어.`);
+  else say(`${esc(here.place)}에 도착했구나. ${esc(EXTRA[here.id].gate)}`);
+  return}
+ const n=nearestOpen();
+ if(!n){say('다섯 신을 모두 모셨구나! 신록 책을 펼쳐 보렴.',[{t:'신록 책 보기',c:'o',f:()=>openBook()}]);return}
+ if(dist(n)>300){const t=travel(n);
+  say(`가까이에는 신의 기운이 없구나. 가장 가까운 곳은 <b>${esc(n.place)}</b>, ${t.mode} 약 ${t.min}분이야.`,[{t:'거기로 길 보기',c:'o',f:()=>pick(n.id)},{t:'1분 맛보기',c:'g',f:()=>openEnc(n,'taste')}]);
+  return}
+ say(`'지금 여기' 카드가 가장 가까운 신이야. 눌러서 길을 보렴.`);
+}
+
+/* ---------- 걷는 중 ---------- */
+function go(g){
+ hush();
+ const t=travel(g),walk=t.mode==='걸어서';
+ const ov=$('#walk');
+ ov.innerHTML=`<div style="font-size:44px">${walk?'🚶':t.mode==='버스로'?'🚌':'🚗'}</div><div class="big">${walk?'걷는 중에는 화면이 쉬어요':`${t.mode} 이동 중`}</div><div class="talk" id="wTalk"></div><div class="bar"><i id="wBar"></i></div><p style="font-size:12px;opacity:.6">${walk?'휴대폰은 주머니에 · 소리와 진동으로 안내해요':'시연에서는 몇 초 만에 도착해요'}</p>`;
+ ov.classList.add('show');
+ const lines=walk?[`${gl().name}: 앞으로 천천히 걸어가자. 눈은 길을 보렴.`,`${gl().name}: 거의 다 왔어. ${EXTRA[g.id].gate}`]:[`${gl().name}: ${g.area} 쪽으로 가는 중이야.`,`${gl().name}: 내리면 ${EXTRA[g.id].gate}`];
+ const sx=S.x,sy=S.y,ang=Math.atan2(g.y-sy,g.x-sx),ex=g.x-Math.cos(ang)*12,ey=g.y-Math.sin(ang)*12,dur=walk?4200:3200,t0=performance.now();
+ $('#wTalk').textContent=lines[0];speak(lines[0]);
+ let half=false;
+ (function step(now){
+  const p=Math.min(1,(now-t0)/dur);
+  S.x=sx+(ex-sx)*p;S.y=sy+(ey-sy)*p;$('#wBar').style.width=p*100+'%';
+  if(p>.55&&!half){half=true;$('#wTalk').textContent=lines[1];speak(lines[1]);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+  if(p<1)requestAnimationFrame(step);else{ov.classList.remove('show');S.target=g.id;home();toast('도착! 마지막 50m: '+EXTRA[g.id].gate,4200);idle()}
+ })(t0);
+}
+
+/* ---------- 만남 ---------- */
+let E=null;
+function openEnc(g,mode='full'){
+ hush();
+ const steps=mode==='taste'?['game']:['meet',...(g.dang?['promise']:[]),'story',seasonLock(g)?'season':'game','stamp'];
+ E={g,mode,steps,i:0,far:false,tries:0,promiseOk:false};
+ $('#enc').classList.add('show');encDraw();
+}
+$('#meet').onclick=()=>{const g=nearHere();if(!g)return;if(S.col[g.id]){toast('다시 만나기 · 판본 이야기는 다음 단계에서 만들어요');return}openEnc(g)};
+function encNext(){E.i++;if(E.i>=E.steps.length){closeEnc();return}encDraw()}
+function closeEnc(){stopGame();try{speechSynthesis.cancel()}catch(e){}$('#enc').classList.remove('show');const g=E&&E.g,m=E&&E.mode;E=null;home();
+ if(m==='taste'){say(`맛보기 어땠니? <b>${esc(g.place)}</b>에 가면 진짜 이야기를 듣고 인장을 받을 수 있단다.`,[{t:'길 보기',c:'o',f:()=>pick(g.id)}]);return}
+ if(g&&S.col[g.id]){const n=nearestOpen();say(`${esc(g.name)} 카드가 책 띠에 꽂혔어. 다음 신도 만나러 갈까?`,n?[{t:`다음 카드 (${esc(n.place)})`,c:'o',f:()=>pick(n.id)},{t:'오늘은 여기까지',c:'g',f:()=>say('오늘 잘 걸었구나. 보호자 화면에서 오늘 쓴 시간을 볼 수 있단다.',[{t:'⚙ 보호자',c:'g',f:openParent}])}]:[{t:'신록 책 보기',c:'o',f:()=>openBook()}])}
+ else idle();
+}
+function encDraw(){
+ const {g,steps,i}=E,st=steps[i],gd=gl();
+ const dots=steps.length>1?`<div class="dots">${steps.map((s,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`:'';
+ const head=t=>`<div class="ovh"><h2>${t}</h2><button type="button" class="x" id="encX" aria-label="닫기">✕</button></div>${dots}`;
+ let h='';
+ if(st==='meet'){
+  h=head('만남')+`<div class="pad"><div class="hero"><div class="face">${pic(g)}</div><span class="ai">${aiNote(g)}</span><h3>${esc(g.name)}</h3><p class="sub">${esc(g.role)} · ${esc(g.place)}</p></div>
+  <div class="note"><b style="color:var(--teal)">${esc(gd.name)}</b> '?' 기운이 걷히고 ${esc(g.name)}께서 모습을 보이셨구나.${g.dang?' 이곳은 마을 사람들이 지금도 모시는 당이란다. 먼저 약속을 하자.':''}</div></div>
+  <div class="foot"><button type="button" class="btn o" id="nx">${g.dang?'예절 약속하러 가기':'이야기 듣기'}</button></div>`;
+ }
+ if(st==='promise'){
+  if(E.ask!=='done'){
+   h=head('예절 약속')+`<div class="pad"><h3>지금 당에서 제를 지내는 분이 있나요?</h3><p class="sub">본향당은 지금도 마을 사람들이 모시는 곳이에요. 사람이 있으면 멀리서 조용히 인사해요.</p>
+   <button type="button" class="opt" id="pNo"><span class="em">🙂</span><span><b>없어요, 출입문 밖에서 인사할게요</b><small>네 가지 약속을 하고 이야기를 들어요</small></span></button>
+   <button type="button" class="opt" id="pYes"><span class="em">🤫</span><span><b>있어요 · 문이 닫혀 있어요</b><small>멀리서 이야기만 듣고, 나중에 다시 와요</small></span></button></div>`;
+  }else{
+   const P=['출입문 밖에서만 인사해요. 당 안에는 들어가지 않아요.','큰 소리를 내지 않고 조용히 둘러봐요.','신목과 제물, 돌담은 만지지 않아요.','사람을 찍을 때는 먼저 허락을 받아요.'];
+   h=head('예절 약속')+`<div class="pad"><h3>${esc(g.name)}께 드리는 네 가지 약속</h3><p class="sub">아이와 함께 하나씩 읽고 눌러요.</p><div class="promise" style="display:flex;flex-direction:column;gap:8px">${P.map((p,k)=>`<label><input type="checkbox" class="pc">${p}</label>`).join('')}</div></div>
+   <div class="foot"><button type="button" class="btn t" id="nx" disabled>약속했어요</button></div>`;
+  }
+ }
+ if(st==='story'){
+  h=head(E.far?'멀리서 이야기 듣기':'이야기')+`<div class="pad"><div class="hero" style="flex-direction:row;text-align:left"><div class="face" style="width:64px;height:64px;border-width:2px;flex:none">${pic(g)}</div><div><b style="font-size:16px">${esc(g.name)} 이야기</b><p class="sub">${esc(g.place)}</p></div></div>
+  <div class="story" style="display:flex;flex-direction:column;gap:8px">${g.story.map(s=>`<p>${esc(s)}</p>`).join('')}</div>
+  <div style="display:flex;gap:8px"><button type="button" class="btn g" id="rd">🔊 읽어 주기</button><button type="button" class="btn g" id="srcB" style="border-color:var(--purple);color:var(--purple)">📖 출처 보기</button></div>
+  <div class="note p src" id="src"><b>출처</b><br>${SRC}</div></div>
+  <div class="foot"><button type="button" class="btn o" id="nx">${E.far?'다 들었어요':steps[i+1]==='season'?'다음':'1분 게임 하기'}</button></div>`;
+ }
+ if(st==='season'||st==='far'){
+  const msg=st==='season'?`${esc(g.name)}${jx(g.name,"은","는")} 영등철(음력 2월)에만 제주에 오신단다. 오늘은 이야기만 들었어. 카드에 '영등철에 다시'를 남겨 둘게.`:`오늘은 멀리서 이야기만 들었구나. 조용히 지켜 준 것도 훌륭한 인사란다. 사람이 없을 때 다시 와서 인장을 받자.`;
+  S.heard[g.id]=st==='season'?'season':'far';save();
+  h=head(st==='season'?'영등철에 다시':'다음에 다시')+`<div class="pad"><div class="hero"><div class="face" style="opacity:.6">${pic(g)}</div><h3>${esc(g.name)}</h3></div><div class="note"><b style="color:var(--teal)">${esc(gd.name)}</b> ${msg}</div></div>
+  <div class="foot"><button type="button" class="btn" id="nx">책 띠로 돌아가기</button></div>`;
+ }
+ if(st==='game'){
+  const gm=EXTRA[g.id].game;
+  h=head(E.mode==='taste'?'1분 맛보기':'1분 미니 게임')+`<div class="pad"><h3>${esc(gm.title)}</h3><p class="sub">${esc(gm.how)}</p>
+  <div class="ghd"><span id="gCnt">0 / 6</span><span id="gTime">⏱ 45초</span><span id="gMiss">실수 0 / 3</span></div><div class="meter"><i id="gBar"></i></div>
+  <div class="game ${gm.sea?'':'land'}" id="gArea"><div class="over" id="gOver"><b style="font-size:16px">${E.tries===0?'준비됐나요?':''}</b>${E.tries>=1?`<div class="note p" style="text-align:left">💡 힌트: ${esc(gm.hint)}</div>`:''}${E.tries>=2?`<div class="note" style="text-align:left"><b style="color:var(--teal)">${esc(gd.name)}</b> 이번엔 내가 도와줄게. 반짝이는 것만 누르렴.</div>`:''}<button type="button" class="btn o" id="gGo">${E.tries?'다시 하기':'시작'}</button></div></div>
+  ${E.mode==='taste'?'<p class="sub">맛보기에서는 인장을 받지 않아요. 장소에 가면 받아요.</p>':''}</div>`;
+ }
+ if(st==='stamp'){
+  S.col[g.id]={date:today(),place:g.place};delete S.heard[g.id];save();
+  h=head('신록 인장')+`<div class="pad" style="align-items:center;text-align:center"><div class="stamp">${esc(g.name)}<small>${today()} · 신록</small></div>
+  <h3 style="margin-top:6px">${esc(g.name)}${jx(g.name,"과","와")} 인연을 맺었어요</h3><p class="sub">신록에 모셔 수호 길벗이 되었어요. 카드가 책 띠에 꽂혀요.</p></div>
+  <div class="foot"><button type="button" class="btn o" id="nx">책 띠로 돌아가기</button></div>`;
+ }
+ const el=$('#enc');el.innerHTML=h;el.scrollTop=0;
+ $('#encX').onclick=closeEnc;
+ const nx=$('#nx');
+ if(st==='promise'&&E.ask!=='done'){
+  $('#pNo').onclick=()=>{E.ask='done';encDraw()};
+  $('#pYes').onclick=()=>{E.far=true;E.steps=['meet','promise','story','far'];E.i=2;encDraw()};
+ }
+ if(st==='promise'&&E.ask==='done'){
+  const cs=[...el.querySelectorAll('.pc')];cs.forEach(c=>c.onchange=()=>{nx.disabled=!cs.every(x=>x.checked)});
+ }
+ if(st==='story'){
+  $('#rd').onclick=()=>speak(g.story.join(' '));
+  $('#srcB').onclick=()=>$('#src').classList.toggle('show');
+  speak(g.story[0]);
+ }
+ if(st==='game')$('#gGo').onclick=startGame;
+ if(nx)nx.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}if(st==='season'||st==='far')closeEnc();else encNext()};
+}
+
+/* 1분 미니 게임 (시연은 45초) */
+let GM=null;
+function stopGame(){if(GM){clearInterval(GM.tick);clearInterval(GM.spawn);GM=null}}
+function startGame(){
+ const area=$('#gArea'),gm=EXTRA[E.g.id].game,help=E.tries>=2,NEED=6;
+ $('#gOver').remove();
+ GM={n:0,miss:0,left:45,done:false};
+ const upd=()=>{$('#gCnt').textContent=`${GM.n} / ${NEED}`;$('#gMiss').textContent=`실수 ${GM.miss} / 3`;$('#gTime').textContent=`⏱ ${GM.left}초`;$('#gBar').style.width=Math.min(100,GM.n/NEED*100)+'%'};
+ const end=ok=>{if(!GM||GM.done)return;GM.done=true;stopGame();
+  if(ok){toast('성공!');setTimeout(()=>{if(E.mode==='taste'){closeEnc()}else encNext()},500)}
+  else{E.tries++;encDraw();toast(E.tries>=2?'괜찮아, 이번엔 수호신이 도와줄게':'아깝다! 힌트를 보고 다시 해 보자')}};
+ GM.win=()=>end(true);
+ GM.spawn=setInterval(()=>{
+  if(!GM)return;
+  const good=help||Math.random()<.62,pool=good?gm.good:gm.bad,it=document.createElement('button');
+  it.type='button';it.className='it'+(help&&good?' glow':'');it.textContent=pool[Math.floor(Math.random()*pool.length)];
+  it.style.left=(6+Math.random()*76)+'%';it.style.top=(6+Math.random()*72)+'%';
+  it.onclick=()=>{if(!GM)return;it.classList.add('hit');it.onclick=null;
+   if(good){GM.n++;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}else{GM.miss++;toast('앗, 그건 아니야',1000)}
+   upd();if(GM.n>=NEED)end(true);else if(GM.miss>=3)end(false);setTimeout(()=>it.remove(),300)};
+  area.appendChild(it);setTimeout(()=>{if(it.parentNode&&!it.classList.contains('hit'))it.remove()},help?2600:1900);
+ },help?650:720);
+ GM.tick=setInterval(()=>{if(!GM)return;GM.left--;upd();if(GM.left<=0)end(false)},1000);
+ upd();
+}
+
+/* ---------- 신록 책 ---------- */
+let bookCh=CHAPTERS[0];
+function openBook(ch,focus){if(ch)bookCh=ch;$('#book').classList.add('show');drawBook(focus)}
+function drawBook(focus){
+ const got=Object.keys(S.col).length;
+ const gods=GODS.filter(g=>CH[g.id]===bookCh);
+ $('#book').innerHTML=`<div class="ovh"><h2>신록 · ${got}/${GODS.length}</h2><button type="button" class="x" id="bkX" aria-label="닫기">✕</button></div>
+ <div class="tabs">${CHAPTERS.map(c=>`<button type="button" class="${c===bookCh?'on':''}" data-ch="${c}">${c}</button>`).join('')}</div>
+ <p class="sub" style="padding:0 18px 4px;font-size:12.5px;color:var(--gray)">모신 카드는 눌러서 뒷면(이야기 · 출처)을 봐요. 빈 카드를 누르면 지도에 길이 보여요.</p>
+ <div class="bgrid">${gods.map(g=>{const c=S.col[g.id],hd=S.heard[g.id];
+  if(!c)return`<button type="button" class="bcard emp" data-e="${g.id}"><div class="in"><div class="fc"><span style="font-size:34px;font-weight:700">?</span><span class="nm" style="font-size:13px">${esc(g.place)}</span><span class="ds" style="color:var(--gray)">${fmt(dist(g))}${hd==='season'?' · 영등철에 다시':hd?' · 이야기만 들음':''}</span><span class="btn t" style="font-size:12px;padding:5px 10px;margin-top:6px">지도에서 길 보기</span></div></div></button>`;
+  return`<button type="button" class="bcard${focus===g.id?' flip':''}" data-f="${g.id}"><div class="in"><div class="fc">${pic(g)}<span class="nm">${esc(g.name)}</span><span>${esc(c.place)}</span><span style="color:var(--gray)">${c.date}에 모심</span><span style="font-size:10.5px;color:var(--gray)">${aiNote(g)}</span></div>
+  <div class="bk"><b>${esc(g.name)} 이야기</b><span>${esc(g.story[0])}</span><span style="color:var(--gray);font-size:10.5px">출처: 현용준(1980) · 진성기(1991), 원서 대조 전 초안</span><span class="later">＋ 다시 만나기 · 판본 이야기 (다음 단계)</span></div></div></button>`}).join('')}</div>`;
+ $('#bkX').onclick=()=>{$('#book').classList.remove('show');home()};
+ $('#book').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{bookCh=b.dataset.ch;drawBook()});
+ $('#book').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>b.classList.toggle('flip'));
+ $('#book').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{$('#book').classList.remove('show');pick(b.dataset.e)});
+}
+$('#bookBtn').onclick=()=>openBook();
+
+/* ---------- 보호자 ---------- */
+let gateOk=false;
+function openParent(){hush();$('#parent').classList.add('show');drawParent()}
+function drawParent(){
+ const el=$('#parent');
+ if(!gateOk){
+  el.innerHTML=`<div class="ovh"><h2>⚙ 보호자</h2><button type="button" class="x" id="pX" aria-label="닫기">✕</button></div><div class="pad"><h3>어른만 여는 곳이에요</h3><p class="sub">아래 문제를 풀어 주세요.</p><div class="set"><h4>7 + 5 = ?</h4><div class="seg">${[11,12,13].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}</div></div></div>`;
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='12'){gateOk=true;drawParent()}else toast('다시 풀어 주세요')});
+ }else{
+  const left=Math.max(0,S.limit-S.used);
+  el.innerHTML=`<div class="ovh"><h2>⚙ 보호자</h2><button type="button" class="x" id="pX" aria-label="닫기">✕</button></div><div class="pad">
+  <div class="set"><h4>하루 사용 시간</h4><div class="seg">${[30,60,120].map(n=>`<button type="button" class="${S.limit===n?'on':''}" data-l="${n}">${n<60?n+'분':n/60+'시간'}</button>`).join('')}</div>
+   <div class="use"><i style="width:${Math.min(100,S.used/S.limit*100)}%"></i></div><p class="sub">오늘 ${S.used}분 썼어요 · ${left}분 남음</p>
+   <label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="pNo" ${S.notify?'checked':''} style="width:18px;height:18px;accent-color:var(--teal)"> 5분 남으면 먼저 알려 주기</label></div>
+  <div class="set"><h4>예절 · 안전 약속</h4><ul><li>본향당은 출입문 밖에서만 인사해요. 당 안 미션은 없어요.</li><li>당에 사람이 있으면 멀리서 이야기만 들어요.</li><li>물에 들어가거나 길을 벗어나는 미션은 없어요.</li><li>밤이나 궂은 날에는 해안 · 오름 미션이 쉬어요.</li></ul></div>
+  <div class="set"><h4>동행 · 수호신</h4><p class="sub">지금: ${S.comp?COMP[S.comp].t:'고르지 않음'} · ${esc(gl().name)}</p><div class="seg"><button type="button" id="pG">수호신 바꾸기</button><button type="button" id="pR">처음부터 다시</button></div></div></div>`;
+  el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.limit=+b.dataset.l;save();drawParent();checkTime()});
+  $('#pNo').onchange=e=>{S.notify=e.target.checked;save()};
+  $('#pG').onclick=()=>{S.g=S.g==='samseung'?'jacheongbi':'samseung';save();drawParent();home();toast(`수호신이 ${gl().name}${ro(gl().name)} 바뀌었어요`)};
+  $('#pR').onclick=reset;
+ }
+ $('#pX').onclick=()=>{$('#parent').classList.remove('show');gateOk=false;home()};
+}
+$('#parentBtn').onclick=openParent;
+function checkTime(){
+ const left=S.limit-S.used,b=$('#banner'),fam=S.comp==='family';
+ b.classList.toggle('show',fam&&S.started&&S.notify&&left>0&&left<=5);
+ b.textContent=`⏰ 보호자가 정한 시간이 ${left}분 남았어요. 다음 신은 내일 만나도 괜찮아요.`;
+ const r=$('#rest');
+ if(fam&&S.started&&left<=0){r.innerHTML=`<div class="pad" style="margin:auto;text-align:center;align-items:center"><div style="font-size:48px">🌿</div><h3>오늘 정한 시간을 다 썼어요</h3><p class="sub">이제 눈으로 풍경을 보며 쉬어요. 모신 신들은 신록에 잘 있어요.</p><button type="button" class="btn g" id="rP">⚙ 보호자 화면</button></div>`;r.classList.add('show');$('#rP').onclick=()=>{r.classList.remove('show');openParent()}}
+ else r.classList.remove('show');
+}
+setInterval(()=>{if(S.started&&!document.hidden){S.used++;save();checkTime()}},60000);
+
+/* ---------- 물어보기 ---------- */
+const QS=[
+ ['가장 가까운 신은?',()=>{const n=nearestOpen();if(!n)return'다섯 신을 모두 모셨단다!';const t=travel(n);return`${n.place}${jx(n.place,"이야","야")}. 여기서 ${fmt(dist(n))}, ${t.mode} 약 ${t.min}분이란다. 이름은 만나야 알 수 있어.`}],
+ ['버스로 갈 수 있어?',()=>{const g=G(S.target)||nearestOpen();if(!g)return'갈 곳을 먼저 골라 보렴.';const e=EXTRA[g.id];if(e.bus)return`${g.place}${jx(g.place,"은","는")} 버스로 갈 수 있어. 내려서 걸어서 ${e.busWalk}분쯤이야. (시연용 예시 정보)`;const alt=order().find(x=>isOpen(x)&&EXTRA[x.id].bus&&x.id!==g.id&&dist(x)>R2);return`${g.place}${jx(g.place,"은","는")} 버스가 드물어.`+(alt?` 대신 버스로 갈 수 있는 ${alt.place}${jx(alt.place,"을","를")} 추천해.`:'')}],
+ ['당에서는 어떻게 인사해?',()=>'본향당은 마을 사람들이 지금도 모시는 곳이야. 출입문 밖에서 조용히 고개 숙여 인사하고, 신목과 제물은 만지지 않아. 사람이 있으면 멀리서 이야기만 듣자.'],
+ ['이 이야기는 어디서 나왔어?',()=>SRC]
+];
+$('#askQs').innerHTML=QS.map((q,i)=>`<button type="button" data-q="${i}">${q[0]}</button>`).join('');
+$('#askQs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=QS[b.dataset.q][1]();$('#askAns').innerHTML=`<b style="color:var(--teal)">${esc(gl().name)}</b> ${esc(a)}`;speak(a)};
+$('#askBtn').onclick=()=>{hush();$('#ask').classList.add('show')};
+$('#askClose').onclick=()=>$('#ask').classList.remove('show');
+
+/* ---------- 첫 실행 ---------- */
+let SV={};
+function openStart(){SV={step:'comp',comp:null,g:null};$('#start').classList.add('show');drawStart()}
+function drawStart(){
+ const el=$('#start'),st=SV.step;
+ const steps=['comp','guard','loc',...(SV.comp==='family'?['time']:[])],k=steps.indexOf(st);
+ const dots=`<div class="dots">${steps.map((s,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`;
+ let h='';
+ if(st==='comp'){
+  h=`<div class="pad" style="padding-top:38px"><p style="color:var(--tang);font-weight:700">제주신록 · 神錄</p><h3>제주 곳곳에 숨은 신을 만나<br>신록에 모셔요</h3>${dots}<p class="sub">오늘은 누구와 왔나요?</p>
+  ${Object.entries(COMP).map(([k2,c])=>`<button type="button" class="opt${SV.comp===k2?' sel':''}" data-c="${k2}"><span class="em">${c.em}</span><span><b>${c.t}</b><small>${c.d}</small></span></button>`).join('')}</div>
+  <div class="foot"><button type="button" class="btn o" id="sN" ${SV.comp?'':'disabled'}>다음</button><button type="button" class="link" id="sTaste">건너뛰고 1분 맛보기</button></div>`;
+ }
+ if(st==='guard'){
+  const rec=COMP[SV.comp].g;
+  h=`<div class="pad" style="padding-top:30px">${dots}<h3>함께 다닐 수호신을 골라요</h3><p class="sub">수호신이 길을 안내하고 이야기를 들려줘요. 나중에 바꿀 수 있어요.</p>
+  ${Object.entries(GUARD).map(([k2,g])=>`<button type="button" class="opt${SV.g===k2?' sel':''}" data-g="${k2}"><img src="${g.img}" alt=""><span><b>${esc(g.name)}${k2===rec?'<span class="rec">추천</span>':''}</b><small>${esc(g.role)}</small><br><small>${k2==='samseung'?'다정한 할머니 말투 · 어린아이와 함께라면':'씩씩한 친구 말투 · 활동적인 여행이라면'}</small></span></button>`).join('')}
+  <p class="sub" style="font-size:11.5px">그림은 AI 생성 이미지예요.</p></div>
+  <div class="foot"><button type="button" class="btn o" id="sN" ${SV.g?'':'disabled'}>이 수호신과 가기</button></div>`;
+ }
+ if(st==='loc'){
+  h=`<div class="pad" style="padding-top:30px">${dots}<div style="font-size:46px;text-align:center">📍</div><h3>가까운 신을 찾으려면<br>위치가 필요해요</h3>
+  <p class="sub">신은 그 장소에 가야 만날 수 있어요. 위치는 가까운 신을 찾고 길을 보여 줄 때만 써요. 곧 휴대폰이 위치를 써도 되는지 물어봐요.</p>
+  <div class="note">허용하지 않아도 괜찮아요. 장소 목록에서 직접 골라 다닐 수 있어요.</div></div>
+  <div class="foot"><button type="button" class="btn t" id="sY">위치 허용하기</button><button type="button" class="btn g" id="sNo">허용 안 하고 목록으로 다니기</button></div>`;
+ }
+ if(st==='time'){
+  h=`<div class="pad" style="padding-top:30px">${dots}<h3>아이에게 건네기 전에<br>하루 사용 시간을 정해요</h3><p class="sub">걷는 중에는 화면이 쉬고, 정한 시간이 5분 남으면 먼저 알려 줘요. ⚙ 보호자 화면에서 언제든 바꿀 수 있어요.</p>
+  <div class="seg">${[30,60,120].map(n=>`<button type="button" class="${S.limit===n?'on':''}" data-l="${n}">${n<60?n+'분':n/60+'시간'}</button>`).join('')}</div></div>
+  <div class="foot"><button type="button" class="btn o" id="sN">시작하기</button></div>`;
+ }
+ el.innerHTML=h;
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SV.comp=b.dataset.c;SV.g=COMP[SV.comp].g;drawStart()});
+ el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{SV.g=b.dataset.g;drawStart()});
+ el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.limit=+b.dataset.l;drawStart()});
+ const nx=$('#sN');
+ if(nx)nx.onclick=()=>{const j=steps.indexOf(st);if(j<steps.length-1){SV.step=steps[j+1];drawStart()}else finishStart()};
+ if(st==='loc'){$('#sY').onclick=()=>{S.loc=true;next()};$('#sNo').onclick=()=>{S.loc=false;toast('장소 목록으로 다녀요. 책 띠의 카드를 눌러 가요.');next()};
+  function next(){if(SV.comp==='family'){SV.step='time';drawStart()}else finishStart()}}
+ const ts=$('#sTaste');if(ts)ts.onclick=()=>{SV.comp=SV.comp||'family';SV.g='samseung';finishStart(true)};
+}
+function finishStart(taste){
+ S.comp=SV.comp;S.g=SV.g||COMP[SV.comp].g;S.started=true;save();
+ $('#start').classList.remove('show');home();
+ if(taste){openEnc(nearestOpen(),'taste');return}
+ say(esc(gl().L.start.replace('지도를 눌러','책 띠의 카드를 눌러')));
+ setTimeout(idle,2600);
+}
+
+/* ---------- 발표자 메뉴 ---------- */
+$('#jump').innerHTML=SPOTS.map((s,i)=>`<button type="button" data-s="${i}">${s.name}<small>${s.who}</small></button>`).join('');
+$('#jump').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=SPOTS[b.dataset.s];[S.x,S.y]=C(s.ll[0],s.ll[1]);S.target=null;closeAll();home();if(S.started)idle();presHide()};
+function closeAll(){stopGame();['#enc','#book','#parent','#walk'].forEach(q=>$(q).classList.remove('show'));$('#ask').classList.remove('show');E=null}
+$('#pYd').onclick=()=>{S.yd=!S.yd;save();$('#pYd').classList.toggle('on',S.yd);toast(S.yd?'영등철: 영등할망을 모실 수 있어요':'평소: 영등할망은 이야기만 들어요')};
+$('#pWin').onclick=()=>{if(GM&&GM.win)GM.win();else toast('게임 화면에서 누르면 바로 성공해요')};
+$('#pTime').onclick=()=>{S.used+=15;save();checkTime();toast(`오늘 사용 ${S.used}분 (시연)`)};
+function reset(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();gateOk=false;closeAll();$('#parent').classList.remove('show');$('#rest').classList.remove('show');$('#pYd').classList.remove('on');hush();home();checkTime();openStart()}
+$('#pReset').onclick=()=>{reset();presHide()};
+const presHide=()=>$('#pres').classList.remove('show');
+$('#presBtn').onclick=()=>{$('#pres').classList.add('show');$('#presClose').style.display='block'};
+$('#presClose').onclick=presHide;
+
+/* 시작 */
+$('#pYd').classList.toggle('on',S.yd);
+home();checkTime();
+if(!S.started)openStart();else idle();
+window.__S=()=>S;
+}
+</script>
+</body>
+</html>
