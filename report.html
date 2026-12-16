@@ -101,6 +101,20 @@
   .theme ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
   .theme li span { font-variant-numeric: tabular-nums; }
 
+  /* grouped bars (동행별 비교) */
+  .gb-title { font-size: 13px; font-weight: 600; margin: 18px 0 8px; padding-top: 14px; border-top: 1px dashed var(--grid); }
+  .gb { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; column-gap: 12px; row-gap: 10px; align-items: center; }
+  .gb .lab { font-size: 14px; line-height: 1.35; }
+  .gb .bars { display: flex; flex-direction: column; gap: 2px; }
+  .gb .row { display: grid; grid-template-columns: 1fr 40px; gap: 8px; align-items: center; }
+  .gb .row .bar { height: 8px; }
+  .gb .row .val { font-size: 12px; }
+
+  /* 동행 소제목 */
+  h3.grp { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 26px 0 4px; }
+  h3.grp .sw { width: 14px; height: 14px; }
+  p.grp-note { color: var(--ink-2); font-size: 13px; margin: 0 0 10px; }
+
   #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px;
     padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; max-width: 260px; z-index: 10; line-height: 1.4; }
   [data-tip] { cursor: default; }
@@ -216,6 +230,7 @@ const PARTS = [
  { title: '3. 기능 선호', qs: [
   { id: 'Q12', t: '다음 다섯 가지 가운데 가장 끌리는 것을 골라 주세요. (최대 2개)', type: 'hbar', n: 100, multi: true,
     d: [['신과 대화하며 친해지기', 46], ['신마다 다른 미니 게임', 37], ['그 장소에 직접 가야 만나는 신', 29], ['신들의 가족관계도 채우기', 26], ['여러 곳에서 같은 신을 다시 만나 다른 이야기 모으기', 26]],
+    g: { fam: [24, 28, 9, 16, 8], pair: [10, 9, 11, 6, 12], solo: [12, 0, 9, 4, 6] },
     a: ['전체로는 ‘신과 대화하며 친해지기’(46%)가 가장 끌리는 요소입니다.',
         '집단별 1위는 다릅니다. 가족은 미니 게임(55%), 혼자는 신과 대화(60%), 친구·연인은 여러 곳에서 다시 만나기(41%)를 가장 많이 골랐습니다.'] },
   { id: 'Q13', t: '같은 다섯 가지 가운데 가장 관심 없는 것 하나를 골라 주세요.', type: 'hbar', n: 100,
@@ -250,6 +265,7 @@ const PARTS = [
         '캐릭터다운 말투와 여행 도움이 24%씩 같고, 기타로 ‘다음에 갈 곳 추천’(4명)이 나와 대화에서 다음 스팟을 이어 주는 기능도 검토할 만합니다.'] },
   { id: 'Q19', t: '이런 앱을 쓸 때 걱정되는 점을 모두 골라 주세요.', type: 'hbar', n: 100, multi: true,
     d: [['AI가 틀린 정보를 알려 줄까 봐', 45], ['화면을 보는 시간이 늘어날까 봐', 39], ['걸으면서 화면을 볼까 봐', 32], ['지금도 모시는 신앙을 가볍게 다룰까 봐', 23], ['개인 정보가 새어 나갈까 봐', 17], ['걱정되는 점 없음', 12]],
+    g: { fam: [22, 27, 20, 10, 9, 7], pair: [14, 6, 8, 3, 5, 5], solo: [9, 6, 4, 10, 3, 0] },
     o: [['기타: 배터리가 빨리 닳을까 봐', 1]],
     a: ['가장 큰 걱정은 AI의 틀린 정보(45%)로, 신화 출처를 함께 보여 주고 모르는 것은 모른다고 답하게 하는 장치가 필요합니다.',
         '가족은 화면 시간(53%)을, 혼자 여행자는 신앙을 가볍게 다루는 것(50%)을 가장 많이 걱정해 집단마다 우려가 다릅니다.'] },
@@ -262,27 +278,29 @@ const PARTS = [
     a: ['절반이 예절 약속을 ‘의미 있는 경험’으로 보았고, 번거롭다는 응답은 12%뿐입니다.',
         '가족은 57%가 의미 있다고 답해, 예절 서약을 아이와 함께하는 체험으로 살릴 수 있습니다.'] },
  ]},
- { title: '6. 동행 유형별 문항', qs: [
-  { id: 'Q22', t: '(아이와 함께 여행하는 분만) 꼭 있어야 할 안전 장치를 골라 주세요. (최대 3개)', type: 'hbar', n: 51, multi: true,
+ { title: '6. 동행별 전용 문항', intro: 'Q2에서 고른 동행에 따라 해당하는 분만 답한 문항입니다. 집단마다 응답자 수가 다르니 비율을 비교할 때 인원을 함께 보세요.', qs: [
+  { id: 'Q22', grp: 'fam', t: '꼭 있어야 할 안전 장치를 골라 주세요. (최대 3개)', type: 'hbar', n: 51, multi: true,
     d: [['보호자 계정으로만 사용', 21], ['보호자가 대화 기록 보기', 21], ["모르는 것은 '모른다'고 답하기", 20], ['걷는 중에는 화면 잠금', 19], ['하루 이용 시간 제한', 13]],
     a: ['가족 51명의 선택이 네 가지 장치에 37~41%로 고르게 퍼져 있어, 어느 하나만 고르기보다 함께 갖추는 것이 좋습니다.',
         '하루 이용 시간 제한(25%)만 상대적으로 낮습니다.'] },
-  { id: 'Q23', t: '(아이와 함께 여행하는 분만) 아이에게 물어본 반응은 어땠나요?', type: 'hbar', n: 51,
+  { id: 'Q23', grp: 'fam', t: '아이에게 "신과 친해지면 숨은 이야기가 열려"라고 물어본 반응은 어땠나요?', type: 'hbar', n: 51,
     d: [['해 보고 싶어 했다', 22], ['물어보지 못했다', 17], ['그냥 그랬다', 9], ['관심 없어 했다', 3]],
     a: ['실제로 물어본 34명 가운데 65%(22명)의 아이가 해 보고 싶어 했습니다.',
         '관심 없어 한 아이는 3명뿐이지만, 3명 중 1명은 물어보지 못해 아이 반응은 현장 시연으로 다시 확인할 필요가 있습니다.'] },
-  { id: 'Q24', t: '(친구·연인과 여행하는 분만) 함께 쓴다면 끌리는 기능을 골라 주세요. (최대 2개)', type: 'hbar', n: 29, multi: true,
+  { id: 'Q24', grp: 'pair', t: '함께 쓴다면 끌리는 기능을 골라 주세요. (최대 2개)', type: 'hbar', n: 29, multi: true,
     d: [['SNS에 올릴 수 있는 신 카드', 13], ['둘이 함께 하는 미니 게임', 12], ['모신 신과 함께 찍는 인증 사진', 11], ['서로의 신록 비교하기', 9]],
     a: ['SNS 신 카드(45%)와 둘이 함께 하는 미니 게임(41%)이 앞서지만 네 기능의 차이가 크지 않습니다.',
         '공유하고 함께 노는 기능이 친구·연인의 낮은 사용 의향(31%)을 끌어올릴 수 있는지 다음 조사에서 확인할 만합니다.'] },
-  { id: 'Q25', t: '(혼자 여행하는 분만) 함께 걷는 수호 길벗(신)에게 바라는 것을 골라 주세요. (최대 2개)', type: 'hbar', n: 20, multi: true,
+  { id: 'Q25', grp: 'solo', t: '함께 걷는 수호 길벗(신)에게 바라는 것을 골라 주세요. (최대 2개)', type: 'hbar', n: 20, multi: true,
     d: [['길과 버스 안내', 12], ['날씨·안전 알림', 9], ['심심하지 않게 말동무', 7], ['말없이 조용히 함께 걷기', 6]],
     a: ['혼자 여행자는 길과 버스 안내(60%)를 가장 바랍니다. 말동무보다 실용적인 도움이 먼저입니다.',
         '‘말없이 조용히 함께 걷기’도 30%가 골라, 말 거는 빈도를 줄이는 선택지가 필요합니다.'] },
-  { id: 'Q26', t: '(혼자 여행하는 분만) 신이 있는 곳이 대중교통으로 가기 어렵다면 어떻게 하시겠어요?', type: 'hbar', n: 20,
+  { id: 'Q26', grp: 'solo', t: '신이 있는 곳이 대중교통으로 가기 어렵다면 어떻게 하시겠어요?', type: 'hbar', n: 20,
     d: [['가까운 다른 신을 찾는다', 9], ['렌터카를 빌리는 날에 간다', 5], ['그 장소는 가지 않는다', 4], ['택시를 타고라도 간다', 2]],
     a: ['45%가 가까운 다른 신을 찾겠다고 답해, 대중교통으로 갈 수 있는 대체 스팟을 함께 추천하는 것이 효과적입니다.',
         '택시를 타고라도 가겠다는 사람은 10%뿐입니다.'] },
+ ]},
+ { title: '7. 마무리 의견', qs: [
   { id: 'Q27', t: '제주신록에 바라는 점이나 더 하고 싶은 말을 자유롭게 적어 주세요. (주관식)', type: 'text', n: 30,
     th: [
       ['신 캐릭터 그림', 10, [['신 캐릭터 그림이 예쁘면 좋겠어요', 10]]],
@@ -313,7 +331,7 @@ function hbar(q) {
     const p = pct(r[1], q.n);
     const tip = `${esc(r[0])}<br>${r[1]}명 · ${p}%`;
     return `<div class="lab${oth ? ' oth' : ''}">${esc(r[0])}</div>` +
-      `<div class="track hit" data-tip="${tip}"><div class="bar${oth ? ' oth' : ''}" style="width:${r[1] / max * 100}%"></div></div>` +
+      `<div class="track hit" data-tip="${tip}"><div class="bar${oth ? ' oth' : ''}" style="width:${r[1] / max * 100}%${q.grp && !oth ? ';background:' + GRP[q.grp].color : ''}"></div></div>` +
       `<div class="val"><b>${p}%</b> <span>${r[1]}명</span></div>`;
   }).join('');
   return `<div class="hbars">${rows}</div>` + tableView(all, q.n);
@@ -370,15 +388,43 @@ function text(q) {
     `<ul>${items.map(([t, k]) => `<li>“${esc(t)}” <span>(${k})</span></li>`).join('')}</ul></div>`).join('') + `</div>`;
 }
 
+const GRP = {
+  fam: { name: G.fam, n: 51, color: 'var(--s1)', note: "Q2에서 '초등학생 이하 자녀와 함께하는 가족'을 고른 51명만 답했습니다." },
+  pair: { name: G.pair, n: 29, color: 'var(--s2)', note: "Q2에서 '친구·연인'을 고른 29명만 답했습니다." },
+  solo: { name: G.solo, n: 20, color: 'var(--s3)', note: "Q2에서 '혼자'를 고른 20명만 답했습니다. 인원이 적어 한 명이 5%p에 해당합니다." },
+};
+
+// 공통 문항을 동행별로 나눠 보는 묶음 막대 (비율 = 그 동행 인원 대비)
+function grouped(q) {
+  const keys = ['fam', 'pair', 'solo'];
+  const max = Math.max(...keys.flatMap(k => q.g[k].map(c => c / GRP[k].n)));
+  const legend = keys.map(k => `<span><i class="sw" style="background:${GRP[k].color}"></i>${GRP[k].name} (${GRP[k].n}명)</span>`).join('');
+  const rows = q.d.map((r, i) => `<div class="lab">${esc(r[0])}</div><div class="bars">` + keys.map(k => {
+    const c = q.g[k][i], p = pct(c, GRP[k].n);
+    return `<div class="row"><div class="track hit" data-tip="${GRP[k].name} · ${esc(r[0])}<br>${c}명 / ${GRP[k].n}명 · ${p}%"><div class="bar" style="width:${c / GRP[k].n / max * 100}%;background:${GRP[k].color}"></div></div><div class="val">${p}%</div></div>`;
+  }).join('') + `</div>`).join('');
+  const tbl = `<details class="tbl"><summary>표로 보기 (동행별)</summary><table><thead><tr><th>응답</th>${keys.map(k => `<th>${GRP[k].name} (${GRP[k].n})</th>`).join('')}</tr></thead><tbody>` +
+    q.d.map((r, i) => `<tr><td>${esc(r[0])}</td>${keys.map(k => `<td class="n">${q.g[k][i]} (${pct(q.g[k][i], GRP[k].n)}%)</td>`).join('')}</tr>`).join('') + `</tbody></table></details>`;
+  return `<div class="gb-title">동행별로 나눠 보기</div><div class="lk-legend">${legend}</div><div class="gb">${rows}</div>` + tbl;
+}
+
 const R = { hbar, cols, donut, likert, text };
 document.getElementById('tiles').innerHTML = TILES.map(([v, l]) => `<div class="tile"><div class="num">${v}</div><div class="lab">${l}</div></div>`).join('');
 document.getElementById('toc').innerHTML = PARTS.map((p, i) => `<a href="#part${i}">${esc(p.title)}</a>`).join('');
-document.getElementById('report').innerHTML = PARTS.map((p, i) =>
-  `<h2 class="part" id="part${i}">${esc(p.title)}</h2>` + p.qs.map(q => {
-    const meta = `응답 ${q.n}명` + (q.multi ? ' · 복수 응답' : '') + (q.type === 'text' ? ' · 비슷한 답끼리 묶어 많은 순으로 정렬' : '');
-    return `<section class="q" id="${q.id}"><h3>${q.id}. ${esc(q.t)}</h3><div class="meta">${meta}</div>${R[q.type](q)}` +
+document.getElementById('report').innerHTML = PARTS.map((p, i) => {
+  let lastGrp = null;
+  return `<h2 class="part" id="part${i}">${esc(p.title)}</h2>` + (p.intro ? `<p class="grp-note">${esc(p.intro)}</p>` : '') + p.qs.map(q => {
+    let head = '';
+    if (q.grp && q.grp !== lastGrp) {
+      const gi = GRP[q.grp];
+      head = `<h3 class="grp" id="grp-${q.grp}"><span class="sw" style="background:${gi.color}"></span>${gi.name} 여행자 (${gi.n}명)</h3><p class="grp-note">${esc(gi.note)}</p>`;
+      lastGrp = q.grp;
+    }
+    const meta = `응답 ${q.n}명` + (q.grp ? ` (${GRP[q.grp].name}만)` : '') + (q.multi ? ' · 복수 응답' : '') + (q.type === 'text' ? ' · 비슷한 답끼리 묶어 많은 순으로 정렬' : '');
+    return head + `<section class="q" id="${q.id}"><h3>${q.id}. ${esc(q.t)}</h3><div class="meta">${meta}</div>${R[q.type](q)}` + (q.g ? grouped(q) : '') +
       `<div class="analysis">${q.a.map(s => `<p>${esc(s)}</p>`).join('')}</div></section>`;
-  }).join('')).join('');
+  }).join('');
+}).join('');
 
 const tip = document.getElementById('tip');
 document.addEventListener('mousemove', e => {
