@@ -161,13 +161,48 @@
     .lk { grid-template-columns: 76px 1fr 52px; }
     .theme-head { grid-template-columns: 1fr 52px; } .theme-head .track { display: none; }
   }
-  @media print { .warn { border: 2px solid #000; } details.tbl { display: none; } }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .pdf-btn { flex: none; margin-top: 4px; font: inherit; font-size: 14px; font-weight: 600; color: #fff; background: var(--s1);
+    border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+  .pdf-btn:hover { filter: brightness(1.08); }
+  .pdf-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    :root { color-scheme: light;
+      --page: #ffffff; --surface: #ffffff; --ink: #191919; --ink-2: #555555;
+      --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.18);
+      --s1: #257de0; --s2: #f47230; --s3: #00b894; --other: #a8a8a8;
+      --neg2: #dc3c3d; --neg1: #f4a3a3; --mid: #d6d6d6; --pos1: #84b9f3; --pos2: #1b64be;
+      --warn-bg: #fff4e0; --warn-ink: #7a4a00; --warn-line: #f2a600; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 12.5px; background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .no-print, .pdf-btn, nav.toc, #tip, details.tbl { display: none !important; }
+    .warn { border: 2px solid #000; }
+    /* 그래프·카드가 페이지 사이에서 잘리지 않게 */
+    section.q, .tile, .seg-card, ol.ins li, .theme, .seg-bar, .warn, .gb-title + .lk-legend + .gb { break-inside: avoid; page-break-inside: avoid; }
+    h2.part, h3.grp, section.insights h2, section.segs h2 { break-after: avoid; page-break-after: avoid; }
+    p.grp-note { break-before: avoid; }
+    section.q { margin-bottom: 10px; padding: 14px 16px 12px; }
+    .seg-cards { grid-template-columns: 1fr 1fr; }
+    .seg-card { padding: 12px 14px; }
+    .themes { gap: 6px; }
+    .theme { padding: 8px 12px; }
+    .theme ul { margin-top: 4px; font-size: 12px; line-height: 1.45; }
+    .gb { row-gap: 6px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>제주신록 제주 여행자 설문 리포트</h1>
-  <p class="sub">설문 「제주신록 제주 여행자 설문」 · 응답 100건 · 자료: docs/설문결과.xlsx</p>
+  <div class="topbar">
+    <div>
+      <h1>제주신록 제주 여행자 설문 리포트</h1>
+      <p class="sub">설문 「제주신록 제주 여행자 설문」 · 응답 100건 · 자료: docs/설문결과.xlsx</p>
+    </div>
+    <button type="button" class="pdf-btn no-print" onclick="window.print()" title="인쇄 화면에서 대상을 'PDF로 저장'으로 고르세요">PDF로 저장</button>
+  </div>
 
   <div class="warn" role="note">
     <b>⚠ 가상 응답 테스트 리포트입니다. 실제 설문 결과가 아닙니다.</b>
