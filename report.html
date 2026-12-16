@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주신록 제주 여행자 설문 리포트 (가상 응답 테스트)</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --other: #a8a8a8;
+    --neg2: #dc3c3d; --neg1: #f4a3a3; --mid: #d6d6d6; --pos1: #84b9f3; --pos2: #1b64be;
+    --warn-bg: #fff4e0; --warn-ink: #7a4a00; --warn-line: #f2a600;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --other: #6b6b6b;
+      --neg2: #eb6263; --neg1: #8a3b3c; --mid: #4a4a4a; --pos1: #2f5f97; --pos2: #6aabf1;
+      --warn-bg: #2b2210; --warn-ink: #f2c46b; --warn-line: #d28e05;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.6; font-size: 15px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--ink-2); margin: 0 0 20px; }
+  .warn { background: var(--warn-bg); color: var(--warn-ink); border-left: 4px solid var(--warn-line);
+    padding: 14px 16px; border-radius: 6px; margin: 0 0 24px; }
+  .warn b { display: block; margin-bottom: 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px; }
+  .tile .num { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tile .lab { color: var(--ink-2); font-size: 13px; }
+  nav.toc { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 18px; margin-bottom: 28px; font-size: 14px; }
+  nav.toc a { color: var(--ink); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+  nav.toc a:hover { text-decoration: underline; }
+  h2.part { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--axis); }
+  section.q { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 20px 22px 16px; margin-bottom: 16px; scroll-margin-top: 12px; }
+  section.q h3 { font-size: 16px; margin: 0 0 2px; line-height: 1.45; }
+  .meta { color: var(--ink-2); font-size: 13px; margin-bottom: 14px; }
+  .analysis { margin: 14px 0 0; padding: 12px 14px; border-radius: 8px; background: var(--page); font-size: 14px; }
+  .analysis p { margin: 0; }
+  .analysis p + p { margin-top: 4px; }
+  details.tbl { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  details.tbl summary { cursor: pointer; }
+  details.tbl table { border-collapse: collapse; margin-top: 6px; width: 100%; color: var(--ink); }
+  details.tbl td, details.tbl th { border-bottom: 1px solid var(--grid); padding: 4px 8px; text-align: left; }
+  details.tbl td.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* horizontal bars */
+  .hbars { display: grid; grid-template-columns: minmax(120px, 38%) 1fr 92px; row-gap: 8px; column-gap: 12px; align-items: center; }
+  .hbars .lab { font-size: 14px; line-height: 1.35; }
+  .hbars .lab.oth { color: var(--ink-2); }
+  .track { position: relative; height: 16px; background-image: linear-gradient(to right, var(--axis) 1px, transparent 1px); }
+  .bar { height: 16px; border-radius: 0 4px 4px 0; background: var(--s1); min-width: 2px; }
+  .bar.oth { background: var(--other); }
+  .val { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+  .val b { font-weight: 600; }
+  .val span { color: var(--ink-2); }
+
+  /* columns (ordered categories) */
+  .cols { display: flex; align-items: flex-end; gap: 14px; height: 200px; padding: 0 4px; border-bottom: 1px solid var(--axis);
+    background-image: linear-gradient(to top, var(--grid) 1px, transparent 1px); background-size: 100% 25%; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .col .cv { font-size: 13px; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  .col .cb { width: 60%; max-width: 56px; background: var(--s1); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .collabs { display: flex; gap: 14px; padding: 6px 4px 0; }
+  .collabs div { flex: 1; text-align: center; font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+
+  /* donut */
+  .donut { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .donut svg { flex: none; }
+  .legend { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .legend li { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .legend .v { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-left: 4px; }
+
+  /* likert (diverging stacked) */
+  .lk-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
+  .lk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .lk { display: grid; grid-template-columns: 120px 1fr 64px; column-gap: 12px; row-gap: 8px; align-items: center; }
+  .lk .lab { font-size: 14px; }
+  .lk .lab small { color: var(--ink-2); }
+  .stack { display: flex; height: 20px; gap: 2px; }
+  .seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; overflow: hidden; }
+  .seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; }
+  .seg.mid, .seg.n1, .seg.p1 { color: var(--ink); }
+  .lk .pos { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* grouped free text */
+  .themes { display: flex; flex-direction: column; gap: 12px; }
+  .theme { border: 1px solid var(--ring); border-radius: 8px; padding: 12px 14px; }
+  .theme-head { display: grid; grid-template-columns: 1fr 160px 58px; gap: 12px; align-items: center; }
+  .theme-head b { font-size: 14px; }
+  .theme ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+  .theme li span { font-variant-numeric: tabular-nums; }
+
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px;
+    padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; max-width: 260px; z-index: 10; line-height: 1.4; }
+  [data-tip] { cursor: default; }
+  .hit:hover .bar, .hit:hover .cb { filter: brightness(1.12); }
+  footer { color: var(--ink-2); font-size: 13px; margin-top: 36px; }
+  @media (max-width: 600px) {
+    .hbars { grid-template-columns: 1fr 70px; }
+    .hbars .track { grid-column: 1 / -1; order: 0; }
+    .lk { grid-template-columns: 76px 1fr 52px; }
+    .theme-head { grid-template-columns: 1fr 52px; } .theme-head .track { display: none; }
+  }
+  @media print { .warn { border: 2px solid #000; } details.tbl { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>제주신록 제주 여행자 설문 리포트</h1>
+  <p class="sub">설문 「제주신록 제주 여행자 설문」 · 응답 100건 · 자료: docs/설문결과.xlsx</p>
+
+  <div class="warn" role="note">
+    <b>⚠ 가상 응답 테스트 리포트입니다. 실제 설문 결과가 아닙니다.</b>
+    이 리포트의 응답 100건은 테스트용 폼 사본에 Apps Script로 만들어 넣은 가상 응답입니다(설문지/가상응답_테스트.gs).
+    비율과 집단 차이는 스크립트에 정한 확률에서 나온 것이므로, 리포트 형식과 분석 흐름을 미리 점검하는 용도로만 쓰고
+    기획서·발표의 근거로 쓰지 마세요. 실제 응답이 모이면 같은 형식으로 다시 만듭니다.
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+  <nav class="toc" id="toc"></nav>
+  <div id="report"></div>
+
+  <footer>
+    그래프의 막대에 마우스를 올리면 응답 수와 비율이 나옵니다. 각 그래프 아래 ‘표로 보기’에서 숫자를 확인할 수 있습니다.<br>
+    복수 응답 문항의 비율은 그 문항 응답자 수 대비 선택 비율이라 합이 100%를 넘습니다.
+    회색 막대는 선택지에 없던 ‘기타’ 직접 입력 응답입니다.
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const N = 100;
+const G = { fam: '가족', pair: '친구·연인', solo: '혼자' };
+
+const TILES = [
+  ['100명', '응답자 (가족 51 · 친구·연인 29 · 혼자 20)'],
+  ['46%', '다음 여행에서 써 보고 싶다 (Q11)'],
+  ['61%', '가족 여행자의 사용 의향 (Q11)'],
+  ['65%', '걸을 수 있는 거리 500m 이하 (Q16)'],
+  ['79%', '미니 게임은 1분 이하가 알맞다 (Q14)'],
+];
+
+// type: donut | cols(순서 있는 선택지) | hbar(명목·복수 응답) | likert | text
+const PARTS = [
+ { title: '1. 응답자 특성', qs: [
+  { id: 'Q1', t: '최근 2년 안에 제주를 여행했거나, 1년 안에 갈 계획이 있으신가요?', type: 'donut', n: 100,
+    d: [['최근 2년 안에 다녀왔다', 39], ['둘 다 해당한다', 37], ['1년 안에 갈 계획이 있다', 24], ['둘 다 해당하지 않는다', 0]],
+    a: ['100명 모두 대상 조건에 해당해 응답에서 빠진 사람은 없습니다.',
+        '최근 2년 안에 다녀온 사람이 76%, 1년 안에 갈 계획이 있는 사람이 61%로, 경험과 계획이 겹치는 사람(37%)이 많습니다.'] },
+  { id: 'Q2', t: '제주 여행은 주로 누구와 하시나요?', type: 'donut', n: 100,
+    d: [['초등학생 이하 자녀와 함께하는 가족', 51], ['친구·연인', 29], ['혼자', 20]],
+    a: ['1차 타깃인 가족이 51%로 절반을 넘고, 친구·연인 29%, 혼자 20%입니다.',
+        '아래 집단별 비교에서 혼자 여행자는 20명뿐이라 한두 명의 응답에도 비율이 5%p씩 움직이니 차이를 크게 해석하지 않는 것이 좋습니다.'] },
+  { id: 'Q3', t: '응답하신 분의 연령대를 골라 주세요.', type: 'cols', n: 100,
+    d: [['10대', 4], ['20대', 28], ['30대', 34], ['40대', 27], ['50대 이상', 7]],
+    a: ['30대(34%)가 가장 많고 20대와 40대가 비슷합니다.',
+        '가족 응답자는 30·40대가 88%(45/51), 친구·연인은 20대가 62%(18/29)로 동행 유형에 따라 연령층이 뚜렷하게 나뉩니다.'] },
+  { id: 'Q4', t: '제주에서 주로 어떻게 이동하시나요?', type: 'hbar', n: 100,
+    d: [['렌터카', 67], ['버스 등 대중교통', 19], ['택시·투어 상품', 9], ['걷기·자전거 위주', 5]],
+    a: ['렌터카가 67%로 압도적이며, 가족은 94%(48/51)가 렌터카로 다닙니다.',
+        '반면 혼자 여행자는 절반(10/20)이 버스를 타므로, 신 스팟 안내에 대중교통 경로와 정류장 거리를 함께 보여 줄 필요가 있습니다.'] },
+  { id: 'Q5', t: '지난 제주 여행에서 하루에 보통 얼마나 걸으셨나요?', type: 'cols', n: 100,
+    d: [['1km 미만', 20], ['1~3km', 29], ['3~5km', 26], ['5km 이상', 15], ['잘 모르겠다', 10]],
+    a: ['하루 1~3km(29%)와 3~5km(26%)가 많고, 3km 이상 걷는 사람은 41%입니다.',
+        '5명 중 1명은 하루 1km도 걷지 않아, 한 스팟 안에서의 걷기 구간은 짧게 잡는 편이 안전합니다.'] },
+  { id: 'Q6', t: '오름·바다·숲길 같은 자연 명소 한 곳에서 보통 얼마나 머무셨나요?', type: 'cols', n: 100,
+    d: [['10분 미만', 20], ['10~30분', 53], ['30분~1시간', 22], ['1시간 이상', 5]],
+    a: ['절반 이상(53%)이 한 곳에 10~30분 머물고, 30분 안에 떠나는 사람이 73%입니다.',
+        '신 만남·이야기·미니 게임·인장까지의 한 스팟 경험을 30분 안에 마칠 수 있게 짜야 합니다.'] },
+  { id: 'Q7', t: '제주의 자연 명소에 갔을 때 가장 아쉬웠던 점은 무엇인가요?', type: 'hbar', n: 100,
+    d: [['사진만 찍고 금방 떠났다', 35], ['그곳에 얽힌 이야기를 알 수 없었다', 33], ['특별히 아쉬운 점이 없었다', 15], ['금방 지루해졌다', 13]],
+    o: [['기타: 주차·화장실 같은 편의시설이 불편했다', 4]],
+    a: ['‘사진만 찍고 떠났다’(35%)와 ‘이야기를 알 수 없었다’(33%)를 합치면 68%로, 제주신록이 풀려는 문제와 바로 맞닿아 있습니다.',
+        '기타 응답으로 주차·화장실 불편(4명)이 나와, 스팟 정보에 편의시설을 함께 넣는 것도 고려할 만합니다.'] },
+  { id: 'Q8', t: '알고 있는 제주의 신을 모두 골라 주세요.', type: 'hbar', n: 100, multi: true,
+    d: [['설문대할망', 62], ['삼승할망', 37], ['영등할망', 36], ['자청비', 26], ['요왕', 18], ['백주또', 16], ['백조 십일도령', 7], ['칠성신', 0], ['궤네깃또', 0], ['모두 모른다', 17]],
+    a: ['설문대할망(62%)만 절반 넘게 알고, 나머지 신은 모두 40% 미만입니다. 17%는 아는 신이 하나도 없었습니다.',
+        '대부분의 신은 처음 만나는 대상이므로, 첫 조우 장면에서 신의 이름과 역할을 쉽게 소개해야 합니다.',
+        '※ 칠성신·궤네깃또가 0명인 것은 가상 응답 스크립트가 나중에 추가된 이 두 선택지를 고르지 않게 짜여 있었기 때문이며, 인지도를 뜻하지 않습니다.'] },
+ ]},
+ { title: '2. 제주신록 첫인상과 사용 의향', qs: [
+  { id: 'Q9', t: '[제주신록 소개]를 읽은 첫인상은 어떠세요?', type: 'likert', n: 100,
+    scale: ['전혀 끌리지 않는다', '별로다', '보통이다', '좋다', '매우 좋다'],
+    rows: [['전체', 100, [3, 15, 33, 31, 18]], [G.fam, 51, [0, 7, 13, 17, 14]], [G.pair, 29, [2, 6, 10, 8, 3]], [G.solo, 20, [1, 2, 10, 6, 1]]],
+    a: ['전체의 49%가 ‘좋다’ 이상, 18%가 ‘별로’ 이하로 답해 첫인상은 긍정 쪽이 우세합니다.',
+        '가족은 61%가 긍정적이지만 친구·연인(38%)과 혼자(35%)는 ‘보통’이 가장 많아, 가족 외 여행자에게는 소개 문구만으로 매력이 충분히 전달되지 않습니다.'] },
+  { id: 'Q10', t: '위처럼 답한 이유를 한 줄로 적어 주세요. (주관식)', type: 'text', n: 72,
+    th: [
+      ['판단 보류: 실제로 써 봐야 알겠다', 15, [['설명만으로는 감이 잘 안 온다', 7], ['재미있어 보이지만 실제로 쓸지는 모르겠다', 5], ['게임이 얼마나 재미있는지에 달렸다', 3]]],
+      ['이야기가 여행을 더 깊게 만든다', 14, [['그냥 관광지보다 이야기가 있으니 기억에 남을 것 같다', 5], ['덜 알려진 마을에 가 볼 이유가 생긴다', 4], ['제주 신화를 몰랐는데 걸으면서 알게 될 것 같아서', 3], ['신과 대화하는 게 신선하다', 2]]],
+      ['돌아다니며 모으는 재미', 13, [['아이가 캐릭터 모으는 걸 좋아해서', 9], ['포켓몬 GO처럼 돌아다니는 재미가 있을 듯', 4]]],
+      ['아이 나이에 따라 다를 것', 9, [['아이 나이에 따라 다를 것 같다', 9]]],
+      ['휴대폰·기기 사용 부담', 9, [['배터리랑 데이터가 걱정된다', 6], ['여행 가서까지 휴대폰 보기 싫다', 3]]],
+      ['신앙을 다루는 방식', 8, [['예절을 먼저 알려 주는 점이 좋다', 4], ['신앙을 게임으로 만드는 게 조금 불편하다', 4]]],
+      ['이동·일정 부담', 4, [['렌터카 없이 가기 어려운 곳이 많을 것 같다', 2], ['일정이 빠듯해서 따로 시간 내기 어렵다', 2]]],
+    ],
+    a: ['72명이 이유를 적었고, ‘써 봐야 알겠다’는 판단 보류(15명)가 가장 많아 시연·체험 영상으로 실제 모습을 보여 주는 것이 중요합니다.',
+        '긍정 이유는 ‘이야기가 있는 여행’(14명)과 ‘모으는 재미’(13명)로 나뉘고, 신앙을 다루는 방식은 예절을 반기는 쪽과 불편해하는 쪽이 4명씩 맞섭니다.'] },
+  { id: 'Q11', t: '다음 제주 여행에서 이 앱을 써 볼 의향이 있으신가요?', type: 'likert', n: 100,
+    scale: ['전혀 쓰고 싶지 않다', '별로 쓰고 싶지 않다', '보통이다', '써 보고 싶다', '꼭 써 보고 싶다'],
+    rows: [['전체', 100, [1, 18, 35, 26, 20]], [G.fam, 51, [1, 6, 13, 17, 14]], [G.pair, 29, [0, 8, 12, 4, 5]], [G.solo, 20, [0, 4, 10, 5, 1]]],
+    a: ['전체 사용 의향은 46%이고 ‘보통’이 35%로 가장 큰 단일 응답입니다.',
+        '가족은 61%가 써 보고 싶다고 답했지만 친구·연인(31%)과 혼자(30%)는 절반 수준이라, MVP를 가족 중심으로 잡은 방향과 맞습니다.'] },
+ ]},
+ { title: '3. 기능 선호', qs: [
+  { id: 'Q12', t: '다음 다섯 가지 가운데 가장 끌리는 것을 골라 주세요. (최대 2개)', type: 'hbar', n: 100, multi: true,
+    d: [['신과 대화하며 친해지기', 46], ['신마다 다른 미니 게임', 37], ['그 장소에 직접 가야 만나는 신', 29], ['신들의 가족관계도 채우기', 26], ['여러 곳에서 같은 신을 다시 만나 다른 이야기 모으기', 26]],
+    a: ['전체로는 ‘신과 대화하며 친해지기’(46%)가 가장 끌리는 요소입니다.',
+        '집단별 1위는 다릅니다. 가족은 미니 게임(55%), 혼자는 신과 대화(60%), 친구·연인은 여러 곳에서 다시 만나기(41%)를 가장 많이 골랐습니다.'] },
+  { id: 'Q13', t: '같은 다섯 가지 가운데 가장 관심 없는 것 하나를 골라 주세요.', type: 'hbar', n: 100,
+    d: [['여러 곳에서 같은 신을 다시 만나 다른 이야기 모으기', 26], ['신들의 가족관계도 채우기', 20], ['그 장소에 직접 가야 만나는 신', 20], ['신마다 다른 미니 게임', 18], ['신과 대화하며 친해지기', 16]],
+    a: ['‘여러 곳에서 다시 만나기’가 관심 없음 1위(26%)지만, 친구·연인에게는 가장 끌리는 요소여서 집단에 따라 호불호가 갈립니다.',
+        '‘신과 대화하기’는 가장 끌리는 요소 1위이면서 관심 없음은 가장 적어(16%), 핵심 기능으로 두기에 가장 안정적입니다.'] },
+  { id: 'Q14', t: '미니 게임 한 판은 어느 정도 길이가 알맞을까요?', type: 'cols', n: 100,
+    d: [['30초', 36], ['1분', 43], ['2~3분', 21]],
+    a: ['1분이 43%로 가장 많고, 30초까지 합치면 79%가 1분 이하를 원합니다.',
+        '혼자 여행자는 2~3분도 30%(6/20)가 골라 조금 더 길어도 괜찮아하지만, 기본 길이는 1분 안팎이 알맞습니다.'] },
+ ]},
+ { title: '4. 이동과 하루 일정', qs: [
+  { id: 'Q15', t: '신을 만나기 위해 덜 알려진 마을(예: 구좌 송당, 조천 와흘)까지 갈 의향이 있으신가요?', type: 'likert', n: 100,
+    scale: ['전혀 가고 싶지 않다', '별로 가고 싶지 않다', '보통이다', '가 보고 싶다', '꼭 가 보고 싶다'],
+    rows: [['전체', 100, [7, 15, 35, 24, 19]], [G.fam, 51, [2, 5, 11, 17, 16]], [G.pair, 29, [0, 3, 19, 5, 2]], [G.solo, 20, [5, 7, 5, 2, 1]]],
+    a: ['전체의 43%가 덜 알려진 마을까지 가 보고 싶다고 답했습니다.',
+        '렌터카로 다니는 가족은 65%가 긍정적이지만, 혼자 여행자는 60%(12/20)가 가고 싶지 않다고 답해 대중교통 접근성이 가장 큰 장벽으로 보입니다.'] },
+  { id: 'Q16', t: '신을 만나러 주차장이나 정류장에서 걸을 수 있는 거리는 어느 정도인가요?', type: 'cols', n: 100,
+    d: [['200m 정도', 19], ['500m 정도', 46], ['1km 정도', 25], ['2km 이상', 10]],
+    a: ['500m 정도가 46%로 가장 많고, 500m 이하를 고른 사람이 65%입니다.',
+        '1km 넘게 걸어야 하는 스팟은 응답자의 35%만 감당할 수 있어, 먼 스팟은 별도 표시나 대체 스팟이 필요합니다.'] },
+  { id: 'Q17', t: '하루에 몇 곳의 신을 만나러 가는 것이 알맞을까요?', type: 'cols', n: 100,
+    d: [['1곳', 15], ['2~3곳', 66], ['4곳 이상', 19]],
+    a: ['하루 2~3곳이 66%로 뚜렷하게 많습니다.',
+        '추천 코스는 하루 2~3개 스팟을 기본으로 묶고, 더 원하는 사람(19%)을 위해 주변 스팟을 덧붙이는 방식이 알맞습니다.'] },
+ ]},
+ { title: '5. 대화·걱정·예절', qs: [
+  { id: 'Q18', t: '모신 신과의 대화에서 가장 기대하는 것은 무엇인가요?', type: 'hbar', n: 100,
+    d: [['신화 속 이야기', 38], ['캐릭터다운 반응과 말투', 24], ['날씨·길·안전 같은 여행 도움', 24], ['일상 안부와 수다', 10]],
+    o: [['기타: 다음에 갈 곳 추천', 4]],
+    a: ['‘신화 속 이야기’(38%)가 1위로, 대화의 중심은 신화 내용이 되어야 합니다.',
+        '캐릭터다운 말투와 여행 도움이 24%씩 같고, 기타로 ‘다음에 갈 곳 추천’(4명)이 나와 대화에서 다음 스팟을 이어 주는 기능도 검토할 만합니다.'] },
+  { id: 'Q19', t: '이런 앱을 쓸 때 걱정되는 점을 모두 골라 주세요.', type: 'hbar', n: 100, multi: true,
+    d: [['AI가 틀린 정보를 알려 줄까 봐', 45], ['화면을 보는 시간이 늘어날까 봐', 39], ['걸으면서 화면을 볼까 봐', 32], ['지금도 모시는 신앙을 가볍게 다룰까 봐', 23], ['개인 정보가 새어 나갈까 봐', 17], ['걱정되는 점 없음', 12]],
+    o: [['기타: 배터리가 빨리 닳을까 봐', 1]],
+    a: ['가장 큰 걱정은 AI의 틀린 정보(45%)로, 신화 출처를 함께 보여 주고 모르는 것은 모른다고 답하게 하는 장치가 필요합니다.',
+        '가족은 화면 시간(53%)을, 혼자 여행자는 신앙을 가볍게 다루는 것(50%)을 가장 많이 걱정해 집단마다 우려가 다릅니다.'] },
+  { id: 'Q20', t: '영등할망처럼 음력 2월에만 신록에 모실 수 있는 신이 있다면 어떠세요?', type: 'hbar', n: 100,
+    d: [['아쉽지만 괜찮다', 44], ['그때에 맞춰 가 보고 싶다', 39], ['서운하다', 17]],
+    a: ['83%가 기간 한정 신을 받아들였고, 39%는 그 시기에 맞춰 가 보고 싶다고 답했습니다.',
+        '서운하다는 17%를 위해 기간 밖에도 이야기 일부를 미리 볼 수 있게 하면 아쉬움을 줄일 수 있습니다.'] },
+  { id: 'Q21', t: "마을 신당 앞에서 '문 밖에서 조용히 인사하기' 같은 예절 약속을 먼저 하는 것은 어떠세요?", type: 'hbar', n: 100,
+    d: [['의미 있는 경험이 될 것 같다', 50], ['상관없다', 38], ['번거로울 것 같다', 12]],
+    a: ['절반이 예절 약속을 ‘의미 있는 경험’으로 보았고, 번거롭다는 응답은 12%뿐입니다.',
+        '가족은 57%가 의미 있다고 답해, 예절 서약을 아이와 함께하는 체험으로 살릴 수 있습니다.'] },
+ ]},
+ { title: '6. 동행 유형별 문항', qs: [
+  { id: 'Q22', t: '(아이와 함께 여행하는 분만) 꼭 있어야 할 안전 장치를 골라 주세요. (최대 3개)', type: 'hbar', n: 51, multi: true,
+    d: [['보호자 계정으로만 사용', 21], ['보호자가 대화 기록 보기', 21], ["모르는 것은 '모른다'고 답하기", 20], ['걷는 중에는 화면 잠금', 19], ['하루 이용 시간 제한', 13]],
+    a: ['가족 51명의 선택이 네 가지 장치에 37~41%로 고르게 퍼져 있어, 어느 하나만 고르기보다 함께 갖추는 것이 좋습니다.',
+        '하루 이용 시간 제한(25%)만 상대적으로 낮습니다.'] },
+  { id: 'Q23', t: '(아이와 함께 여행하는 분만) 아이에게 물어본 반응은 어땠나요?', type: 'hbar', n: 51,
+    d: [['해 보고 싶어 했다', 22], ['물어보지 못했다', 17], ['그냥 그랬다', 9], ['관심 없어 했다', 3]],
+    a: ['실제로 물어본 34명 가운데 65%(22명)의 아이가 해 보고 싶어 했습니다.',
+        '관심 없어 한 아이는 3명뿐이지만, 3명 중 1명은 물어보지 못해 아이 반응은 현장 시연으로 다시 확인할 필요가 있습니다.'] },
+  { id: 'Q24', t: '(친구·연인과 여행하는 분만) 함께 쓴다면 끌리는 기능을 골라 주세요. (최대 2개)', type: 'hbar', n: 29, multi: true,
+    d: [['SNS에 올릴 수 있는 신 카드', 13], ['둘이 함께 하는 미니 게임', 12], ['모신 신과 함께 찍는 인증 사진', 11], ['서로의 신록 비교하기', 9]],
+    a: ['SNS 신 카드(45%)와 둘이 함께 하는 미니 게임(41%)이 앞서지만 네 기능의 차이가 크지 않습니다.',
+        '공유하고 함께 노는 기능이 친구·연인의 낮은 사용 의향(31%)을 끌어올릴 수 있는지 다음 조사에서 확인할 만합니다.'] },
+  { id: 'Q25', t: '(혼자 여행하는 분만) 함께 걷는 수호 길벗(신)에게 바라는 것을 골라 주세요. (최대 2개)', type: 'hbar', n: 20, multi: true,
+    d: [['길과 버스 안내', 12], ['날씨·안전 알림', 9], ['심심하지 않게 말동무', 7], ['말없이 조용히 함께 걷기', 6]],
+    a: ['혼자 여행자는 길과 버스 안내(60%)를 가장 바랍니다. 말동무보다 실용적인 도움이 먼저입니다.',
+        '‘말없이 조용히 함께 걷기’도 30%가 골라, 말 거는 빈도를 줄이는 선택지가 필요합니다.'] },
+  { id: 'Q26', t: '(혼자 여행하는 분만) 신이 있는 곳이 대중교통으로 가기 어렵다면 어떻게 하시겠어요?', type: 'hbar', n: 20,
+    d: [['가까운 다른 신을 찾는다', 9], ['렌터카를 빌리는 날에 간다', 5], ['그 장소는 가지 않는다', 4], ['택시를 타고라도 간다', 2]],
+    a: ['45%가 가까운 다른 신을 찾겠다고 답해, 대중교통으로 갈 수 있는 대체 스팟을 함께 추천하는 것이 효과적입니다.',
+        '택시를 타고라도 가겠다는 사람은 10%뿐입니다.'] },
+  { id: 'Q27', t: '제주신록에 바라는 점이나 더 하고 싶은 말을 자유롭게 적어 주세요. (주관식)', type: 'text', n: 30,
+    th: [
+      ['신 캐릭터 그림', 10, [['신 캐릭터 그림이 예쁘면 좋겠어요', 10]]],
+      ['제주 문화와 믿을 수 있는 정보', 7, [['제주어 인사말을 배울 수 있으면 재미있을 듯', 4], ['신화 출처를 같이 보여 주면 믿음이 갈 것 같아요', 3]]],
+      ['여행 정보와 연결', 6, [['주변 맛집이나 카페도 같이 알려 주면 좋겠어요', 3], ['비 오는 날 할 수 있는 실내 코스도 있으면 좋겠어요', 3]]],
+      ['함께·혼자 쓰는 방식', 5, [['친구랑 경쟁하는 요소가 있으면 좋겠어요', 2], ['조용히 걷고 싶을 때 말 걸지 않는 모드가 있었으면', 2], ['커플 인증샷 프레임 있으면 무조건 씁니다', 1]]],
+      ['아이 보호와 눈높이', 2, [['아이가 혼자 쓰지 않게 보호자 확인이 꼭 필요해요', 1], ['아이 눈높이 설명이 중요할 것 같아요', 1]]],
+    ],
+    a: ['30명이 의견을 남겼고, 신 캐릭터 그림에 대한 기대(10명)가 가장 많습니다.',
+        '제주어·신화 출처 같은 문화 정보(7명)와 맛집·실내 코스 같은 여행 정보(6명)가 뒤를 이어, 신화 경험을 여행 전체와 잇는 요구가 보입니다.'] },
+ ]},
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pct = (v, n) => Math.round(v / n * 100);
+
+function tableView(rows, n, head) {
+  return `<details class="tbl"><summary>표로 보기</summary><table><thead><tr><th>${head || '응답'}</th><th>응답 수</th><th>비율</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${pct(r[1], n)}%</td></tr>`).join('') +
+    `</tbody></table></details>`;
+}
+
+function hbar(q) {
+  const all = q.d.concat(q.o || []);
+  const max = Math.max(...all.map(r => r[1]), 1);
+  const rows = all.map((r, i) => {
+    const oth = i >= q.d.length;
+    const p = pct(r[1], q.n);
+    const tip = `${esc(r[0])}<br>${r[1]}명 · ${p}%`;
+    return `<div class="lab${oth ? ' oth' : ''}">${esc(r[0])}</div>` +
+      `<div class="track hit" data-tip="${tip}"><div class="bar${oth ? ' oth' : ''}" style="width:${r[1] / max * 100}%"></div></div>` +
+      `<div class="val"><b>${p}%</b> <span>${r[1]}명</span></div>`;
+  }).join('');
+  return `<div class="hbars">${rows}</div>` + tableView(all, q.n);
+}
+
+function cols(q) {
+  const max = Math.max(...q.d.map(r => r[1]));
+  const top = Math.ceil(max / 10) * 10;
+  const c = q.d.map(r => {
+    const p = pct(r[1], q.n);
+    return `<div class="col hit" data-tip="${esc(r[0])}<br>${r[1]}명 · ${p}%"><div class="cv">${p}%</div><div class="cb" style="height:calc(${r[1] / top * 100}% - 24px)"></div></div>`;
+  }).join('');
+  return `<div class="cols">${c}</div><div class="collabs">${q.d.map(r => `<div>${esc(r[0])}</div>`).join('')}</div>` + tableView(q.d, q.n);
+}
+
+function donut(q) {
+  const colors = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--other)'];
+  const R = 70, r = 44, cx = 90, cy = 90;
+  let a0 = -Math.PI / 2, paths = '';
+  const shown = q.d.filter(d => d[1] > 0);
+  shown.forEach((d, i) => {
+    const a1 = a0 + d[1] / q.n * Math.PI * 2;
+    const gap = 0.012;
+    const s = a0 + gap, e = a1 - gap, big = (e - s) > Math.PI ? 1 : 0;
+    const P = (rad, ang) => `${cx + rad * Math.cos(ang)} ${cy + rad * Math.sin(ang)}`;
+    paths += `<path class="hit" data-tip="${esc(d[0])}<br>${d[1]}명 · ${pct(d[1], q.n)}%" fill="${colors[i]}" d="M${P(R, s)} A${R} ${R} 0 ${big} 1 ${P(R, e)} L${P(r, e)} A${r} ${r} 0 ${big} 0 ${P(r, s)}Z"/>`;
+    a0 = a1;
+  });
+  const legend = q.d.map((d, i) => `<li><span class="sw" style="background:${d[1] ? colors[shown.indexOf(d)] : 'transparent'};${d[1] ? '' : 'border:1px solid var(--axis)'}"></span>${esc(d[0])}<span class="v">${pct(d[1], q.n)}% · ${d[1]}명</span></li>`).join('');
+  return `<div class="donut"><svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="${esc(q.t)}">${paths}` +
+    `<text x="90" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">${q.n}</text>` +
+    `<text x="90" y="106" text-anchor="middle" font-size="12" fill="var(--ink-2)">응답</text></svg><ul class="legend">${legend}</ul></div>` + tableView(q.d, q.n);
+}
+
+function likert(q) {
+  const cls = ['n2', 'n1', 'mid', 'p1', 'p2'];
+  const bg = ['var(--neg2)', 'var(--neg1)', 'var(--mid)', 'var(--pos1)', 'var(--pos2)'];
+  const legend = q.scale.map((s, i) => `<span><i class="sw" style="background:${bg[i]}"></i>${esc(s)}</span>`).join('');
+  const rows = q.rows.map(([name, n, v]) => {
+    const segs = v.map((c, i) => c ? `<div class="seg ${cls[i]} hit" style="flex:${c};background:${bg[i]}" data-tip="${esc(name)} · ${esc(q.scale[i])}<br>${c}명 · ${pct(c, n)}%">${pct(c, n) >= 8 ? pct(c, n) + '%' : ''}</div>` : '').join('');
+    return `<div class="lab">${esc(name)} <small>(${n}명)</small></div><div class="stack">${segs}</div><div class="pos">긍정 <b>${pct(v[3] + v[4], n)}%</b></div>`;
+  }).join('');
+  const tbl = `<details class="tbl"><summary>표로 보기</summary><table><thead><tr><th>집단</th>${q.scale.map(s => `<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>` +
+    q.rows.map(([name, n, v]) => `<tr><td>${esc(name)} (${n})</td>${v.map(c => `<td class="n">${c} (${pct(c, n)}%)</td>`).join('')}</tr>`).join('') + `</tbody></table></details>`;
+  return `<div class="lk-legend">${legend}</div><div class="lk">${rows}</div>` + tbl;
+}
+
+function text(q) {
+  const max = q.th[0][1];
+  return `<div class="themes">` + q.th.map(([name, c, items]) =>
+    `<div class="theme"><div class="theme-head"><b>${esc(name)}</b>` +
+    `<div class="track hit" data-tip="${esc(name)}<br>${c}명 · 응답자의 ${pct(c, q.n)}%"><div class="bar" style="width:${c / max * 100}%"></div></div>` +
+    `<div class="val"><b>${c}명</b></div></div>` +
+    `<ul>${items.map(([t, k]) => `<li>“${esc(t)}” <span>(${k})</span></li>`).join('')}</ul></div>`).join('') + `</div>`;
+}
+
+const R = { hbar, cols, donut, likert, text };
+document.getElementById('tiles').innerHTML = TILES.map(([v, l]) => `<div class="tile"><div class="num">${v}</div><div class="lab">${l}</div></div>`).join('');
+document.getElementById('toc').innerHTML = PARTS.map((p, i) => `<a href="#part${i}">${esc(p.title)}</a>`).join('');
+document.getElementById('report').innerHTML = PARTS.map((p, i) =>
+  `<h2 class="part" id="part${i}">${esc(p.title)}</h2>` + p.qs.map(q => {
+    const meta = `응답 ${q.n}명` + (q.multi ? ' · 복수 응답' : '') + (q.type === 'text' ? ' · 비슷한 답끼리 묶어 많은 순으로 정렬' : '');
+    return `<section class="q" id="${q.id}"><h3>${q.id}. ${esc(q.t)}</h3><div class="meta">${meta}</div>${R[q.type](q)}` +
+      `<div class="analysis">${q.a.map(s => `<p>${esc(s)}</p>`).join('')}</div></section>`;
+  }).join('')).join('');
+
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.getAttribute('data-tip');
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tip.style.opacity = 1;
+});
+</script>
+</body>
+</html>
