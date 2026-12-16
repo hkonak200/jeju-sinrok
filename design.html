@@ -89,9 +89,27 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
 .gname small{display:block;font-size:13px;color:var(--ch-oreum);font-family:'Noto Sans KR';font-weight:700;margin-top:2px}
 .say{margin:14px 22px 0;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px 16px 16px 16px;padding:13px 16px;font-family:'Gowun Batang',serif;font-size:15.5px;line-height:1.7;position:relative}
 .say .src{display:block;font-family:'Noto Sans KR';font-size:11px;color:var(--gray);margin-top:6px}
-.bigseal{position:absolute;right:20px;top:318px;width:96px;height:96px;border:4px solid var(--seal);border-radius:10px;color:var(--seal);background:rgba(251,247,239,.55);font-family:'Gowun Batang',serif;font-weight:700;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;font-size:25px;line-height:1;padding:8px;transform:rotate(-12deg);filter:url(#rough);opacity:.92;z-index:3;animation:stamp 2.6s ease-in-out infinite}
+.meet-pic .rig{position:absolute;left:0;right:0;top:-22px;aspect-ratio:3/4;transform-origin:50% 80%;animation:breathe 4.2s ease-in-out infinite}
+.meet-pic .rig img{width:100%;height:100%;object-fit:fill;display:block}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2.5px) scale(1.012)}}
+.lid{position:absolute;width:6.4%;height:4.3%;border-radius:50% 50% 45% 45%;background:var(--skin,#F7DFCB);transform:scaleY(0);transform-origin:50% 0;transition:transform .06s}
+.lid::after{content:'';position:absolute;left:10%;right:10%;top:30%;height:48%;border-bottom:2px solid #3B2A22;border-radius:0 0 50% 50%}
+.lid.l{left:39.5%;top:37.3%}.lid.r{left:54.3%;top:37.3%}
+.rig.blink .lid{transform:scaleY(1)}
+.mouth{position:absolute;left:48.4%;top:44.75%;width:2.9%;height:1.5%;background:#8C3A36;border-radius:40% 40% 55% 55%;transform:scaleY(0);transform-origin:50% 0;transition:transform .07s}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx .p{position:absolute;bottom:-8px;left:var(--x);width:7px;height:7px;border-radius:50%;background:radial-gradient(#FFF3C9,#F2B33D 55%,transparent 72%);box-shadow:0 0 9px 2px rgba(247,198,90,.7);opacity:0;animation:rise var(--d) linear var(--dl) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translate(var(--dx),-290px);opacity:0}}
+.fx .leaf{position:absolute;left:-14px;top:var(--y);width:11px;height:5px;border-radius:0 100% 0 100%;background:#7FA04A;opacity:0;animation:drift var(--d) ease-in-out var(--dl) infinite}
+@keyframes drift{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.85}50%{transform:translate(170px,-26px) rotate(260deg)}90%{opacity:.8}100%{transform:translate(350px,-10px) rotate(520deg);opacity:0}}
+.say .read{display:inline-block;margin-left:6px;font:700 11.5px 'Noto Sans KR',sans-serif;border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:2px 8px;cursor:pointer;vertical-align:1px}
+#sayT{min-height:52px}
+.toast{opacity:0;transition:opacity .4s}.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.meet-pic .rig,.fx span{animation:none!important}}
+.bigseal{position:absolute;right:20px;top:318px;width:96px;height:96px;border:4px solid var(--seal);border-radius:10px;color:var(--seal);background:rgba(251,247,239,.55);font-family:'Gowun Batang',serif;font-weight:700;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;font-size:25px;line-height:1;padding:8px;transform:rotate(-12deg) scale(1.9);filter:url(#rough);opacity:0;z-index:3}
+.bigseal.go{animation:stamp .75s ease-out forwards}
 .bigseal span{writing-mode:vertical-rl;letter-spacing:4px}
-@keyframes stamp{0%,20%{transform:rotate(-12deg) scale(1.9);opacity:0}32%{transform:rotate(-12deg) scale(.96);opacity:.95}38%,100%{transform:rotate(-12deg) scale(1);opacity:.92}}
+@keyframes stamp{0%{transform:rotate(-12deg) scale(1.9);opacity:0}55%{transform:rotate(-12deg) scale(.95);opacity:.95}100%{transform:rotate(-12deg) scale(1);opacity:.92}}
 .toast{margin:14px 22px 0;text-align:center;font-family:'Gowun Batang',serif;font-size:16px}
 .toast b{color:var(--seal)}
 /* book */
@@ -111,6 +129,8 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
 .slot.empty .q{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
 .slot.empty .q b{font-family:'Gowun Batang',serif;font-size:46px;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(31,36,33,.10) 60%,transparent 62%);filter:url(#rough)}
 .slot.empty .q span{font-size:11.5px;color:var(--gray);text-align:center;line-height:1.4}
+.season.ext{border-color:var(--gray);color:var(--gray);border-style:dashed}
+.slot.ext .q{gap:4px}.slot.ext .lb{color:var(--ink2)}
 .slot .miniseal{top:auto;bottom:44px;right:8px}
 .season{position:absolute;left:8px;top:8px;background:var(--paper);border:1.5px solid var(--ch-sea);color:var(--ch-sea);font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px}
 .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -234,15 +254,16 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
    <div class="frame"><div class="scr">
     <div class="stat"><span>2:11</span><span>●●● 5G</span></div>
     <div class="top"><span class="pill g">← 지도</span><span class="pill">📖 신록 2/5</span></div>
-    <div class="meet-pic"><img src="제주신록 시연 앱 2차/img/baekjutto.webp" alt="백주또"><span class="ai">AI 생성 그림</span></div>
+    <div class="meet-pic"><div class="rig" id="rig"><img id="rigImg" src="제주신록 시연 앱 2차/img/baekjutto.webp" alt="백주또"><i class="lid l"></i><i class="lid r"></i><i class="mouth" id="mouth"></i></div><div class="fx" id="fx"></div><span class="ai">AI 생성 그림</span></div>
     <p class="place">구좌읍 송당리 · 송당 본향당 출입문 밖</p>
     <p class="gname">백주또<small>오름의 장 · 마을 당신들의 어머니</small></p>
-    <div class="say">"자손 신들 보내 주어 고맙구나. 이제 너희 여행길도 함께 살펴 주마."<span class="src">📖 송당본풀이 요약 · 현용준 『제주도 무속자료사전』(1980) 바탕, 원서 대조 전</span></div>
-    <div class="bigseal"><span style="font-size:19px">백주또</span><span>神錄</span></div>
-    <p class="toast"><b>신록에 인연을 맺었어요.</b> 백주또가 수호 길벗이 되었어요</p>
+    <div class="say"><span id="sayT"></span><button type="button" class="read" id="readBtn">🔊 읽어 주기</button><span class="src">📖 송당본풀이 요약 · 현용준 『제주도 무속자료사전』(1980) 바탕, 원서 대조 전</span></div>
+    <div class="bigseal" id="seal"><span style="font-size:19px">백주또</span><span>神錄</span></div>
+    <p class="toast" id="toast"><b>신록에 인연을 맺었어요.</b> 백주또가 수호 길벗이 되었어요</p>
     <span class="btn" style="position:absolute;left:0;right:0;bottom:22px">신록 책에서 보기</span>
    </div></div>
-   <p class="cap"><b>② 만남 — 인장이 찍히는 순간</b>신은 둥근 창 안에, 신의 말은 책 글씨(고운바탕)로. 1분 게임을 마치면 붉은 인장이 '꽝' 찍혀요. 출처 한 줄과 'AI 생성 그림' 표시는 늘 같은 자리에 둡니다.</p>
+   <p class="cap"><b>② 만남 — 살아 있는 신과 인장</b>백주또가 숨 쉬듯 움직이고, 눈을 깜빡이고, 말할 때 입을 벙긋해요. 자손 신의 금빛과 풀잎이 날려요. '🔊 읽어 주기'를 누르면 소리에 맞춰 말하고, 말이 끝나면 붉은 인장이 '꽝' 찍혀요. 출처 한 줄과 'AI 생성 그림' 표시는 늘 같은 자리에 둡니다.</p>
+   <p class="cap" style="font-size:13px;color:var(--gray);margin-top:6px">지금은 그림 한 장 위에 눈꺼풀 · 입 조각을 얹어 흉내 낸 것이라 몸 전체가 함께 움직여요. 눈 감은 그림 · 입 벌린 그림을 따로 그리면 더 자연스러워져요.</p>
   </div>
 
   <!-- 신록 책 -->
@@ -251,18 +272,18 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
     <div class="stat"><span>2:12</span><span>●●● 5G</span></div>
     <div class="top"><span class="pill g">← 지도</span><span class="logo" style="font-size:18px">나의 신록</span><span class="pill g">2 / 5</span></div>
     <div class="book">
-     <div class="chap"><span style="color:var(--ch-halla)">한라산</span><span class="on" style="color:var(--ch-oreum);background:var(--ch-oreum);border-color:var(--ch-oreum)">오름</span><span style="color:var(--ch-sea)">바다</span><span style="color:var(--ch-forest)">숲길</span></div>
-     <p class="bk-h">오름의 장</p>
-     <p class="bk-s">마을을 낳고 지키는 신들 · 2칸 중 1칸</p>
+     <div class="chap"><span style="color:var(--ch-halla)">한라산</span><span style="color:var(--ch-oreum)">오름</span><span class="on" style="color:var(--ch-sea);background:var(--ch-sea);border-color:var(--ch-sea)">바다</span><span style="color:var(--ch-forest)">숲길</span></div>
+     <p class="bk-h">바다의 장</p>
+     <p class="bk-s">바다와 바닷가 마을을 지키는 신들 · 4칸 중 0칸</p>
      <div class="slots">
-      <div class="slot"><div class="pic"><img src="제주신록 시연 앱 2차/img/baekjutto.webp" alt="백주또"></div><span class="miniseal">神<br>錄</span><div class="lb">백주또<small>송당 본향당 · 12/16</small></div></div>
-      <div class="slot empty"><div class="q"><b>?</b><span>김녕 바닷가 굴에서<br>아들 신이 기다려요</span></div><div class="lb" style="border-top-style:dashed">아직 모르는 신<small>확장 단계</small></div></div>
-      <div class="slot empty"><span class="season">바다의 장 미리보기</span><div class="q"><b>?</b><span>음력 2월,<br>바람과 함께 와요</span></div><div class="lb" style="border-top-style:dashed">영등철에 만나요<small>칠머리당</small></div></div>
-      <div class="slot"><div class="pic" style="background:radial-gradient(circle at 50% 40%,#FFF6E6,#EADBC0);display:flex;align-items:center;justify-content:center"><svg width="80" height="80" viewBox="0 0 80 80" filter="url(#rough)"><path d="M14 50 C 22 30, 44 26, 58 34" fill="none" stroke="#1F2421" stroke-width="2"/><circle cx="40" cy="40" r="30" fill="none" stroke="#6E8B3D" stroke-width="1.5" stroke-dasharray="2 4"/></svg></div><div class="lb">가족관계도<small>백주또의 자손 18 · 나중 단계</small></div></div>
+      <div class="slot empty"><span class="season">음력 2월</span><div class="q"><b>?</b><span>봄바람을 타고<br>바다를 찾아와요</span></div><div class="lb" style="border-top-style:dashed">영등철에 만나요<small>칠머리당</small></div></div>
+      <div class="slot empty"><div class="q"><b>?</b><span>해녀들이 물질하는<br>바다 깊은 곳에 살아요</span></div><div class="lb" style="border-top-style:dashed">아직 모르는 신<small>해녀박물관 일대</small></div></div>
+      <div class="slot empty ext"><span class="season ext">확장 단계</span><div class="q"><svg width="84" height="74" viewBox="0 0 84 74" filter="url(#rough)" aria-label="바다에 뜬 무쇠 상자"><rect x="22" y="14" width="40" height="30" rx="3" fill="rgba(31,36,33,.14)" stroke="#1F2421" stroke-width="2"/><path d="M22 24 H62 M42 14 V44" stroke="#1F2421" stroke-width="1.5"/><path d="M4 54 C 14 46, 24 46, 34 54 S 54 62, 64 54 S 76 48, 82 52" fill="none" stroke="#1F6F78" stroke-width="2"/><path d="M8 64 C 18 58, 28 58, 38 64 S 58 70, 76 62" fill="none" stroke="#1F6F78" stroke-width="1.4" opacity=".7"/></svg><span>무쇠 상자를 타고<br>먼 바다를 다녀온 아들 신</span></div><div class="lb" style="border-top-style:dashed">궤네깃또<small>김녕 궤네기동굴 문 밖</small></div></div>
+      <div class="slot empty ext"><span class="season ext">확장 단계</span><div class="q"><svg width="84" height="74" viewBox="0 0 84 74" filter="url(#rough)" aria-label="울담 밑 짚 주저리"><path d="M42 8 L20 52 H64 Z" fill="rgba(196,160,90,.25)" stroke="#1F2421" stroke-width="2" stroke-linejoin="round"/><path d="M42 8 L30 52 M42 8 L54 52 M26 40 H58 M32 28 H52" stroke="#1F2421" stroke-width="1.2" opacity=".7"/><path d="M6 60 H78" stroke="#1F2421" stroke-width="2"/><g fill="rgba(31,36,33,.35)"><ellipse cx="12" cy="66" rx="7" ry="4"/><ellipse cx="28" cy="67" rx="8" ry="4"/><ellipse cx="56" cy="67" rx="8" ry="4"/><ellipse cx="72" cy="66" rx="7" ry="4"/></g></svg><span>울담 밑 주저리에서<br>곡식을 지키는 신</span></div><div class="lb" style="border-top-style:dashed">칠성신<small>함덕 해변 · 칠성골</small></div></div>
      </div>
     </div>
    </div></div>
-   <p class="cap"><b>③ 신록 책 — 장마다 색이 다른 책</b>위 띠로 네 장을 넘기고, 빈 칸은 먹으로 번진 '?'와 한 줄 단서. 계절이 맞아야 만나는 신은 그 사실을 칸에 미리 적어 둬요.</p>
+   <p class="cap"><b>③ 신록 책 — 바다의 장</b>위 띠로 네 장을 넘겨요. 빈 칸에는 먹으로 번진 '?'와 한 줄 단서가 있고, 계절이 맞아야 만나는 신은 그 사실을 칸에 미리 적어 둬요. 3일차에 더한 <b style="display:inline;font-size:inherit">궤네깃또 · 칠성신</b>은 확장 단계라 이름과 먹그림(무쇠 상자 · 주저리)만 먼저 보여 줘요.</p>
   </div>
  </div>
 </section>
@@ -284,5 +305,39 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
 </section>
 <p class="foot">캐릭터 그림은 Google Gemini로 만든 AI 생성 그림입니다. 신의 말과 출처 표기는 시안용 예시이며, 본풀이 원서 대조는 아직 하지 않았습니다. · <a href="midterm.html">중간평가 발표자료</a> · <a href="제주신록 시연 앱 2차/">시연 앱 2차</a></p>
 </div>
+<script>
+(()=>{
+const rig=document.getElementById('rig'),img=document.getElementById('rigImg'),mouth=document.getElementById('mouth'),
+ fx=document.getElementById('fx'),sayT=document.getElementById('sayT'),seal=document.getElementById('seal'),toast=document.getElementById('toast'),btn=document.getElementById('readBtn');
+const LINE='"자손 신들 보내 주어 고맙구나. 이제 너희 여행길도 함께 살펴 주마."';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 피부색: 눈 위쪽 이마에서 뽑아 눈꺼풀 색으로
+function skin(){try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);
+ const a=x.getImageData(369,424,1,1).data,b=x.getImageData(497,424,1,1).data;rig.style.setProperty('--skin',`rgb(${(a[0]+b[0])>>1},${(a[1]+b[1])>>1},${(a[2]+b[2])>>1})`)}catch(e){}}
+img.complete?skin():img.addEventListener('load',skin);
+// 눈 깜빡임: 2.5~5초마다, 가끔 두 번
+function blink(){rig.classList.add('blink');setTimeout(()=>rig.classList.remove('blink'),130);
+ if(Math.random()<.25)setTimeout(()=>{rig.classList.add('blink');setTimeout(()=>rig.classList.remove('blink'),120)},300);
+ setTimeout(blink,2500+Math.random()*2500)}
+// 입: 말하는 동안 크기를 바꿔 벙긋벙긋
+let talkT=null;function talk(on){clearInterval(talkT);if(!on){mouth.style.transform='scaleY(0)';return}
+ talkT=setInterval(()=>{mouth.style.transform=`scaleY(${(.25+Math.random()*.75).toFixed(2)})`},95)}
+// 금빛(자손 신) · 풀잎
+if(!still){for(let i=0;i<9;i++){const p=document.createElement('span');p.className='p';p.style.cssText=`--x:${8+Math.random()*84}%;--d:${5+Math.random()*4}s;--dl:${-Math.random()*8}s;--dx:${(Math.random()*40-20)|0}px`;fx.appendChild(p)}
+ for(let i=0;i<4;i++){const l=document.createElement('span');l.className='leaf';l.style.cssText=`--y:${55+Math.random()*35}%;--d:${7+Math.random()*4}s;--dl:${-Math.random()*10}s`;fx.appendChild(l)}}
+// 한 장면: 글자가 나오며 말함 → 인장 → 잠시 뒤 처음부터
+let run=0;
+function scene(speak){const id=++run;seal.classList.remove('go');toast.classList.remove('on');sayT.textContent='';
+ let i=0;talk(true);
+ if(speak&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(LINE.replace(/"/g,''));u.lang='ko-KR';u.rate=.9;
+  u.onend=()=>{if(id===run){talk(false);sayT.textContent=LINE;done(id)}};speechSynthesis.speak(u);
+  const tt=setInterval(()=>{if(id!==run)return clearInterval(tt);sayT.textContent=LINE.slice(0,++i);if(i>=LINE.length)clearInterval(tt)},115);return}
+ const t=setInterval(()=>{if(id!==run)return clearInterval(t);sayT.textContent=LINE.slice(0,++i);if(LINE[i-1]===' '&&Math.random()<.3){}
+  if(i>=LINE.length){clearInterval(t);talk(false);done(id)}},85)}
+function done(id){setTimeout(()=>{if(id!==run)return;seal.classList.add('go');setTimeout(()=>toast.classList.add('on'),450);setTimeout(()=>{if(id===run)scene(false)},9000)},600)}
+btn.onclick=()=>scene(true);
+if(still){sayT.textContent=LINE;seal.classList.add('go');toast.classList.add('on')}else{blink();setTimeout(()=>scene(false),800)}
+})();
+</script>
 </body>
 </html>
