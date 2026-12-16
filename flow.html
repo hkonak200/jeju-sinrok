@@ -15,6 +15,7 @@
   .opt > h2 { font-family: "Gowun Batang", "Batang", serif; font-size: 22px; margin: 0 0 4px; }
   .opt > .tag { margin: 0 0 12px; font-size: 14px; color: var(--mute); }
   .badge { display: inline-block; font: 700 12px/1 sans-serif; padding: 5px 8px; border-radius: 6px; color: #fff; margin-right: 6px; vertical-align: 3px; }
+  .optc { margin: 36px auto 0; max-width: 1200px; }
   .compare { margin-top: 32px; }
   .compare h2 { font-family: "Gowun Batang", "Batang", serif; font-size: 22px; margin: 0 0 10px; }
   table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 15px; }
@@ -39,7 +40,7 @@
 <body>
 <main>
   <h1>제주신록 메뉴 구조도</h1>
-  <p class="sub">docs/기능목록.md의 '꼭 필요' 기능 4개로 짠 두 가지 메뉴 구성 · 핵심 페르소나 박서연(아이와 모으는 가족) 기준 · 넓은 화면에서는 두 안이 나란히 보입니다</p>
+  <p class="sub">docs/기능목록.md의 '꼭 필요' 기능 4개로 짠 세 가지 메뉴 구성 · 핵심 페르소나 박서연(아이와 모으는 가족) 기준 · 넓은 화면에서는 안 A와 B가 나란히, 둘을 합친 안 C는 그 아래에 보입니다</p>
 
   <div class="pair">
   <section class="opt">
@@ -305,13 +306,150 @@
   </section>
   </div>
 
+  <section class="opt optc">
+  <h2><span class="badge" style="background:#5B4A8A">안 C</span>지도 + 책: 시연 앱 화면 위에 신록 책 띠</h2>
+  <p class="tag">그림 모양: 시연 앱 홈 화면 설명도 · 지도는 그대로 두고, 아래에 가까운 순 빈 카드가 늘 보이는 구성 · 회색 글씨 '시연 앱'은 이미 있는 화면, '바뀜'은 새로 고칠 부분</p>
+  <figure>
+    <svg viewBox="0 0 1120 800" role="img" aria-label="안 C 지도와 책을 합친 메뉴. 시연 앱의 지도 홈 화면은 그대로 두고, 주변 신 목록과 도감을 하나로 합친 신록 책 띠를 화면 아래에 둡니다. 띠에는 가까운 순서로 빈 카드가 보이고, 신을 만나기를 누르면 만남, 약속, 이야기, 1분 미니 게임, 신록 인장 순서로 진행되어 카드가 띠에 꽂힙니다. 상단의 신록 버튼은 네 장짜리 책을 펼치고, 톱니바퀴는 보호자 설정입니다. 점선은 있으면 좋음 기능입니다.">
+      <defs>
+        <marker id="cr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1F2421"/>
+        </marker>
+        <marker id="crm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#8A8E88"/>
+        </marker>
+      </defs>
+      <g font-size="13" fill="#1F2421">
+        <!-- 휴대폰 화면 (시연 앱 홈) -->
+        <rect x="380" y="30" width="340" height="650" rx="36" fill="#fff" stroke="#1F2421" stroke-width="3"/>
+        <rect x="396" y="100" width="308" height="420" fill="#DCEBE7"/>
+        <path d="M396,100 H704 V250 C650,240 610,270 560,262 C500,252 450,280 396,270 Z" fill="#BFDCE0"/>
+        <text x="420" y="130" font-size="12" fill="#2F7F7D">바다</text>
+        <polyline points="470,450 520,400 590,380 640,320 660,250" fill="none" stroke="#E0761C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+        <circle cx="470" cy="450" r="9" fill="#1F6F78" stroke="#fff" stroke-width="3"/>
+        <text x="470" y="476" text-anchor="middle" font-size="11">나</text>
+        <circle cx="590" cy="380" r="16" fill="#fff" stroke="#E0761C" stroke-width="3"/><text x="590" y="385" text-anchor="middle" font-weight="700" fill="#E0761C">?</text>
+        <circle cx="660" cy="250" r="16" fill="#fff" stroke="#2F7F7D" stroke-width="2"/><text x="660" y="255" text-anchor="middle" font-weight="700" fill="#2F7F7D">?</text>
+        <circle cx="520" cy="300" r="14" fill="#FCE3CC" stroke="#E0761C" stroke-width="2"/><text x="520" y="305" text-anchor="middle" font-size="11" font-weight="700">✓</text>
+
+        <!-- 상단 바 -->
+        <rect x="404" y="58" width="104" height="30" rx="15" fill="#F6F3EC" stroke="#C9C1B0"/><text x="456" y="78" text-anchor="middle" font-size="12">수호신 삼승할망</text>
+        <rect x="560" y="58" width="96" height="30" rx="15" fill="#E0761C"/><text x="608" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">신록 2/5</text>
+        <circle cx="684" cy="73" r="15" fill="#fff" stroke="#1F2421" stroke-width="2"/><text x="684" y="78" text-anchor="middle" font-size="14">⚙</text>
+
+        <!-- 신을 만나기 + 말풍선 -->
+        <rect x="490" y="404" width="130" height="34" rx="17" fill="#E0761C"/><text x="555" y="426" text-anchor="middle" font-weight="700" fill="#fff" font-size="13">신을 만나기</text>
+        <rect x="404" y="486" width="292" height="44" rx="12" fill="#fff" stroke="#C9C1B0"/>
+        <text x="416" y="513" font-size="12"><tspan font-weight="700">삼승할망</tspan> 송당 당이 가까워. 멈추면 들려주마.</text>
+
+        <!-- 신록 책 띠 -->
+        <rect x="396" y="540" width="308" height="122" rx="14" fill="#FFF6EA" stroke="#E0761C" stroke-width="2"/>
+        <rect x="530" y="548" width="40" height="5" rx="2.5" fill="#E0761C" opacity=".5"/>
+        <text x="410" y="572" font-size="12" font-weight="700">신록 책 띠 · 가까운 순</text>
+        <g text-anchor="middle" font-size="11">
+          <rect x="408" y="582" width="66" height="70" rx="8" fill="#fff" stroke="#E0761C" stroke-width="3"/><text x="441" y="612" font-weight="700" font-size="16" fill="#E0761C">?</text><text x="441" y="636">0.4km</text>
+          <rect x="482" y="582" width="66" height="70" rx="8" fill="#fff" stroke="#1F2421" stroke-width="2"/><text x="515" y="612" font-weight="700" font-size="16">?</text><text x="515" y="636">2.1km</text>
+          <rect x="556" y="582" width="66" height="70" rx="8" fill="#FCE3CC" stroke="#E0761C" stroke-width="2"/><text x="589" y="612" font-weight="700">백주또</text><text x="589" y="636" fill="#9A4A08">모심</text>
+          <rect x="630" y="582" width="66" height="70" rx="8" fill="#FCE3CC" stroke="#E0761C" stroke-width="2"/><text x="663" y="612" font-weight="700">설문대</text><text x="663" y="636" fill="#9A4A08">모심</text>
+        </g>
+
+        <!-- 왼쪽 설명 -->
+        <rect x="30" y="40" width="300" height="60" rx="12" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+        <text x="180" y="65" text-anchor="middle" font-weight="700">첫 실행 · 수호신 고르기</text>
+        <text x="180" y="87" text-anchor="middle" fill="#8A8E88" font-size="12">시연 앱 첫 화면 그대로</text>
+        <line x1="180" y1="100" x2="180" y2="112" stroke="#8A8E88" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="30" y="114" width="300" height="48" rx="12" fill="#fff" stroke="#8A8E88" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="180" y="143" text-anchor="middle" fill="#555"><tspan font-weight="700">동행 고르기</tspan> · 기능 6</text>
+        <line x1="330" y1="70" x2="376" y2="70" stroke="#1F2421" stroke-width="2" marker-end="url(#cr)"/>
+
+        <rect x="30" y="220" width="300" height="64" rx="12" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+        <text x="180" y="246" text-anchor="middle" font-weight="700">지도 · 오늘의 가족 코스 <tspan fill="#1F6F78">· 기능 2</tspan></text>
+        <text x="180" y="269" text-anchor="middle" font-size="12">주황 길로 2~3곳 · 한 곳 20~30분 <tspan fill="#8A8E88">· 바뀜</tspan></text>
+        <path d="M330,252 H560 V368" fill="none" stroke="#1F2421" stroke-width="1.5" marker-end="url(#cr)"/>
+
+        <rect x="30" y="320" width="300" height="64" rx="12" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+        <text x="180" y="346" text-anchor="middle" font-weight="700">걷는 중엔 소리·진동만 <tspan fill="#1F6F78">· 기능 4</tspan></text>
+        <text x="180" y="369" text-anchor="middle" font-size="12">말풍선은 멈췄을 때만 · 소리로 읽어 주기</text>
+        <path d="M330,352 H360 V508 H400" fill="none" stroke="#1F2421" stroke-width="1.5" marker-end="url(#cr)"/>
+
+        <rect x="30" y="420" width="300" height="52" rx="12" fill="#fff" stroke="#8A8E88" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="180" y="451" text-anchor="middle" fill="#555"><tspan font-weight="700">버스로 갈 수 있음 · 대체 신</tspan> · 기능 7</text>
+
+        <rect x="30" y="560" width="300" height="76" rx="12" fill="#fff" stroke="#E0761C" stroke-width="2.5"/>
+        <text x="180" y="586" text-anchor="middle" font-weight="700">신록 책 띠 · 빈 카드가 다음 목표</text>
+        <text x="180" y="607" text-anchor="middle" font-size="12">시연 앱의 '주변 신' 목록 + '도감'을 하나로</text>
+        <text x="180" y="626" text-anchor="middle" font-size="12" fill="#8A8E88">바뀜 · 빈 카드를 누르면 지도에 길 표시</text>
+        <line x1="330" y1="598" x2="392" y2="598" stroke="#1F2421" stroke-width="1.5" marker-end="url(#cr)"/>
+
+        <!-- 오른쪽 설명 -->
+        <rect x="770" y="40" width="320" height="64" rx="12" fill="#1F2421"/>
+        <text x="930" y="66" text-anchor="middle" font-weight="700" fill="#fff">⚙ 보호자 설정 <tspan fill="#BFE3DF">· 기능 4 · 3</tspan></text>
+        <text x="930" y="89" text-anchor="middle" font-size="12" fill="#D8D4CC">하루 사용 시간 · 예절·안전 약속 다시 보기</text>
+        <line x1="768" y1="73" x2="702" y2="73" stroke="#1F2421" stroke-width="1.5" marker-end="url(#cr)"/>
+
+        <rect x="770" y="124" width="320" height="64" rx="12" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+        <text x="930" y="150" text-anchor="middle" font-weight="700">신록 2/5 → 책 펼치기 <tspan fill="#1F6F78">· 기능 3</tspan></text>
+        <text x="930" y="173" text-anchor="middle" font-size="12">네 장(한라산·오름·바다·숲길) · 카드 뒷면에 출처</text>
+        <path d="M768,156 H740 V100 H608 V91" fill="none" stroke="#1F2421" stroke-width="1.5" marker-end="url(#cr)"/>
+
+        <line x1="930" y1="188" x2="930" y2="204" stroke="#8A8E88" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="770" y="206" width="320" height="60" rx="12" fill="#fff" stroke="#8A8E88" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="930" y="231" text-anchor="middle" font-weight="700" fill="#555">카드 속 신과 대화 · 판본 이야기 · 기능 5·8</text>
+        <text x="930" y="253" text-anchor="middle" font-size="12" fill="#8A8E88">시연 앱 '물어보기'의 질문 4개가 출발점</text>
+
+        <rect x="760" y="296" width="340" height="372" rx="16" fill="#F1ECE0" stroke="#C9C1B0"/>
+        <text x="776" y="320" font-weight="700">'신을 만나기' → 만남 화면 <tspan font-weight="400" font-size="12" fill="#8A8E88">시연 앱 순서</tspan></text>
+        <g text-anchor="middle">
+          <rect x="776" y="334" width="308" height="50" rx="10" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+          <text x="930" y="356" font-weight="700">1 만남</text><text x="930" y="375" font-size="12" fill="#6B6F6A">'?' 기운이 걷히고 신이 나타남</text>
+          <rect x="776" y="396" width="308" height="50" rx="10" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+          <text x="930" y="418" font-weight="700">2 약속 · 예절 <tspan fill="#1F6F78">· 기능 3</tspan></text><text x="930" y="437" font-size="12" fill="#6B6F6A">당 출입문 밖에서 네 가지 약속</text>
+          <rect x="776" y="458" width="308" height="50" rx="10" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+          <text x="930" y="480" font-weight="700">3 이야기 <tspan fill="#1F6F78">· 기능 3·4</tspan></text><text x="930" y="499" font-size="12" fill="#6B6F6A">읽어 주기 · 출처 붙이기(바뀜)</text>
+          <rect x="776" y="520" width="308" height="50" rx="10" fill="#1F6F78"/>
+          <text x="930" y="542" font-weight="700" fill="#fff">4 미션 → 1분 미니 게임 · 기능 1</text><text x="930" y="561" font-size="12" fill="#E6F3F2">지금의 3지선다 퀴즈를 바꿈</text>
+          <rect x="776" y="582" width="308" height="50" rx="10" fill="#E0761C"/>
+          <text x="930" y="604" font-weight="700" fill="#fff">5 수집 → 신록 인장</text><text x="930" y="623" font-size="12" fill="#FFF1E4">카드가 책 띠에 꽂힘</text>
+        </g>
+        <line x1="930" y1="384" x2="930" y2="394" stroke="#1F2421" stroke-width="2" marker-end="url(#cr)"/>
+        <line x1="930" y1="446" x2="930" y2="456" stroke="#1F2421" stroke-width="2" marker-end="url(#cr)"/>
+        <line x1="930" y1="508" x2="930" y2="518" stroke="#1F2421" stroke-width="2" marker-end="url(#cr)"/>
+        <line x1="930" y1="570" x2="930" y2="580" stroke="#1F2421" stroke-width="2" marker-end="url(#cr)"/>
+        <path d="M620,421 H745 V359 H774" fill="none" stroke="#1F2421" stroke-width="1.5" marker-end="url(#cr)"/>
+        <path d="M776,607 H745 V640 H700" fill="none" stroke="#1F2421" stroke-width="1.5" marker-end="url(#cr)"/>
+        <text x="776" y="690" font-size="12" fill="#6B6F6A">↖ 인장을 받으면 띠의 빈 카드가 채워짐</text>
+
+        <!-- 범례 -->
+        <g font-size="12">
+          <rect x="30" y="722" width="34" height="18" rx="5" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+          <text x="72" y="736">꼭 필요</text>
+          <rect x="150" y="722" width="34" height="18" rx="5" fill="#fff" stroke="#8A8E88" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="192" y="736">있으면 좋음</text>
+          <text x="320" y="728" fill="#6B6F6A">메뉴: 홈 화면 하나(지도 + 책 띠) · 상단 신록 버튼(책 펼치기) · ⚙ 보호자 설정</text>
+          <text x="320" y="748" fill="#6B6F6A">시연용 낮·밤·날씨·영등철 토글은 발표자 메뉴로 옮김</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>시연 앱의 지도 홈 화면은 그대로 두고, 따로 있던 '주변 신' 목록과 '도감'을 화면 아래 신록 책 띠 하나로 합쳤습니다. 가까운 빈 카드가 늘 보여 다음 목표가 되고, 만남을 마치면 그 카드가 채워집니다.</figcaption>
+  </figure>
+
+  <section class="why" style="border-left-color:#5B4A8A">
+    <h2>왜 이렇게 구성했나</h2>
+    <ol>
+      <li>박서연 가족은 부모가 '가까운 곳'(지도)으로, 아이가 '모으고 싶은 카드'(책)로 다음 장소를 고릅니다. 그래서 한 화면 위쪽에 지도, 아래쪽에 가까운 순 빈 카드를 함께 두었습니다.</li>
+      <li>책의 카드를 테마가 아니라 가까운 순으로 늘어놓아, 안 B의 '같은 장의 신이 멀리 떨어진' 동선 문제를 풀었습니다. 시연 앱의 지도·만남 화면은 그대로 쓰고 아래 버튼만 책 띠로 바꿉니다.</li>
+      <li>그림은 시연 앱 홈 화면 위에 설명을 붙인 모양으로 그려, 지금 있는 것과 바꿀 것을 한눈에 볼 수 있게 했습니다.</li>
+    </ol>
+  </section>
+  </section>
+
   <section class="compare">
-    <h2>두 구성 비교</h2>
+    <h2>세 구성 비교</h2>
     <table>
-      <thead><tr><th></th><th>안 A · 지도 중심 (탭 3개)</th><th>안 B · 신록 책 중심 (책 한 권)</th></tr></thead>
+      <thead><tr><th></th><th>안 A · 지도 중심 (탭 3개)</th><th>안 B · 신록 책 중심 (책 한 권)</th><th>안 C · 지도 + 책 띠 (홈 하나)</th></tr></thead>
       <tbody>
-        <tr><th>첫 화면</th><td>지도와 가까운 '신의 기운'</td><td>자연 테마 네 장으로 나뉜 신록 책</td></tr>
-        <tr><th>다음 장소를 고르는 방식</th><td>지금 있는 곳에서 가까운 신부터</td><td>채우고 싶은 빈 카드부터</td></tr>
+        <tr><th>첫 화면</th><td>지도와 가까운 '신의 기운'</td><td>자연 테마 네 장으로 나뉜 신록 책</td><td>지도 + 아래 신록 책 띠(가까운 순 카드)</td></tr>
+        <tr><th>다음 장소를 고르는 방식</th><td>지금 있는 곳에서 가까운 신부터</td><td>채우고 싶은 빈 카드부터</td><td>가까운 빈 카드부터 (지도와 카드가 같은 순서)</td></tr>
         <tr><th>장점</th><td><ul>
           <li>'직접 가야 만나는 신'이라는 위치 기반 본질이 첫 화면에 바로 보입니다.</li>
           <li>도착하면 바로 만남이 시작돼, 30분 안에 떠나는 여행자(73%)에게 맞습니다.</li>
@@ -321,6 +459,10 @@
           <li>빈 카드가 늘 보여 아이의 '모으는 재미'와 다음 목표가 가장 강하게 드러납니다.</li>
           <li>과제의 자연 네 가지(한라산·바다·오름·숲길)가 메뉴 자체가 되어 발표에서 콘셉트가 잘 보입니다.</li>
           <li>탭이 없어 메뉴가 가장 단순하고, 지도를 오래 들여다볼 일이 줄어 화면 시간 걱정(55%)에 유리합니다.</li>
+        </ul></td><td><ul>
+          <li>부모가 보는 '가까운 곳'과 아이가 보는 '빈 카드'가 한 화면에 함께 있어, 박서연 가족 두 사람 모두에게 맞습니다.</li>
+          <li>카드를 가까운 순으로 늘어놓아 안 B의 동선 문제가 없습니다.</li>
+          <li>시연 앱의 지도·만남 화면을 그대로 쓰고, 아래 버튼('주변 신'·'도감')만 책 띠로 합치면 되어 Demo Day까지 할 만합니다.</li>
         </ul></td></tr>
         <tr><th>단점</th><td><ul>
           <li>수집 현황이 두 번째 탭에 있어, 모으는 재미가 덜 보입니다.</li>
@@ -329,11 +471,15 @@
           <li>'지금 근처에 무엇이 있나'가 한 번 더 눌러야 보여, 즉흥 여행에는 불편합니다.</li>
           <li>같은 장(테마)의 신이 실제로는 멀리 떨어져 있을 수 있어(바다 신은 칠머리당·하도리), 코스를 묶기 어렵습니다.</li>
           <li>시연 앱의 첫 화면과 흐름을 크게 바꿔야 해 Day 6 일정에 부담이 됩니다.</li>
+        </ul></td><td><ul>
+          <li>작은 휴대폰 화면에 지도와 카드 띠가 함께 있어 붐빌 수 있습니다. 띠를 접었다 펴는 장치가 필요합니다.</li>
+          <li>카드가 늘 보여 아이가 화면을 자주 볼 수 있어, 걷는 중 화면 잠금(기능 4)을 꼭 함께 넣어야 합니다.</li>
+          <li>빈 카드를 누르면 지도에 길을 보여 주는 연결을 새로 만들어야 합니다.</li>
         </ul></td></tr>
-        <tr><th>잘 맞는 페르소나</th><td>박서연, 이준호, 정민재 (그때그때 움직이는 여행)</td><td>박서연, 최유나 (목표를 정해 모으는 여행)</td></tr>
+        <tr><th>잘 맞는 페르소나</th><td>박서연, 이준호, 정민재 (그때그때 움직이는 여행)</td><td>박서연, 최유나 (목표를 정해 모으는 여행)</td><td>박서연(부모와 아이 모두), 이준호, 최유나</td></tr>
       </tbody>
     </table>
-    <p class="pick"><b>추천:</b> Demo Day(12/23)까지는 지금 시연 앱과 같은 <b>안 A</b>로 가고, 안 B의 장점인 '빈 카드로 다음 목표 보여 주기'를 안 A의 신록 탭에 빌려 쓰는 것을 권합니다.</p>
+    <p class="pick"><b>추천:</b> 지도와 책을 합친 <b>안 C</b>를 권합니다. 시연 앱의 화면을 대부분 그대로 쓰면서 핵심 페르소나의 부모(가까운 곳)와 아이(빈 카드)를 한 화면에서 함께 챙길 수 있습니다. Demo Day(12/23)까지 시간이 모자라면, 지금 구조인 안 A에서 '도감' 버튼을 카드 띠로 바꾸는 것부터 시작합니다.</p>
   </section>
   <p class="note">근거 숫자는 AI로 만든 가상 응답 100건의 설문 리포트에서 나왔습니다.</p>
 </main>
