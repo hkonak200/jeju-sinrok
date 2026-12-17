@@ -34,3 +34,10 @@ window.SINROK_AI = {
     ask: true   // ② 수호신에게 물어보기 (지금 재료: 삼승할망)
   }
 };
+
+/* 내 컴퓨터 AI 테스트 (tools/ai-test-server.ps1, 8790번 포트)
+ * 그 주소로 앱을 열었을 때만 테스트 서버에 요청합니다. 다른 곳(GitHub Pages 등)에서는 위 설정 그대로입니다.
+ * 테스트 서버 뒤에서는 하위 에이전트가 AI 역할을 맡아 답을 쓰므로, 기다리는 시간을 넉넉히 둡니다. */
+if (location.hostname === '127.0.0.1' && location.port === '8790') {
+  Object.assign(window.SINROK_AI, { mode: 'server', endpoint: '/api/ai', model: 'test-agent', slowMs: 1500, timeoutMs: 150000 });
+}

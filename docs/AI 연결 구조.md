@@ -188,3 +188,35 @@ flowchart LR
 
 - `config.js`가 없으면 `ai/ai.js`가 `{ mode: 'off' }`로 시작해서, GitHub Pages에서도 앱은 고정 문구로 그대로 움직입니다.
 - API 키는 `config.js`에도 넣지 않습니다. 키는 중계 서버(나중에 만들 것)의 환경 변수에만 둡니다. `.env` · `*.key` · `*secret*` 같은 파일도 `.gitignore`로 막아 두었습니다.
+
+---
+
+## 9. 내 컴퓨터에서 AI 테스트하기 (12/17)
+
+진짜 AI 서비스와 키 없이, **Claude Code의 하위 에이전트가 AI 역할**을 맡아 답을 씁니다.
+
+```
+ 휴대폰 화면 (http://127.0.0.1:8790/…/index.html)
+   │  config.js: 8790번 주소면 mode 'server', endpoint '/api/ai', 최대 150초 기다림
+   │  ⏳ 말풍선에 점 세 개 + "백주또가 신록을 넘기며 답을 쓰고 있어요 · 12초"
+   │     (기다리는 동안 대화창 · 추천 질문은 잠김)
+   ▼ POST /api/ai  (요청 JSON: system + input + context + materials)
+ tools/ai-test-server.ps1  (내 컴퓨터 127.0.0.1:8790, 밖에서는 접속 못 함)
+   │  요청을 대기열 inbox/<번호>.json 으로 저장 (system 글자는 빼고: 에이전트가 처음에 직접 읽음)
+   ▼
+ 🤖 하위 에이전트
+   │  시작할 때 prompts/system-prompt.md 를 지시로 읽음
+   │  요청의 materials · context 안에서만, 그 신의 말투로 답 JSON 작성
+   ▼  outbox/<번호>.json
+ 테스트 서버 → { "output": 답 } → ai.js check() 통과 → 화면에 답 + 추천 질문
+                                  └ 불합격 · 150초 넘음 → 고정 문구로 대신
+```
+
+| 확인 주소 | 하는 일 |
+| --- | --- |
+| `http://127.0.0.1:8790/제주신록 시연 앱 3차/index.html` | 테스트할 앱 |
+| `http://127.0.0.1:8790/api/ai/health` | 서버 · 에이전트가 켜져 있는지 (`agent: true`) |
+
+- 에이전트는 30분 동안 요청이 없거나 40번 답하면 스스로 끝납니다. 다시 하려면 Claude에게 "AI 테스트 에이전트 다시 띄워 줘"라고 하면 됩니다.
+- 에이전트가 없을 때 요청하면 150초 뒤 고정 문구로 답합니다.
+- 8771번 등 다른 주소, GitHub Pages에서는 지금처럼 '연결 안 함'입니다.
