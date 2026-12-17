@@ -176,3 +176,15 @@ flowchart LR
 | --- | --- | --- |
 | 추천 질문 고르는 순서 | 다음 단계 조건(🧡) → AI가 권한 질문 → 아직 안 해 본 주제 → 나머지. 3개까지, 잠긴 주제는 빼고 방금 한 주제는 뒤로 | AI가 권한 질문 → 상황에 맞는 질문 (본향당 근처면 '인사', 갈 곳을 골랐거나 혼자면 '버스', 아니면 '가장 가까운 신') |
 | 낱말 맞추기 (`index.html`) | `TALK.baekjutto.topics[].kw` | `QKW` |
+
+---
+
+## 8. 설정 파일과 GitHub (12/17)
+
+| 파일 | GitHub | 하는 일 |
+| --- | --- | --- |
+| `config.js` | ❌ 올리지 않음 (`.gitignore`) | 내 컴퓨터에서 쓰는 실제 설정 (mode · endpoint) |
+| `config.example.js` | ✅ 올림 | 설정 예시. 복사해서 `config.js`로 이름을 바꿔 씀 |
+
+- `config.js`가 없으면 `ai/ai.js`가 `{ mode: 'off' }`로 시작해서, GitHub Pages에서도 앱은 고정 문구로 그대로 움직입니다.
+- API 키는 `config.js`에도 넣지 않습니다. 키는 중계 서버(나중에 만들 것)의 환경 변수에만 둡니다. `.env` · `*.key` · `*secret*` 같은 파일도 `.gitignore`로 막아 두었습니다.

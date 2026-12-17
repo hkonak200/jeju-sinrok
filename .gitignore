@@ -1,0 +1,32 @@
+# ── AI 연결 설정 · 키 (GitHub에 올리지 않음) ──
+# 실제 설정은 config.js에 두고, 저장소에는 config.example.js만 올립니다.
+# config.js가 없으면 앱은 '연결 안 함'으로 움직입니다 (ai/ai.js).
+config.js
+config.local.js
+**/config.local.*
+
+# 키 · 비밀값이 들어갈 수 있는 파일
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*secret*
+*secrets*
+*credential*
+*token*.json
+service-account*.json
+
+# 나중에 중계 서버를 만들 때 생길 수 있는 것
+node_modules/
+.vercel/
+.netlify/
+.wrangler/
+
+# 운영체제 · 편집기 찌꺼기
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
