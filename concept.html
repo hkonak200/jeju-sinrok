@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주신록 콘셉트 보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --hanji:#F3EBDC;--hanji2:#E9DEC8;--paper:#FBF7EF;--ink:#1F2421;--ink2:#4A4F4A;--seal:#B8322A;--tang:#E0761C;
+ --halla:#8A5A3C;--oreum:#6E8B3D;--sea:#1F6F78;--forest:#2F5D46;--line:#CFC3AA;--gray:#7A7466;
+ --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --serif:"Gowun Batang",serif;--sans:"Noto Sans KR","Malgun Gothic",sans-serif;
+ --shadow:3px 3px 0 rgba(31,36,33,.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#D9CDB4}
+body{font-family:var(--sans);color:var(--ink)}
+/* 1600×900 보드를 화면에 맞춰 줄임 */
+#fit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.board{width:1600px;height:900px;flex:0 0 auto;transform-origin:center;background:var(--hanji) var(--tex);border:1.5px solid var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.22);padding:34px 40px 30px;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
+/* 머리 */
+.head{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:20px}
+.seal{width:92px;height:92px;border-radius:10px;background:var(--seal);color:var(--hanji);font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-4deg);box-shadow:inset 0 0 0 4px var(--seal),inset 0 0 0 6px rgba(243,235,220,.7)}
+.ttl small{display:block;font-size:14px;letter-spacing:.2em;color:var(--gray);font-weight:700}
+.ttl h1{font-family:var(--serif);font-size:44px;line-height:1.15;margin:2px 0 6px}
+.ttl h1 em{font-style:normal;font-size:26px;color:var(--ink2);margin-left:6px}
+.ttl .tag{font-family:var(--serif);font-size:26px;font-weight:700}
+.ttl .tag::before{content:"“";color:var(--tang)}
+.ttl .tag::after{content:"”";color:var(--tang)}
+.ttl p{font-size:15px;color:var(--ink2);margin-top:6px}
+.kw{display:flex;flex-direction:column;gap:8px}
+.kw span{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}
+.kw b{display:inline-block;min-width:96px;text-align:center;font-family:var(--serif);font-size:21px;border:1.5px solid var(--ink);border-radius:999px;padding:3px 16px;background:var(--paper);box-shadow:var(--shadow);color:var(--ink)}
+/* 본문 3열 */
+.body{display:grid;grid-template-columns:360px 1fr 470px;gap:30px;min-height:0}
+.sec h2{font-family:var(--serif);font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sec h2 i{font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.15em;color:var(--gray);font-weight:700}
+/* 색 */
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip-c{border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.chip-c .c{height:92px;position:relative}
+.chip-c .c span{position:absolute;right:8px;bottom:6px;font-size:12px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+.chip-c .t{padding:8px 10px;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.chip-c .t b{display:block;font-size:16px;color:var(--ink)}
+.chs{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chs div{border-radius:8px;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:9px 0 7px;border:1.5px solid var(--ink)}
+.chs-n{font-size:12.5px;color:var(--gray);margin:14px 0 6px}
+.type{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px}
+.type .s1{font-family:var(--serif);font-size:20px;font-weight:700}
+.type .s2{font-size:14px;color:var(--ink2)}
+.type small{font-size:12px;color:var(--gray)}
+/* 버튼 */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.bt{min-height:52px;border-radius:14px;font:700 16px var(--sans);display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);cursor:pointer}
+.bt.main{background:var(--tang);color:#fff;box-shadow:var(--shadow)}
+.bt.main:active{transform:translate(3px,3px);box-shadow:none}
+.bt.sub{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.bt.off{background:var(--hanji2);color:#9A927F;border-color:#B5AA92;box-shadow:none;cursor:default}
+.bt.ink{background:var(--ink);color:var(--hanji);box-shadow:3px 3px 0 var(--tang)}
+.small-row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{min-height:44px;border-radius:999px;border:1.5px solid var(--ink);padding:0 16px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;background:var(--paper)}
+.pill.on{background:var(--tang);color:#fff}
+.pill.g{padding-left:5px}
+.pill.g img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink)}
+.note{grid-column:1/-1;font-size:12.5px;color:var(--gray)}
+/* 카드 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cd{height:256px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 8px;text-align:center;overflow:hidden}
+.cd .band{position:absolute;left:0;right:0;top:0;height:8px}
+.cd img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1.5px solid var(--ink);margin-top:8px;background:#F6E8D2}
+.cd .nm{font-family:var(--serif);font-weight:700;font-size:19px;margin-top:8px}
+.cd .pl{font-size:12.5px;color:var(--ink2)}
+.cd .st{font-size:15px;color:var(--tang);letter-spacing:2px;margin-top:4px}
+.cd .stamp{position:absolute;right:6px;top:92px;width:56px;height:56px;border-radius:50%;border:3px double var(--seal);color:var(--seal);font:700 12px/1.1 var(--serif);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);background:rgba(251,247,239,.85)}
+.cd .ai{position:absolute;left:8px;top:118px;font-size:10.5px;background:rgba(31,36,33,.7);color:#fff;border-radius:4px;padding:0 4px}
+.cd.empty{background:var(--hanji2) var(--tex);justify-content:center;border-style:dashed}
+.cd.empty .q{width:84px;height:84px;border-radius:50%;border:1.5px dashed var(--ink);font:700 42px var(--serif);display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.cd.empty .here{position:absolute;top:12px;background:var(--tang);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.cd.wait .q{border-color:var(--sea);color:var(--sea)}
+.cd .tagx{margin-top:8px;font-size:12px;border:1.5px dashed var(--gray);border-radius:8px;padding:3px 8px;color:var(--ink2)}
+.cd .bus{font-size:12.5px;font-weight:700;margin-top:4px}
+/* 안내 문구 */
+.talks{display:grid;gap:12px}
+.tk{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.tk img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink);background:#F6E8D2}
+.bub{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px 16px 16px 16px;padding:10px 14px;box-shadow:var(--shadow)}
+.bub b{font-family:var(--serif);font-size:15px}
+.bub b.s{color:var(--sea)}
+.bub b.j{color:var(--oreum)}
+.bub p{font-family:var(--serif);font-size:16.5px;line-height:1.55;margin-top:2px}
+.bub .who{float:right;font-size:11.5px;color:var(--gray);font-family:var(--sans)}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.sy{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.sy small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;margin-bottom:2px;opacity:.75}
+.sy.walk{background:#14302F;color:#fff}
+.sy.walk small{color:#F7C99A;opacity:1}
+.sy.toast{background:var(--ink);color:var(--hanji)}
+.sy.perm{background:var(--paper);border:1.5px solid var(--ink)}
+.sy.lock{background:#FFF1E2;border:1.5px solid var(--tang)}
+/* 바닥: 이렇게 / 이렇게는 안 해요 */
+.foot{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;border-top:1.5px solid var(--ink);padding-top:14px}
+.foot h3{font-family:var(--serif);font-size:18px}
+.dd{display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px}
+.dd span{border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;background:var(--paper)}
+.dd s{color:var(--seal);text-decoration-thickness:2px}
+.dd em{font-style:normal;font-weight:700;color:var(--forest)}
+.src{position:absolute;right:16px;bottom:10px;font-size:11px;color:var(--gray)}
+</style>
+</head>
+<body>
+<div id="fit"><div class="board" id="board">
+
+ <header class="head">
+  <div class="seal" aria-label="제주신록 인장"><span>神</span><span>錄</span></div>
+  <div class="ttl">
+   <small>CONCEPT BOARD · 모바일 앱 게임</small>
+   <h1>제주신록<em>神錄 · 新綠</em></h1>
+   <div class="tag">빈 책 한 권, 제주 곳곳의 신으로 채우다</div>
+   <p>휴대폰을 들고 제주를 걸으며, 그 자리에 가야만 만나는 신을 1분 게임으로 빈 책 '신록'에 모시는 위치 기반 수집 게임 · 한 줄 문구는 안</p>
+  </div>
+  <div class="kw" aria-label="분위기 키워드">
+   <span><b>다정함</b>반기는 옆집 할망 · 언니</span>
+   <span><b>신비로움</b>가야만 드러나는 '?' 기운</span>
+   <span><b>설렘</b>빈 카드를 찾아가는 모험</span>
+  </div>
+ </header>
+
+ <main class="body">
+  <!-- 1열: 색과 글꼴 -->
+  <section class="sec">
+   <h2>어울리는 색 <i>COLOR</i></h2>
+   <div class="sw">
+    <div class="chip-c"><div class="c" style="background:var(--hanji) var(--tex)"><span>#F3EBDC</span></div><div class="t"><b>한지</b>바탕 · 책장</div></div>
+    <div class="chip-c"><div class="c" style="background:var(--ink);color:var(--hanji)"><span>#1F2421</span></div><div class="t"><b>먹</b>글자 · 1.5px 선 · 그림자</div></div>
+    <div class="chip-c"><div class="c" style="background:var(--tang);color:#fff"><span>#E0761C</span></div><div class="t"><b>감귤</b>누르는 버튼 · '지금 여기'에만</div></div>
+    <div class="chip-c"><div class="c" style="background:var(--seal);color:#fff"><span>#B8322A</span></div><div class="t"><b>인주</b>신록 인장에만</div></div>
+   </div>
+   <div class="chs-n">보조 · 신록 책의 네 장</div>
+   <div class="chs">
+    <div style="background:var(--halla)">한라산</div><div style="background:var(--oreum)">오름</div><div style="background:var(--sea)">바다</div><div style="background:var(--forest)">숲길</div>
+   </div>
+   <div class="type">
+    <div class="s1">아가, 반갑구나. — Gowun Batang</div>
+    <div class="s2">제목 · 신의 말은 바탕체, 화면 글자는 Noto Sans KR 13px 이상</div>
+    <small>세로 휴대폰 · 엄지가 닿는 아래쪽 버튼 · 누르는 곳 44px 이상</small>
+   </div>
+  </section>
+
+  <!-- 2열: 버튼과 카드 -->
+  <section class="sec">
+   <h2>버튼 <i>BUTTON</i></h2>
+   <div class="btns">
+    <button class="bt main" type="button">✦ 신을 만나기</button>
+    <button class="bt sub" type="button">멀리서 이야기만 듣기</button>
+    <button class="bt ink" type="button">🔊 읽어 주기</button>
+    <button class="bt off" type="button" disabled>약속 네 개를 모두 해 주세요</button>
+    <div class="small-row">
+     <span class="pill g"><img src="제주신록 시연 앱 2차/img/samseung.webp" alt="">수호신 삼승할망</span>
+     <span class="pill on">신록 3/5</span>
+     <span class="pill">⚙ 보호자</span>
+     <span class="pill">🚌 버스만</span>
+    </div>
+    <div class="note">감귤은 한 화면에 하나만(지금 할 일). 누르면 먹 그림자가 사라지며 눌린 판화처럼 들어갑니다.</div>
+   </div>
+
+   <h2>신록 카드 <i>CARD</i></h2>
+   <div class="cards">
+    <div class="cd"><div class="band" style="background:var(--oreum)"></div>
+     <img src="제주신록 시연 앱 2차/img/baekjutto.webp" alt="백주또"><span class="ai">AI 생성</span>
+     <div class="stamp"><span>神錄</span><span>모심</span></div>
+     <div class="nm">백주또</div><div class="pl">송당 본향당 · 12/16</div><div class="st">★★☆</div></div>
+    <div class="cd"><div class="band" style="background:var(--sea)"></div>
+     <img src="제주신록 시연 앱 2차/img/yeongdeung.webp" alt="영등할망"><span class="ai">AI 생성</span>
+     <div class="nm">영등할망</div><div class="pl">칠머리당 · 이야기만</div><div class="tagx">🌙 영등철(음력 2월)에 다시</div></div>
+    <div class="cd empty"><span class="here">지금 여기</span>
+     <div class="q">?</div><div class="nm" style="font-size:17px">와흘 본향당</div><div class="pl">숲길의 장 · 230m</div><div class="bus">🚌 버스로 갈 수 있음</div></div>
+    <div class="cd empty wait">
+     <div class="q">?</div><div class="nm" style="font-size:17px">이름 모를 기운</div><div class="pl">바다의 장 · 확장 단계</div><div class="tagx">가족관계도 실마리</div></div>
+   </div>
+  </section>
+
+  <!-- 3열: 안내 문구 -->
+  <section class="sec">
+   <h2>안내 문구 <i>VOICE</i></h2>
+   <div class="talks">
+    <div class="tk"><img src="제주신록 시연 앱 2차/img/samseung.webp" alt="삼승할망">
+     <div class="bub"><b class="s">삼승할망</b><span class="who">가족 · 다정한 할머니 반말</span><p>아가, 반갑구나. 가까이에 백주또의 기운이 느껴지는구나. 멈춰 서서 열어 보렴.</p></div></div>
+    <div class="tk"><img src="제주신록 시연 앱 2차/img/jacheongbi.webp" alt="자청비">
+     <div class="bub"><b class="j">자청비</b><span class="who">친구 · 혼자 · 씩씩한 언니 반말</span><p>저기 반짝이는 거 보여? 별 세 개, 이번엔 꼭 받아 보자!</p></div></div>
+    <div class="tk"><img src="제주신록 시연 앱 2차/img/baekjutto.webp" alt="백주또">
+     <div class="bub"><b style="color:var(--oreum)">백주또</b><span class="who">만난 신 · 단호하고 따뜻한 어머니</span><p>당 안은 마을 사람들의 자리란다. 문 밖에서 인사해 주겠니?</p></div></div>
+    <div class="sys">
+     <div class="sy perm"><small>권한 전 안내</small>가까운 신을 찾으려면 위치가 필요해요. 허용하지 않아도 목록으로 다닐 수 있어요.</div>
+     <div class="sy walk"><small>걷는 중 · 화면 쉼</small>📳 신의 기운이 가까워요. 멈춰 선 뒤 열어 주세요.</div>
+     <div class="sy toast"><small>실패했을 때</small>아깝다! 힌트를 보고 다시 해 보자.</div>
+     <div class="sy lock"><small>막을 때</small>바다로는 들어가지 않는단다. 길로만 다니자꾸나.</div>
+    </div>
+   </div>
+  </section>
+ </main>
+
+ <footer class="foot">
+  <h3>이렇게 말해요</h3>
+  <div class="dd">
+   <span><s>잡았다 · 포획</s> → <em>신록에 모셨어요</em></span>
+   <span><s>당 안에서 미션</s> → <em>출입문 밖에서 인사</em></span>
+   <span><s>뽑기 · 결제 · 광고</s> → <em>걸어서 만나야 모심</em></span>
+   <span><s>걸으며 화면 보기</s> → <em>멈춰 선 뒤 열기</em></span>
+   <span><s>출처 없는 이야기</s> → <em>📖 출처 보기</em></span>
+  </div>
+ </footer>
+ <div class="src">docs/콘셉트.md 기준 · 캐릭터 그림은 Gemini로 만든 AI 생성 이미지(이전 그림체, 다시 그리는 중)</div>
+</div></div>
+<script>
+function fit(){const b=document.getElementById('board');const s=Math.min(innerWidth/1640,innerHeight/940);b.style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
