@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주신록 시연 앱 2차</title>
+<meta name="theme-color" content="#F6F3EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제주신록">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <style>
-:root{--ink:#1F2421;--paper:#F6F3EC;--teal:#1F6F78;--tang:#E0761C;--tangL:#FCE3CC;--gray:#6B6F6A;--line:#C9C1B0;--purple:#5B4A8A;--red:#D0342C}
+:root{--st:44px;--sb:20px;--ink:#1F2421;--paper:#F6F3EC;--teal:#1F6F78;--tang:#E0761C;--tangL:#FCE3CC;--gray:#6B6F6A;--line:#C9C1B0;--purple:#5B4A8A;--red:#D0342C}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#E9E3D6;-webkit-tap-highlight-color:transparent}
@@ -25,21 +33,24 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #presBtn{display:none}
 /* 휴대폰 */
 .phone{position:relative;width:390px;height:800px;max-height:calc(100vh - 48px);border-radius:40px;overflow:hidden;background:#BFDCE0;box-shadow:0 0 0 10px #1F2421,0 20px 50px rgba(0,0,0,.25)}
+/* 휴대폰 틀: 노치와 홈 막대 (안전 영역 --st · --sb는 비워 둠) */
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:32px;border-radius:16px;background:#1F2421;z-index:60;pointer-events:none}
+.phone::after{content:"";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:rgba(31,36,33,.55);z-index:60;pointer-events:none}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.top{position:absolute;top:14px;left:12px;right:12px;display:flex;gap:8px;align-items:center;z-index:5}
-.chip{display:flex;align-items:center;gap:6px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:20px;padding:4px 10px 4px 4px;font-size:12.5px}
+.top{position:absolute;top:calc(8px + var(--st));left:12px;right:12px;display:flex;gap:8px;align-items:center;z-index:5}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:20px;padding:4px 10px 4px 4px;font-size:13px;min-height:44px}
 .chip img,.chip .gl{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--tangL)}
 .top .sp{flex:1}
-.pill{background:var(--tang);color:#fff;font-weight:700;border-radius:20px;padding:7px 13px;font-size:13px}
-.pgBtn{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:6px 11px;font-size:12.5px;font-weight:700}
-#banner{position:absolute;top:60px;left:12px;right:12px;z-index:6;display:none;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px}
+.pill{background:var(--tang);color:#fff;font-weight:700;border-radius:20px;padding:0 15px;font-size:14px;min-height:44px}
+.pgBtn{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:0 13px;font-size:13.5px;font-weight:700;min-height:44px}
+#banner{position:absolute;top:calc(60px + var(--st));left:12px;right:12px;z-index:6;display:none;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px}
 #banner.show{display:block}
-.bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
+.bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:8px;padding:0 10px calc(10px + var(--sb))}
 #say{background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 2px 10px rgba(0,0,0,.08);display:none}
 #say.show{display:block}
 #say b{color:var(--teal)}
 #say .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.btn{background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+.btn{background:var(--ink);color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:700;min-height:44px}
 .btn.o{background:var(--tang)}
 .btn.t{background:var(--teal)}
 .btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
@@ -48,30 +59,30 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #meet.show{display:block}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .strip{background:#FFF6EA;border:2px solid var(--tang);border-radius:16px;padding:8px 8px 10px}
-.strip .hd{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-bottom:6px;padding:0 2px}
+.strip .hd{display:flex;white-space:nowrap;align-items:center;gap:6px;font-size:13.5px;font-weight:700;margin-bottom:6px;padding:0 2px}
 .strip .hd .sp{flex:1}
-.tg{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 9px;font-size:11.5px;font-weight:400}
+.tg{border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 12px;font-size:13px;font-weight:700;min-height:44px;border-radius:22px}
 .tg.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.ask{background:var(--purple);color:#fff;border-radius:14px;padding:4px 10px;font-size:12px}
+.ask{background:var(--purple);color:#fff;border-radius:14px;padding:0 12px;font-size:13px;font-weight:700;min-height:44px;border-radius:22px}
 .cards{display:flex;gap:7px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
 .cards::-webkit-scrollbar{display:none}
-.card{position:relative;flex:0 0 76px;height:92px;border-radius:10px;background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.3;padding:4px}
+.card{position:relative;flex:0 0 88px;height:100px;border-radius:10px;background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;padding:4px}
 .card .q{font-size:22px;font-weight:700}
-.card .nm{font-weight:700;font-size:12px}
-.card .ds{color:var(--gray)}
+.card .nm{font-weight:700;font-size:13.5px;line-height:1.25}
+.card .ds{color:#4A4E49;font-weight:700;font-size:12.5px}
 .card.got{background:var(--tangL);border-color:var(--tang)}
 .card.got img,.card.got .gl{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-bottom:2px}
 .card.heard{border-style:dashed}
 .card.sel{box-shadow:0 0 0 3px var(--teal)}
-.card .here{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--tang);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 6px;white-space:nowrap}
-.card .bus{position:absolute;top:3px;right:4px;font-size:10px}
-.empty{font-size:12px;color:var(--gray);padding:12px}
+.card .here{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--tang);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;white-space:nowrap}
+.card .bus{position:absolute;top:3px;right:4px;font-size:13px}
+.empty{font-size:13px;color:var(--gray);padding:12px}
 /* 덮는 화면 */
 .ov{position:absolute;inset:0;z-index:20;background:var(--paper);display:none;flex-direction:column;overflow-y:auto}
 .ov.show{display:flex}
-.ovh{display:flex;align-items:center;gap:8px;padding:18px 16px 8px}
+.ovh{display:flex;align-items:center;gap:8px;padding:calc(10px + var(--st)) 16px 8px}
 .ovh h2{font-size:18px;flex:1}
-.x{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:16px}
+.x{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:16px}
 .pad{padding:8px 18px 22px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6}
 .pad h3{font-size:20px;line-height:1.35}
 .pad .sub{color:var(--gray);font-size:13px}
@@ -80,15 +91,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .opt .em{font-size:26px}
 .opt b{display:block;font-size:15px}
 .opt small{color:var(--gray);font-size:12.5px}
-.rec{display:inline-block;background:var(--tang);color:#fff;font-size:11px;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.rec{display:inline-block;background:var(--tang);color:#fff;font-size:12px;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:2px}
 .opt img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--tangL)}
-.link{color:var(--purple);font-weight:700;text-decoration:underline;font-size:13.5px;align-self:center}
+.link{color:var(--purple);font-weight:700;text-decoration:underline;font-size:14px;align-self:center;padding:12px 16px;min-height:44px}
 .dots{display:flex;gap:6px;justify-content:center;padding-top:4px}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--teal);width:20px;border-radius:4px}
 .note{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--gray);line-height:1.55}
 .note.p{border-left:4px solid var(--purple)}
-.foot{margin-top:auto;padding:0 18px 22px;display:flex;flex-direction:column;gap:8px}
+.foot{margin-top:auto;padding:0 18px calc(12px + var(--sb));display:flex;flex-direction:column;gap:8px}
 .foot .btn{padding:13px;font-size:15px;border-radius:14px}
 /* 걷는 중 */
 #walk{background:#14302f;color:#fff;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px}
@@ -100,13 +111,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hero{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .hero .face{width:150px;height:150px;border-radius:50%;overflow:hidden;background:var(--tangL);border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.1)}
 .hero .face img,.hero .face svg{width:100%;height:100%;object-fit:cover;display:block}
-.hero .ai{font-size:11px;color:var(--gray)}
+.hero .ai{font-size:12px;color:var(--gray)}
 .promise label{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;border:1.5px solid var(--line)}
 .promise input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal)}
 .story p{background:#fff;border-radius:12px;padding:10px 12px}
 .src{display:none}
 .src.show{display:block}
-.game{position:relative;height:300px;border-radius:16px;background:linear-gradient(#BFDCE0,#9CC9C9);overflow:hidden;user-select:none}
+.game{position:relative;height:min(460px,52dvh);min-height:300px;border-radius:16px;background:linear-gradient(#BFDCE0,#9CC9C9);overflow:hidden;user-select:none}
 .game.land{background:linear-gradient(#DCEBE7,#C9DDB8)}
 .game .it{position:absolute;font-size:34px;line-height:1;transition:transform .15s;cursor:pointer;padding:6px}
 .game .it.glow{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px var(--tang))}
@@ -120,7 +131,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes stamp{from{transform:scale(2.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
 /* 신록 책 */
 .tabs{display:flex;gap:6px;padding:0 16px 8px;overflow-x:auto}
-.tabs button{border:1.5px solid var(--teal);color:var(--teal);border-radius:16px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.tabs button{border:1.5px solid var(--teal);color:var(--teal);border-radius:16px;padding:0 15px;font-size:14px;font-weight:700;white-space:nowrap;min-height:44px;border-radius:22px}
 .tabs button.on{background:var(--teal);color:#fff}
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 22px}
 .bcard{perspective:800px;height:230px}
@@ -132,30 +143,32 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .bcard .bk{background:#FFF6EA;border:2px solid var(--tang);transform:rotateY(180deg)}
 .bcard.emp .fc{border:2px dashed var(--ink);justify-content:center}
 .bcard .nm{font-weight:700;font-size:15px}
-.bcard .later{margin-top:auto;border:1.5px dashed #8A8E88;border-radius:8px;padding:4px 6px;color:var(--gray);font-size:11px}
+.bcard .later{margin-top:auto;border:1.5px dashed #8A8E88;border-radius:8px;padding:4px 6px;color:var(--gray);font-size:12px}
 /* 물어보기 */
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:15;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px 20px;box-shadow:0 -6px 24px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .25s}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:15;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px calc(14px + var(--sb));box-shadow:0 -6px 24px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .25s}
 .sheet.show{transform:none}
 .sheet h2{font-size:16px}
 .sheet .qs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.sheet .qs button{border:1.5px solid var(--purple);color:var(--purple);border-radius:16px;padding:6px 11px;font-size:13px}
+.sheet .qs button{border:1.5px solid var(--purple);color:var(--purple);border-radius:16px;padding:0 13px;font-size:13.5px;min-height:44px;border-radius:22px}
 .sheet .ans{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;min-height:44px}
-#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;font-size:13px;max-width:330px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast{position:absolute;left:50%;top:calc(64px + var(--st));transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;font-size:13px;max-width:330px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.show{opacity:1}
 .set{background:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .set h4{font-size:14px}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:8px;font-size:13px;background:var(--paper)}
+.seg button{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:8px;font-size:14px;min-height:44px;background:var(--paper)}
 .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .use{height:12px;background:var(--paper);border-radius:6px;overflow:hidden}
 .use i{display:block;height:100%;background:var(--teal)}
 .set ul{padding-left:18px;font-size:13px;line-height:1.7}
 @media (max-width:760px){
  .stage{padding:0;display:block}
+ :root{--st:max(env(safe-area-inset-top,0px),6px);--sb:max(env(safe-area-inset-bottom,0px),2px)}
  .phone{width:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
+ .phone::before,.phone::after{display:none}
  #pres{display:none;position:fixed;inset:10px;z-index:100;width:auto;overflow-y:auto}
  #pres.show{display:block}
- #presBtn{display:block;position:fixed;left:6px;bottom:6px;z-index:101;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 7px}
+ #presBtn{display:block;position:fixed;left:6px;bottom:calc(4px + var(--sb));z-index:101;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 7px}
 }
 </style>
 </head>
@@ -187,7 +200,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div id="say"></div>
   <button type="button" id="meet">신을 만나기</button>
   <div class="strip">
-   <div class="hd">신록 책 띠 · 가까운 순<span class="sp"></span><button type="button" class="tg" id="busOnly">🚌 버스로 갈 곳만</button><button type="button" class="ask" id="askBtn">💬 물어보기</button></div>
+   <div class="hd">가까운 순<span class="sp"></span><button type="button" class="tg" id="busOnly">🚌 버스만</button><button type="button" class="ask" id="askBtn">💬 물어보기</button></div>
    <div class="cards" id="cards"></div>
   </div>
  </div>
@@ -526,7 +539,7 @@ function startGame(){
   else{E.tries++;encDraw();toast(E.tries>=2?'괜찮아, 이번엔 수호신이 도와줄게':'아깝다! 힌트를 보고 다시 해 보자')}};
  GM.win=()=>end(true);
  GM.spawn=setInterval(()=>{
-  if(!GM)return;
+  if(!GM||GM.paused)return;
   const good=help||Math.random()<.62,pool=good?gm.good:gm.bad,it=document.createElement('button');
   it.type='button';it.className='it'+(help&&good?' glow':'');it.textContent=pool[Math.floor(Math.random()*pool.length)];
   it.style.left=(6+Math.random()*76)+'%';it.style.top=(6+Math.random()*72)+'%';
@@ -535,9 +548,21 @@ function startGame(){
    upd();if(GM.n>=NEED)end(true);else if(GM.miss>=3)end(false);setTimeout(()=>it.remove(),300)};
   area.appendChild(it);setTimeout(()=>{if(it.parentNode&&!it.classList.contains('hit'))it.remove()},help?2600:1900);
  },help?650:720);
- GM.tick=setInterval(()=>{if(!GM)return;GM.left--;upd();if(GM.left<=0)end(false)},1000);
+ GM.tick=setInterval(()=>{if(!GM||GM.paused)return;GM.left--;upd();if(GM.left<=0)end(false)},1000);
  upd();
 }
+/* 앱을 벗어나면(전화 · 알림 · 홈 화면) 게임을 멈추고, 돌아오면 '이어서 하기' */
+function pauseGame(){
+ if(!GM||GM.done||GM.paused)return;
+ GM.paused=true;const area=$('#gArea');if(!area)return;
+ area.querySelectorAll('.it').forEach(e=>e.remove());
+ const o=document.createElement('div');o.className='over';o.id='gPause';
+ o.innerHTML=`<b style="font-size:16px">잠깐 멈췄어요</b><div>남은 시간 ${GM.left}초 · ${GM.n}개 모음</div><button type="button" class="btn o" id="gResume">이어서 하기</button>`;
+ area.appendChild(o);
+ $('#gResume').onclick=()=>{o.remove();if(GM)GM.paused=false};
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
+window.addEventListener('pagehide',pauseGame);
 
 /* ---------- 신록 책 ---------- */
 let bookCh=CHAPTERS[0];
@@ -622,7 +647,7 @@ function drawStart(){
   const rec=COMP[SV.comp].g;
   h=`<div class="pad" style="padding-top:30px">${dots}<h3>함께 다닐 수호신을 골라요</h3><p class="sub">수호신이 길을 안내하고 이야기를 들려줘요. 나중에 바꿀 수 있어요.</p>
   ${Object.entries(GUARD).map(([k2,g])=>`<button type="button" class="opt${SV.g===k2?' sel':''}" data-g="${k2}"><img src="${g.img}" alt=""><span><b>${esc(g.name)}${k2===rec?'<span class="rec">추천</span>':''}</b><small>${esc(g.role)}</small><br><small>${k2==='samseung'?'다정한 할머니 말투 · 어린아이와 함께라면':'씩씩한 친구 말투 · 활동적인 여행이라면'}</small></span></button>`).join('')}
-  <p class="sub" style="font-size:11.5px">그림은 AI 생성 이미지예요.</p></div>
+  <p class="sub" style="font-size:12px">그림은 AI 생성 이미지예요.</p></div>
   <div class="foot"><button type="button" class="btn o" id="sN" ${SV.g?'':'disabled'}>이 수호신과 가기</button></div>`;
  }
  if(st==='loc'){
