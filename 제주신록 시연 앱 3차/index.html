@@ -98,6 +98,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .dots{display:flex;gap:6px;justify-content:center;padding-top:4px}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--teal);width:20px;border-radius:4px}
+/* 시작 표지: 옛 서책 (치자색 표지 · 능화 무늬 · 神錄 쪽지 · 오른쪽 붉은 실 다섯 번). 넘김 움직임은 앱 완성 때 */
+.coverP{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(var(--st) + 10px) 24px calc(var(--sb) + 20px);text-align:center;background:radial-gradient(ellipse at 50% 38%,#FBF5E8 0,var(--paper) 70%)}
+.coverP .k{color:var(--tang);font-weight:700;font-size:14px;letter-spacing:.06em}
+.sbook{position:relative;width:196px;height:274px;border:0;padding:0;background:none;cursor:pointer}
+.sbook .pgs{position:absolute;inset:6px -6px -6px 6px;background:#F6EEDC;border:1.5px solid var(--ink);border-radius:3px 7px 7px 3px;box-shadow:inset -3px 0 0 #E4D8BC}
+.sbook .cv{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:3px 7px 7px 3px;box-shadow:5px 5px 0 rgba(31,36,33,.85);background:repeating-linear-gradient(45deg,rgba(90,60,20,.11) 0 2px,transparent 2px 15px),repeating-linear-gradient(-45deg,rgba(90,60,20,.11) 0 2px,transparent 2px 15px),#C9A45C}
+.sbook .slip{position:absolute;left:18px;top:18px;width:50px;height:180px;background:#F3EBDC;border:1.2px solid #8A6A30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.sbook .slip b{writing-mode:vertical-rl;font:700 30px "Gowun Batang",serif;letter-spacing:.14em;color:var(--ink)}
+.sbook .slip small{writing-mode:vertical-rl;font-size:13px;color:#4A3B22;letter-spacing:.12em}
+.sbook .bind{position:absolute;right:14px;top:0;bottom:0;width:3px;background:#B8322A}
+.sbook .bind i{position:absolute;right:-5px;width:14px;height:4px;background:#B8322A;border-radius:2px}
+.sbook .bind i::before{content:"";position:absolute;left:-1px;top:-2px;width:7px;height:7px;border-radius:50%;background:#5A3E18}
+.coverP .tag{font:700 19px/1.55 "Gowun Batang",serif;color:var(--ink);margin-top:6px}
+.coverP .btn{width:100%;max-width:300px}
+.coverP .fine{font-size:12px;color:var(--gray)}
 .note{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--gray);line-height:1.55}
 .note.p{border-left:4px solid var(--purple)}
 .foot{margin-top:auto;padding:0 18px calc(12px + var(--sb));display:flex;flex-direction:column;gap:8px}
@@ -184,6 +199,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tkTopics button.cnt{border-color:var(--tang);background:#FFF6EA}
 .tkTopics button.lock{border-style:dashed;color:var(--gray);border-color:var(--gray)}
 .tkTopics .fine{flex-basis:100%;font-size:12px;color:var(--gray)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-basis:100%}
+.sugL{font-size:12px;font-weight:700;color:var(--gray);margin-right:2px}
+.qs .sugL{align-self:center}
 .aiIn{display:flex;gap:6px;flex-basis:100%}
 .aiIn input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--ink);border-radius:22px;padding:0 14px;font-size:15px;font-family:inherit}
 .aiIn button{min-height:44px;border-radius:22px;border:0;background:var(--teal);color:#fff;padding:0 14px;font-size:14px;font-weight:700}
@@ -261,9 +279,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  </div>
  <section class="sheet" id="ask" aria-label="수호신에게 물어보기">
   <div style="display:flex;align-items:center"><h2 style="flex:1">수호신에게 물어보기</h2><button type="button" class="x" id="askClose" aria-label="닫기">✕</button></div>
-  <p class="sub" id="askNote" style="font-size:12px;color:var(--gray);margin-top:2px">시연에서는 정해진 질문만 할 수 있어요.</p>
+  <p class="sub" id="askNote" style="font-size:12px;color:var(--gray);margin-top:2px">추천 질문을 누르거나 직접 적어 보세요.</p>
   <div class="qs" id="askQs"></div>
-  <form class="aiIn" id="askIn" hidden><input id="askText" maxlength="80" placeholder="궁금한 걸 적어 보렴" aria-label="수호신에게 물을 말"><button type="submit">묻기</button></form>
+  <form class="aiIn" id="askIn"><input id="askText" maxlength="80" placeholder="궁금한 걸 적어 보렴" aria-label="수호신에게 물을 말"><button type="submit">묻기</button></form>
   <div class="ans" id="askAns">궁금한 걸 눌러 보렴.</div>
  </section>
  <section class="ov" id="walk" aria-live="polite"></section>
@@ -651,9 +669,16 @@ const LVN=['','첫 만남','낯익음','가까움','친함','깊은 인연'];
 const TSRC='출처: 송당본풀이 (현용준 1980 · 진성기 1991), 원서 대조 전 초안';
 const TALK={baekjutto:{
  first:'자네가 신록의 새 주인인가. 나는 송당의 백주또일세. 궁금한 것이 있으면 물어보게.',
+ // q: 추천 질문으로 보여 줄 말 · kw: AI 연결 전, 직접 적은 말을 이 주제로 이어 줄 낱말 (위에서부터 먼저 맞춰 봄)
  topics:{
-  greet:{t:'🌅 아침 인사',lv:1},weather:{t:'☁️ 오늘 날씨',lv:1},place:{t:'🧭 갈 곳 묻기',lv:1},manner:{t:'🙏 당 예절',lv:1},
-  secret:{t:'📜 숨은 이야기',lv:1},likes:{t:'💛 좋아하는 것',lv:2},family:{t:'👪 가족 이야기',lv:2},walk:{t:'🚶 함께 걷기',lv:2}},
+  manner:{t:'🙏 당 예절',q:'당에서는 어떻게 인사해요?',lv:1,kw:/예절|당 ?안|들어가|만져|만지|인사(하는|법|해요\?)|어떻게 인사/},
+  secret:{t:'📜 숨은 이야기',q:'숨은 이야기 들려주세요',lv:1,kw:/숨은|비밀|옛날|옛이야기|소천국|소를|소 한|점심|따로 살|헤어/},
+  family:{t:'👪 가족 이야기',q:'가족 이야기 들려주세요',lv:2,kw:/가족|아들|딸|자식|자손|손주|남편|십일도령|궤네깃또/},
+  likes:{t:'💛 좋아하는 것',q:'좋아하는 게 뭐예요?',lv:2,kw:/좋아하|좋아해|싫어하|싫어해|좋은 게 뭐|취미/},
+  walk:{t:'🚶 함께 걷기',q:'같이 걸어요!',lv:2,kw:/걷|같이 가|함께 가|산책/},
+  weather:{t:'☁️ 오늘 날씨',q:'오늘 날씨 어때요?',lv:1,kw:/날씨|비 ?와|비가|바람|더워|추워|맑/},
+  place:{t:'🧭 갈 곳 묻기',q:'어디로 가면 좋을까요?',lv:1,kw:/어디|갈 곳|가 볼|가면|추천|길/},
+  greet:{t:'🌅 아침 인사',q:'좋은 아침이에요!',lv:1,kw:/안녕|아침|반가|좋은|인사/}},
  goal:{
   1:{d:'일상 대화 세 번',k:[['greet','아침 인사'],['weather','날씨'],['place','갈 곳']]},
   2:{d:'함께 걷고 마음 알기',k:[['walk','길벗으로 함께 걷기'],['likes','좋아하는 것 묻기']]},
@@ -709,7 +734,9 @@ function drawTalk(){
  let body;
  if(T.tab==='talk'){
   body=`<div class="tlog" id="tlog">${T.log.map(m=>m.w==='g'?`<div class="bub">${pic(g)}<p>${esc(m.t)}${m.n?`<small>${esc(m.n)}</small>`:''}${m.go?`<button type="button" class="go" data-go="${m.go}">지도에서 길 보기</button>`:''}</p></div>`:m.w==='m'?`<div class="me">${esc(m.t)}</div>`:`<div class="sysl">${esc(m.t)}</div>`).join('')}</div>
-  <div class="tkTopics">${Object.entries(D.topics).map(([k,o])=>{const lock=o.lv>T.lv,cnt=!lock&&gl&&gl.k.some(([x])=>x===k)&&!T.done[k];return`<button type="button" class="${lock?'lock':cnt?'cnt':''}" data-k="${k}">${lock?'🔒 ':''}${o.t}</button>`}).join('')}${SinrokAI.on('talk',id)?`<form class="aiIn" id="tkIn"><input id="tkText" maxlength="80" placeholder="${esc(g.name)}께 묻고 싶은 말" aria-label="${esc(g.name)}께 물을 말"><button type="submit">묻기</button></form><span class="fine">주황 테두리 주제를 고르면 친밀도가 올라요 · AI 연결 (${SinrokAI.mode()})</span>`:'<span class="fine">주황 테두리 주제를 고르면 친밀도가 올라요 (시연은 정해 둔 주제만)</span>'}</div>`;
+  <div class="tkTopics"><div class="sug" aria-label="추천 질문"><span class="sugL">추천</span>${sugTalk(T,id).map(s=>s.k?`<button type="button" class="${s.goal?'cnt':''}" data-k="${s.k}">${esc(s.q)}${s.goal?' 🧡':''}</button>`:`<button type="button" data-t="${esc(s.q)}">${esc(s.q)}</button>`).join('')}</div>
+  <form class="aiIn" id="tkIn"><input id="tkText" maxlength="80" placeholder="${esc(g.name)}께 묻고 싶은 말" aria-label="${esc(g.name)}께 물을 말"><button type="submit">묻기</button></form>
+  <span class="fine">🧡 질문을 고르면 친밀도가 올라요 · ${SinrokAI.on('talk',id)?`AI 연결 (${SinrokAI.mode()})`:'AI 연결 전이라 적은 말은 정해 둔 대답과 이어져요'}</span></div>`;
  }else{
   const L=T.lv,liked=T.done.likes;
   const rows=[
@@ -735,6 +762,7 @@ function drawTalk(){
  $('#talk').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{T.tab=b.dataset.tab;save();drawTalk()});
  $('#talk').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('#talk').classList.remove('show');$('#book').classList.remove('show');TK=null;pick(b.dataset.go)});
  $('#talk').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>talkTo(b.dataset.k));
+ $('#talk').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>talkTo(null,b.dataset.t));
  const fm=$('#tkIn');if(fm)fm.onsubmit=e=>{e.preventDefault();const v=$('#tkText').value.trim();if(v)talkTo(null,v)};
  const lg=$('#tlog');if(lg)lg.scrollTop=lg.scrollHeight;
 }
@@ -742,25 +770,39 @@ function drawTalk(){
 function aiSpots(){return order().slice(0,3).map(x=>{const t=travel(x);return{id:x.id,name:x.place,god:S.col[x.id]?x.name:null,distance:fmt(dist(x)),how:`${t.mode} 약 ${t.min}분`,bus:EXTRA[x.id].bus?'갈 수 있음':'드묾',open:isOpen(x),gate_demo:EXTRA[x.id].gate}})}
 function aiBase(){const d=new Date();return{time:`${d.getHours()}시 ${d.getMinutes()}분`,weather:'맑음, 바람 조금 (시연용 예시)',walking:false,companion:S.comp?COMP[S.comp].t:null,collected:GODS.filter(x=>S.col[x.id]).map(x=>x.name),spots:aiSpots()}}
 function talkCtx(id,T){const D=TALK[id],gl=D.goal[T.lv];return Object.assign(aiBase(),{level:T.lv,levelName:LVN[T.lv],goal:gl?{desc:gl.d,keys:gl.k.map(([k])=>k).filter(k=>!goalOk(T,id,k))}:null,recent:T.log.slice(-10).map(m=>({who:m.w==='m'?'user':m.w==='g'?'god':'app',text:m.t}))})}
+/* 추천 질문 2~3개: ① 다음 단계 조건(🧡) ② AI가 권한 다음 질문 ③ 아직 안 해 본 주제 ④ 나머지. 잠긴 주제는 넣지 않음 */
+function sugTalk(T,id){
+ const D=TALK[id],gl=D.goal[T.lv],open=Object.entries(D.topics).filter(([k,o])=>o.lv<=T.lv);
+ const goal=open.filter(([k])=>gl&&gl.k.some(([x])=>x===k)&&!T.done[k]).map(([k,o])=>({k,q:o.q,goal:1}));
+ const ai=SinrokAI.on('talk',id)?(T.aiNext||[]).map(q=>({q})):[];
+ const fresh=open.filter(([k])=>!T.done[k]&&!goal.some(s=>s.k===k)).map(([k,o])=>({k,q:o.q}));
+ const rest=open.filter(([k])=>T.done[k]&&k!==T.last&&!goal.some(s=>s.k===k)).map(([k,o])=>({k,q:o.q}));
+ return[...goal,...ai,...fresh,...rest].slice(0,3);
+}
+/* 직접 적은 말 → 주제 (AI 연결 전, 또는 AI가 답하지 못했을 때) */
+function matchTopic(D,text){const f=Object.entries(D.topics).find(([k,o])=>o.kw.test(text));return f?f[0]:null}
 async function talkTo(k,text){
- const {id}=TK,T=tkSt(id),D=TALK[id],o=k?D.topics[k]:null;
- if(o&&o.lv>T.lv){toast(`${o.lv}단계 · ${LVN[o.lv]}이 되면 열려요`);return}
+ const {id}=TK,T=tkSt(id),D=TALK[id];
+ const mk=k||matchTopic(D,text||''),o=mk?D.topics[mk]:null,locked=o&&o.lv>T.lv;
  // 고정 문구: AI가 꺼져 있거나 답하지 못하면 이것을 씁니다
- const r=k?D.say(k,T.lv,T):{t:'그 말은 아직 잘 모르겠구나. 아래 주제를 골라 물어보렴.',n:'AI가 답하지 못해 정해 둔 말로 대신했어요.'};
- T.log.push({w:'m',t:k?o.t.replace(/^\S+\s/,''):text});
+ const r=locked?{t:T.lv>=2?'그 이야기는 우리가 조금 더 가까워지면 들려주마.':'그 이야기는 우리가 조금 더 가까워지면 하세.',n:`${o.lv}단계 · ${LVN[o.lv]}에서 열려요.`}
+  :mk?D.say(mk,T.lv,T):{t:T.lv>=2?'그 말은 아직 잘 모르겠구나. 아래 추천 질문을 눌러 보렴.':'그 말은 아직 잘 모르겠네. 아래 추천 질문을 눌러 보게.'};
+ T.log.push({w:'m',t:k?o.q:text});
  let a=null,tried=false;
  if(SinrokAI.on('talk',id)){tried=true;
   const ctx=talkCtx(id,T);
   T.log.push({w:'s',t:'…'});drawTalk();
-  a=await SinrokAI.talk(id,{topic:k,topicLabel:o?o.t:null,text:text||null},ctx,()=>{T.log[T.log.length-1].t=`${TK?G(id).name:''}: 음…`;if(TK)drawTalk()});
+  a=await SinrokAI.talk(id,{topic:k||null,topicLabel:k?o.q:null,text:k?null:text,matchedTopic:k?null:mk},ctx,()=>{T.log[T.log.length-1].t=`${TK?G(id).name:''}: 음…`;if(TK)drawTalk()});
   T.log.pop();
   if(a)a.goal_done.forEach(x=>T.done[x]=1);
  }
+ T.aiNext=a?a.next_topics:[];
  if(a)T.log.push({w:'g',t:a.reply,n:a.source||(a.kind==='성격'?'신화를 바탕으로 지은 대사예요.':null),go:a.action?a.action.id:null});
- else T.log.push({w:'g',t:r.t,n:tried&&k?[r.n,'AI가 답하지 못해 정해 둔 말로 대신했어요.'].filter(Boolean).join(' · '):r.n,go:r.go});
- if(!a&&r.s2)T.sec2=1;else if(k==='secret'&&T.lv>=4)T.sec2=0;
- if(k==='walk')S.buddy=id;
- if(k)T.done[k]=1;if(T.log.length>40)T.log=T.log.slice(-40);save();speak(a?a.reply:r.t);
+ else T.log.push({w:'g',t:r.t,n:tried?[r.n,'AI가 답하지 못해 정해 둔 말로 대신했어요.'].filter(Boolean).join(' · '):r.n,go:r.go});
+ const used=mk&&!locked&&(!a||k);// 고정 대사를 썼거나 추천 질문을 눌렀을 때만 그 주제를 한 것으로 침
+ if(used){if(!a&&r.s2)T.sec2=1;else if(mk==='secret'&&T.lv>=4)T.sec2=0;
+  if(mk==='walk')S.buddy=id;T.done[mk]=1;T.last=mk}
+ if(T.log.length>40)T.log=T.log.slice(-40);save();speak(a?a.reply:r.t);
  if(TK){drawTalk();setTimeout(checkUp,500)}
 }
 
@@ -799,40 +841,62 @@ function checkTime(){
 setInterval(()=>{if(S.started&&!document.hidden){S.used++;save();checkTime()}},60000);
 
 /* ---------- 물어보기 ---------- */
+// [추천 질문, 고정 답]. QKW: AI 연결 전, 직접 적은 말을 그 질문으로 이어 줄 낱말 (위에서부터 먼저 맞춰 봄)
 const QS=[
  ['가장 가까운 신은?',()=>{const n=nearestOpen();if(!n)return'다섯 신을 모두 모셨단다!';const t=travel(n);return`${n.place}${jx(n.place,"이야","야")}. 여기서 ${fmt(dist(n))}, ${t.mode} 약 ${t.min}분이란다. 이름은 만나야 알 수 있어.`}],
  ['버스로 갈 수 있어?',()=>{const g=G(S.target)||nearestOpen();if(!g)return'갈 곳을 먼저 골라 보렴.';const e=EXTRA[g.id];if(e.bus)return`${g.place}${jx(g.place,"은","는")} 버스로 갈 수 있어. 내려서 걸어서 ${e.busWalk}분쯤이야. (시연용 예시 정보)`;const alt=order().find(x=>isOpen(x)&&EXTRA[x.id].bus&&x.id!==g.id&&dist(x)>R2);return`${g.place}${jx(g.place,"은","는")} 버스가 드물어.`+(alt?` 대신 버스로 갈 수 있는 ${alt.place}${jx(alt.place,"을","를")} 추천해.`:'')}],
  ['당에서는 어떻게 인사해?',()=>'본향당은 마을 사람들이 지금도 모시는 곳이야. 출입문 밖에서 조용히 고개 숙여 인사하고, 신목과 제물은 만지지 않아. 사람이 있으면 멀리서 이야기만 듣자.'],
  ['이 이야기는 어디서 나왔어?',()=>SRC]
 ];
-$('#askQs').innerHTML=QS.map((q,i)=>`<button type="button" data-q="${i}">${q[0]}</button>`).join('');
+const QKW=[[2,/인사|예절|당 ?안|들어가|만져|만지/],[3,/출처|어디서 나|책|자료|진짜|사실/],[1,/버스|정류장|택시|차 ?없|어떻게 가/],[0,/가까|근처|어디|다음|신은|신이/]];
+let askLast=-1,askNext=[];
+/* 추천 질문 3개: AI가 권한 질문 → 지금 상황에 맞는 질문 순. 방금 물은 것은 뒤로 */
+function sugAsk(){
+ const near=nearHere(),ai=SinrokAI.on('ask',S.g)?askNext.map(t=>({t})):[];
+ const pri=near&&near.dang?[2,0,1,3]:S.target||solo()?[1,0,2,3]:[0,1,2,3];
+ const fixed=pri.filter(i=>i!==askLast).concat(askLast>=0?[askLast]:[]).map(i=>({i,t:QS[i][0]}));
+ return[...ai,...fixed].slice(0,3);
+}
+function drawAskQs(){$('#askQs').innerHTML=`<span class="sugL">추천</span>`+sugAsk().map(s=>s.i!=null?`<button type="button" data-q="${s.i}">${esc(s.t)}</button>`:`<button type="button" data-t="${esc(s.t)}">${esc(s.t)}</button>`).join('')}
 function askShow(t,note){$('#askAns').innerHTML=`<b style="color:var(--teal)">${esc(gl().name)}</b> ${esc(t)}${note?`<small style="display:block;color:var(--gray);font-size:12px;margin-top:4px">${esc(note)}</small>`:''}`}
 let askSeq=0;
 async function askAI(q,fixed){
  // fixed: 지금 쓰던 고정 답. AI가 꺼져 있거나 답하지 못하면 이것을 보여 줍니다
  const gid=S.g,n=++askSeq;
- if(!SinrokAI.on('ask',gid)){askShow(fixed);speak(fixed);return}
+ if(!SinrokAI.on('ask',gid)){askNext=[];askShow(fixed);speak(fixed);drawAskQs();return}
  askShow('…');
  const fam=S.comp==='family';
  const ctx=Object.assign(aiBase(),{level:Math.min(5,1+GODS.filter(x=>S.col[x.id]).length),target:S.target||null,minutesLeft:fam?Math.max(0,S.limit-S.used):null,yeongdeungSeason:!!S.yd});
  const a=await SinrokAI.ask(gid,{text:q},ctx,()=>{if(n===askSeq)askShow('음… 잠깐만 기다리렴.')});
  if(n!==askSeq)return;
+ askNext=a?a.next_topics:[];
  if(a){askShow(a.reply,[a.caution,a.data_note].filter(Boolean).join(' · ')||null);speak(a.reply);if(a.action)S.target=a.action.id,save()}
  else{askShow(fixed,'AI가 답하지 못해 정해 둔 말로 대신했어요.');speak(fixed)}
+ drawAskQs();
 }
-$('#askQs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QS[b.dataset.q];askAI(q[0],q[1]())};
-$('#askIn').onsubmit=e=>{e.preventDefault();const v=$('#askText').value.trim();if(!v)return;$('#askText').value='';askAI(v,'그건 아직 잘 모르겠구나. 위의 질문 버튼으로 물어봐 주렴.')};
-$('#askBtn').onclick=()=>{hush();const ai=SinrokAI.on('ask',S.g);$('#askIn').hidden=!ai;$('#askNote').textContent=ai?`AI 연결 (${SinrokAI.mode()}) · 질문을 고르거나 직접 적어 보세요.`:'시연에서는 정해진 질문만 할 수 있어요.';$('#ask').classList.add('show')};
+/* 직접 적은 말: 고정 답은 낱말로 맞춘 질문의 답, 없으면 추천 질문으로 안내 */
+function askFree(v){const m=QKW.find(([i,re])=>re.test(v));if(m)askLast=m[0];return m?QS[m[0]][1]():'그건 아직 잘 모르겠구나. 아래 추천 질문을 눌러 보렴.'}
+$('#askQs').onclick=e=>{const b=e.target.closest('[data-q],[data-t]');if(!b)return;if(b.dataset.t!=null){askAI(b.dataset.t,askFree(b.dataset.t));return}const i=+b.dataset.q;askLast=i;askAI(QS[i][0],QS[i][1]())};
+$('#askIn').onsubmit=e=>{e.preventDefault();const v=$('#askText').value.trim();if(!v)return;$('#askText').value='';askAI(v,askFree(v))};
+$('#askBtn').onclick=()=>{hush();$('#askNote').textContent=SinrokAI.on('ask',S.g)?`AI 연결 (${SinrokAI.mode()}) · 추천 질문을 누르거나 직접 적어 보세요.`:'추천 질문을 누르거나 직접 적어 보세요. AI 연결 전이라 정해 둔 대답과 이어져요.';drawAskQs();$('#ask').classList.add('show')};
 $('#askClose').onclick=()=>$('#ask').classList.remove('show');
 
 /* ---------- 첫 실행 ---------- */
 let SV={};
-function openStart(){SV={step:'comp',comp:null,g:null};$('#start').classList.add('show');drawStart()}
+function openStart(){SV={step:'cover',comp:null,g:null};$('#start').classList.add('show');drawStart()}
 function drawStart(){
  const el=$('#start'),st=SV.step;
  const steps=['comp','guard','loc',...(SV.comp==='family'?['time']:[])],k=steps.indexOf(st);
  const dots=`<div class="dots">${steps.map((s,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`;
  let h='';
+ if(st==='cover'){
+  el.innerHTML=`<div class="coverP"><p class="k">제주신록 · 神錄</p>
+  <button type="button" class="sbook" id="sBook" aria-label="신록 책 펼치기"><span class="pgs"></span><span class="cv"><span class="slip"><b>神錄</b><small>제주신록</small></span><span class="bind">${[12,31,50,69,88].map(t=>`<i style="top:${t}%"></i>`).join('')}</span></span></button>
+  <p class="tag">빈 책 한 권,<br>제주 곳곳의 신으로 채우다</p>
+  <button type="button" class="btn o" id="sOpen">📖 책을 펼쳐 시작하기</button>
+  <p class="fine">신록의 새 주인이 되어 주세요</p></div>`;
+  const go=()=>{SV.step='comp';drawStart()};$('#sBook').onclick=go;$('#sOpen').onclick=go;return;
+ }
  if(st==='comp'){
   h=`<div class="pad" style="padding-top:38px"><p style="color:var(--tang);font-weight:700">제주신록 · 神錄</p><h3>제주 곳곳에 숨은 신을 만나<br>신록에 모셔요</h3>${dots}<p class="sub">오늘은 누구와 왔나요?</p>
   ${Object.entries(COMP).map(([k2,c])=>`<button type="button" class="opt${SV.comp===k2?' sel':''}" data-c="${k2}"><span class="em">${c.em}</span><span><b>${c.t}</b><small>${c.d}</small></span></button>`).join('')}</div>

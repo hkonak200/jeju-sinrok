@@ -103,7 +103,8 @@
       reply, kind, action,
       places: Array.isArray(a.places) ? a.places.filter(p => spotIds.includes(p.id)).slice(0, 2) : [],
       caution: typeof a.caution === 'string' ? a.caution : null,
-      data_note: typeof a.data_note === 'string' ? a.data_note : null
+      data_note: typeof a.data_note === 'string' ? a.data_note : null,
+      next_topics: Array.isArray(a.next_topics) ? a.next_topics.slice(0, 3).map(String) : []
     };
   }
 
@@ -130,7 +131,8 @@
       places: sp ? [{ id: sp.id, name: sp.name, distance: sp.distance, how: sp.how }] : [],
       action: sp ? { type: 'route', id: sp.id } : null,
       caution: null,
-      data_note: '점검용 가짜 답'
+      data_note: '점검용 가짜 답',
+      next_topics: ['버스로 갈 수 있어?']
     };
   }
 
