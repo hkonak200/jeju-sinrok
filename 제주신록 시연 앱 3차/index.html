@@ -184,6 +184,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tkTopics button.cnt{border-color:var(--tang);background:#FFF6EA}
 .tkTopics button.lock{border-style:dashed;color:var(--gray);border-color:var(--gray)}
 .tkTopics .fine{flex-basis:100%;font-size:12px;color:var(--gray)}
+.aiIn{display:flex;gap:6px;flex-basis:100%}
+.aiIn input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--ink);border-radius:22px;padding:0 14px;font-size:15px;font-family:inherit}
+.aiIn button{min-height:44px;border-radius:22px;border:0;background:var(--teal);color:#fff;padding:0 14px;font-size:14px;font-weight:700}
+.thinking{opacity:.65}
 .opened{flex:1;overflow-y:auto;padding:10px 16px calc(16px + var(--sb));display:flex;flex-direction:column;gap:8px}
 .orow{display:grid;grid-template-columns:58px 1fr;gap:10px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.55}
 .orow .lv{width:58px;height:58px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1}
@@ -257,8 +261,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  </div>
  <section class="sheet" id="ask" aria-label="수호신에게 물어보기">
   <div style="display:flex;align-items:center"><h2 style="flex:1">수호신에게 물어보기</h2><button type="button" class="x" id="askClose" aria-label="닫기">✕</button></div>
-  <p class="sub" style="font-size:12px;color:var(--gray);margin-top:2px">시연에서는 정해진 질문만 할 수 있어요.</p>
+  <p class="sub" id="askNote" style="font-size:12px;color:var(--gray);margin-top:2px">시연에서는 정해진 질문만 할 수 있어요.</p>
   <div class="qs" id="askQs"></div>
+  <form class="aiIn" id="askIn" hidden><input id="askText" maxlength="80" placeholder="궁금한 걸 적어 보렴" aria-label="수호신에게 물을 말"><button type="submit">묻기</button></form>
   <div class="ans" id="askAns">궁금한 걸 눌러 보렴.</div>
  </section>
  <section class="ov" id="walk" aria-live="polite"></section>
@@ -272,6 +277,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </main>
 </div>
 
+<!-- AI 연결: 설정 → 재료 → 연결부 (docs/AI 연결 구조.md) -->
+<script src="config.js"></script>
+<script src="ai/materials.js"></script>
+<script src="ai/ai.js"></script>
 <script>
 {
 const W0=126.48,N0=33.57,KX=9300,KY=11100,R=50,SPEED=85;
@@ -700,7 +709,7 @@ function drawTalk(){
  let body;
  if(T.tab==='talk'){
   body=`<div class="tlog" id="tlog">${T.log.map(m=>m.w==='g'?`<div class="bub">${pic(g)}<p>${esc(m.t)}${m.n?`<small>${esc(m.n)}</small>`:''}${m.go?`<button type="button" class="go" data-go="${m.go}">지도에서 길 보기</button>`:''}</p></div>`:m.w==='m'?`<div class="me">${esc(m.t)}</div>`:`<div class="sysl">${esc(m.t)}</div>`).join('')}</div>
-  <div class="tkTopics">${Object.entries(D.topics).map(([k,o])=>{const lock=o.lv>T.lv,cnt=!lock&&gl&&gl.k.some(([x])=>x===k)&&!T.done[k];return`<button type="button" class="${lock?'lock':cnt?'cnt':''}" data-k="${k}">${lock?'🔒 ':''}${o.t}</button>`}).join('')}<span class="fine">주황 테두리 주제를 고르면 친밀도가 올라요 (시연은 정해 둔 주제만)</span></div>`;
+  <div class="tkTopics">${Object.entries(D.topics).map(([k,o])=>{const lock=o.lv>T.lv,cnt=!lock&&gl&&gl.k.some(([x])=>x===k)&&!T.done[k];return`<button type="button" class="${lock?'lock':cnt?'cnt':''}" data-k="${k}">${lock?'🔒 ':''}${o.t}</button>`}).join('')}${SinrokAI.on('talk',id)?`<form class="aiIn" id="tkIn"><input id="tkText" maxlength="80" placeholder="${esc(g.name)}께 묻고 싶은 말" aria-label="${esc(g.name)}께 물을 말"><button type="submit">묻기</button></form><span class="fine">주황 테두리 주제를 고르면 친밀도가 올라요 · AI 연결 (${SinrokAI.mode()})</span>`:'<span class="fine">주황 테두리 주제를 고르면 친밀도가 올라요 (시연은 정해 둔 주제만)</span>'}</div>`;
  }else{
   const L=T.lv,liked=T.done.likes;
   const rows=[
@@ -726,17 +735,33 @@ function drawTalk(){
  $('#talk').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{T.tab=b.dataset.tab;save();drawTalk()});
  $('#talk').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('#talk').classList.remove('show');$('#book').classList.remove('show');TK=null;pick(b.dataset.go)});
  $('#talk').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>talkTo(b.dataset.k));
+ const fm=$('#tkIn');if(fm)fm.onsubmit=e=>{e.preventDefault();const v=$('#tkText').value.trim();if(v)talkTo(null,v)};
  const lg=$('#tlog');if(lg)lg.scrollTop=lg.scrollHeight;
 }
-function talkTo(k){
- const {id}=TK,T=tkSt(id),D=TALK[id],o=D.topics[k];
- if(o.lv>T.lv){toast(`${o.lv}단계 · ${LVN[o.lv]}이 되면 열려요`);return}
- const r=D.say(k,T.lv,T);
- T.log.push({w:'m',t:o.t.replace(/^\S+\s/,'')});T.log.push({w:'g',t:r.t,n:r.n,go:r.go});
- if(r.s2)T.sec2=1;else if(k==='secret'&&T.lv>=4)T.sec2=0;
+/* AI에 넘길 상황 (위치는 좌표 대신 가까운 장소와 거리만) */
+function aiSpots(){return order().slice(0,3).map(x=>{const t=travel(x);return{id:x.id,name:x.place,god:S.col[x.id]?x.name:null,distance:fmt(dist(x)),how:`${t.mode} 약 ${t.min}분`,bus:EXTRA[x.id].bus?'갈 수 있음':'드묾',open:isOpen(x),gate_demo:EXTRA[x.id].gate}})}
+function aiBase(){const d=new Date();return{time:`${d.getHours()}시 ${d.getMinutes()}분`,weather:'맑음, 바람 조금 (시연용 예시)',walking:false,companion:S.comp?COMP[S.comp].t:null,collected:GODS.filter(x=>S.col[x.id]).map(x=>x.name),spots:aiSpots()}}
+function talkCtx(id,T){const D=TALK[id],gl=D.goal[T.lv];return Object.assign(aiBase(),{level:T.lv,levelName:LVN[T.lv],goal:gl?{desc:gl.d,keys:gl.k.map(([k])=>k).filter(k=>!goalOk(T,id,k))}:null,recent:T.log.slice(-10).map(m=>({who:m.w==='m'?'user':m.w==='g'?'god':'app',text:m.t}))})}
+async function talkTo(k,text){
+ const {id}=TK,T=tkSt(id),D=TALK[id],o=k?D.topics[k]:null;
+ if(o&&o.lv>T.lv){toast(`${o.lv}단계 · ${LVN[o.lv]}이 되면 열려요`);return}
+ // 고정 문구: AI가 꺼져 있거나 답하지 못하면 이것을 씁니다
+ const r=k?D.say(k,T.lv,T):{t:'그 말은 아직 잘 모르겠구나. 아래 주제를 골라 물어보렴.',n:'AI가 답하지 못해 정해 둔 말로 대신했어요.'};
+ T.log.push({w:'m',t:k?o.t.replace(/^\S+\s/,''):text});
+ let a=null,tried=false;
+ if(SinrokAI.on('talk',id)){tried=true;
+  const ctx=talkCtx(id,T);
+  T.log.push({w:'s',t:'…'});drawTalk();
+  a=await SinrokAI.talk(id,{topic:k,topicLabel:o?o.t:null,text:text||null},ctx,()=>{T.log[T.log.length-1].t=`${TK?G(id).name:''}: 음…`;if(TK)drawTalk()});
+  T.log.pop();
+  if(a)a.goal_done.forEach(x=>T.done[x]=1);
+ }
+ if(a)T.log.push({w:'g',t:a.reply,n:a.source||(a.kind==='성격'?'신화를 바탕으로 지은 대사예요.':null),go:a.action?a.action.id:null});
+ else T.log.push({w:'g',t:r.t,n:tried&&k?[r.n,'AI가 답하지 못해 정해 둔 말로 대신했어요.'].filter(Boolean).join(' · '):r.n,go:r.go});
+ if(!a&&r.s2)T.sec2=1;else if(k==='secret'&&T.lv>=4)T.sec2=0;
  if(k==='walk')S.buddy=id;
- T.done[k]=1;if(T.log.length>40)T.log=T.log.slice(-40);save();speak(r.t);
- drawTalk();setTimeout(checkUp,500);
+ if(k)T.done[k]=1;if(T.log.length>40)T.log=T.log.slice(-40);save();speak(a?a.reply:r.t);
+ if(TK){drawTalk();setTimeout(checkUp,500)}
 }
 
 /* ---------- 보호자 ---------- */
@@ -781,8 +806,23 @@ const QS=[
  ['이 이야기는 어디서 나왔어?',()=>SRC]
 ];
 $('#askQs').innerHTML=QS.map((q,i)=>`<button type="button" data-q="${i}">${q[0]}</button>`).join('');
-$('#askQs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=QS[b.dataset.q][1]();$('#askAns').innerHTML=`<b style="color:var(--teal)">${esc(gl().name)}</b> ${esc(a)}`;speak(a)};
-$('#askBtn').onclick=()=>{hush();$('#ask').classList.add('show')};
+function askShow(t,note){$('#askAns').innerHTML=`<b style="color:var(--teal)">${esc(gl().name)}</b> ${esc(t)}${note?`<small style="display:block;color:var(--gray);font-size:12px;margin-top:4px">${esc(note)}</small>`:''}`}
+let askSeq=0;
+async function askAI(q,fixed){
+ // fixed: 지금 쓰던 고정 답. AI가 꺼져 있거나 답하지 못하면 이것을 보여 줍니다
+ const gid=S.g,n=++askSeq;
+ if(!SinrokAI.on('ask',gid)){askShow(fixed);speak(fixed);return}
+ askShow('…');
+ const fam=S.comp==='family';
+ const ctx=Object.assign(aiBase(),{level:Math.min(5,1+GODS.filter(x=>S.col[x.id]).length),target:S.target||null,minutesLeft:fam?Math.max(0,S.limit-S.used):null,yeongdeungSeason:!!S.yd});
+ const a=await SinrokAI.ask(gid,{text:q},ctx,()=>{if(n===askSeq)askShow('음… 잠깐만 기다리렴.')});
+ if(n!==askSeq)return;
+ if(a){askShow(a.reply,[a.caution,a.data_note].filter(Boolean).join(' · ')||null);speak(a.reply);if(a.action)S.target=a.action.id,save()}
+ else{askShow(fixed,'AI가 답하지 못해 정해 둔 말로 대신했어요.');speak(fixed)}
+}
+$('#askQs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QS[b.dataset.q];askAI(q[0],q[1]())};
+$('#askIn').onsubmit=e=>{e.preventDefault();const v=$('#askText').value.trim();if(!v)return;$('#askText').value='';askAI(v,'그건 아직 잘 모르겠구나. 위의 질문 버튼으로 물어봐 주렴.')};
+$('#askBtn').onclick=()=>{hush();const ai=SinrokAI.on('ask',S.g);$('#askIn').hidden=!ai;$('#askNote').textContent=ai?`AI 연결 (${SinrokAI.mode()}) · 질문을 고르거나 직접 적어 보세요.`:'시연에서는 정해진 질문만 할 수 있어요.';$('#ask').classList.add('show')};
 $('#askClose').onclick=()=>$('#ask').classList.remove('show');
 
 /* ---------- 첫 실행 ---------- */
