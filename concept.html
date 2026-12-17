@@ -19,7 +19,7 @@ html,body{height:100%;overflow:hidden;background:#D9CDB4}
 body{font-family:var(--sans);color:var(--ink)}
 /* 1600×900 보드를 화면에 맞춰 줄임 */
 #fit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.board{width:1600px;height:900px;flex:0 0 auto;transform-origin:center;background:var(--hanji) var(--tex);border:1.5px solid var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.22);padding:34px 40px 30px;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
+.board{width:1880px;height:900px;flex:0 0 auto;transform-origin:center;background:var(--hanji) var(--tex);border:1.5px solid var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.22);padding:34px 40px 30px;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
 /* 머리 */
 .head{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:20px}
 .seal{width:92px;height:92px;border-radius:10px;background:var(--seal);color:var(--hanji);font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-4deg);box-shadow:inset 0 0 0 4px var(--seal),inset 0 0 0 6px rgba(243,235,220,.7)}
@@ -34,7 +34,7 @@ body{font-family:var(--sans);color:var(--ink)}
 .kw span{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}
 .kw b{display:inline-block;min-width:96px;text-align:center;font-family:var(--serif);font-size:21px;border:1.5px solid var(--ink);border-radius:999px;padding:3px 16px;background:var(--paper);box-shadow:var(--shadow);color:var(--ink)}
 /* 본문 3열 */
-.body{display:grid;grid-template-columns:360px 1fr 470px;gap:30px;min-height:0}
+.body{display:grid;grid-template-columns:330px 1fr 440px 296px;gap:28px;min-height:0}
 .sec h2{font-family:var(--serif);font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
 .sec h2 i{font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.15em;color:var(--gray);font-weight:700}
 /* 색 */
@@ -107,6 +107,39 @@ body{font-family:var(--sans);color:var(--ink)}
 .dd s{color:var(--seal);text-decoration-thickness:2px}
 .dd em{font-style:normal;font-weight:700;color:var(--forest)}
 .src{position:absolute;right:16px;bottom:10px;font-size:11px;color:var(--gray)}
+/* 4열: 시작 화면 · 옛 서책 */
+.phoneM{width:284px;height:462px;margin:0 auto;border:1.5px solid var(--ink);border-radius:34px;background:var(--ink);padding:9px;box-shadow:var(--shadow)}
+.scr{height:100%;border-radius:26px;background:var(--hanji) var(--tex);display:flex;flex-direction:column;align-items:center;padding:28px 14px 12px;position:relative;overflow:hidden}
+.scr .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:12px;background:var(--ink)}
+.scr .k{font-size:12px;letter-spacing:.2em;color:var(--gray);font-weight:700;margin-top:6px}
+.bookM{position:relative;width:128px;height:180px;margin:26px 0 0;align-self:flex-start;left:69px;perspective:800px;animation:slide 7s ease-in-out infinite}
+@keyframes slide{0%,18%{transform:translateX(0)}34%,82%{transform:translateX(-71px)}96%,100%{transform:translateX(0)}}
+.bookM .base,.bookM .pg,.bookM .cov{position:absolute;inset:0;border-radius:3px 6px 6px 3px}
+.bookM .base{background:#FBF5E8;border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(31,36,33,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center}
+.bookM .base b{font-family:var(--serif);font-size:13px;line-height:1.5}
+.bookM .base .sl{width:36px;height:36px;font-size:13px!important;border-radius:6px;background:var(--seal);color:var(--hanji);font:700 15px/1.05 var(--serif);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-6deg)}
+.bookM .base .slots{display:grid;grid-template-columns:repeat(3,24px);gap:4px}
+.bookM .base .slots i{height:26px;line-height:24px!important;border:1.2px dashed var(--gray);border-radius:4px;font:700 13px/30px var(--serif);color:var(--gray);font-style:normal}
+.bookM .pg{background:#F6EEDC;border:1px solid #BFAE8A;transform-origin:right center;backface-visibility:visible}
+.bookM .pg::after{content:"";position:absolute;inset:16px 14px;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(31,36,33,.13) 13px 14px)}
+.bookM .cov{transform-origin:right center;backface-visibility:hidden;background:
+ repeating-linear-gradient(45deg,rgba(90,60,20,.10) 0 2px,transparent 2px 12px),
+ repeating-linear-gradient(-45deg,rgba(90,60,20,.10) 0 2px,transparent 2px 12px),#C9A45C;
+ border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(31,36,33,.85)}
+.bookM .cov .slip{position:absolute;left:12px;top:12px;width:34px;height:118px;background:#F3EBDC;border:1px solid #8A6A30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.bookM .cov .slip b{writing-mode:vertical-rl;font:700 19px var(--serif);letter-spacing:.12em}
+.bookM .cov .slip small{writing-mode:vertical-rl;font-size:12px;color:var(--ink2);letter-spacing:.1em}
+.bookM .cov .bind{position:absolute;right:9px;top:0;bottom:0;width:2px;background:var(--seal)}
+.bookM .cov .bind i{position:absolute;right:-4px;width:10px;height:3px;background:var(--seal);border-radius:2px}
+.bookM .cov .bind i::before{content:"";position:absolute;left:-1px;top:-2px;width:5px;height:5px;border-radius:50%;background:#5A3E18}
+.bookM .cov,.bookM .pg{animation:flipOpen 7s ease-in-out infinite}
+.bookM .pg.p1{animation-delay:.12s}.bookM .pg.p2{animation-delay:.24s}.bookM .pg.p3{animation-delay:.36s}
+@keyframes flipOpen{0%,18%{transform:rotateY(0)}34%,82%{transform:rotateY(172deg)}96%,100%{transform:rotateY(0)}}
+.scr .startBtn{margin-top:auto;width:100%;min-height:48px;border-radius:14px;background:var(--tang);color:#fff;font:700 15px var(--sans);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(31,36,33,.85);display:flex;align-items:center;justify-content:center}
+.scr .sub2{font-size:12px;color:var(--ink2);margin-top:8px}
+.motion{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--ink2);border:1.5px dashed var(--ink);border-radius:12px;padding:8px 10px;background:var(--paper)}
+.motion b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.bookM,.bookM .cov,.bookM .pg{animation:none}}
 </style>
 </head>
 <body>
@@ -199,6 +232,21 @@ body{font-family:var(--sans);color:var(--ink)}
     </div>
    </div>
   </section>
+  <!-- 4열: 시작 화면 -->
+  <section class="sec">
+   <h2>시작 화면 <i>START</i></h2>
+   <div class="phoneM"><div class="scr"><span class="notch"></span>
+    <span class="k">제주신록 · 神錄</span>
+    <div class="bookM" aria-label="옛 서책이 펼쳐지는 시작 화면">
+     <div class="base"><span class="sl"><span>神</span><span>錄</span></span><b>빈 책 한 권,<br>제주 곳곳의 신으로<br>채우다</b><span class="slots"><i>?</i><i>?</i><i>?</i></span></div>
+     <div class="pg p3"></div><div class="pg p2"></div><div class="pg p1"></div>
+     <div class="cov"><span class="slip"><b>神錄</b><small>제주신록</small></span><span class="bind"><i style="top:12%"></i><i style="top:31%"></i><i style="top:50%"></i><i style="top:69%"></i><i style="top:88%"></i></span></div>
+    </div>
+    <span class="startBtn">📖 책을 펼쳐 시작하기</span>
+    <span class="sub2">신록의 새 주인이 되어 주세요</span>
+   </div></div>
+   <div class="motion"><b>휘리릭 넘김</b> · 오른쪽을 실로 맨 옛 서책이 열리며 책장이 빠르게 넘어가요. 신록 책의 장을 넘길 때도 같은 움직임 (앱 완성 때 넣음)</div>
+  </section>
  </main>
 
  <footer class="foot">
@@ -214,7 +262,7 @@ body{font-family:var(--sans);color:var(--ink)}
  <div class="src">docs/콘셉트.md 기준 · 캐릭터 그림은 Gemini로 만든 AI 생성 이미지(이전 그림체, 다시 그리는 중)</div>
 </div></div>
 <script>
-function fit(){const b=document.getElementById('board');const s=Math.min(innerWidth/1640,innerHeight/940);b.style.transform=`scale(${s})`}
+function fit(){const b=document.getElementById('board');const s=Math.min(innerWidth/1920,innerHeight/940);b.style.transform=`scale(${s})`}
 addEventListener('resize',fit);fit();
 </script>
 </body>
