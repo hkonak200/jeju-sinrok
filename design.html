@@ -140,6 +140,7 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
 .foot{color:#9FA39D;font-size:13px;line-height:1.7;margin-top:10px}
 .foot a{color:#FFC48A}
 </style>
+<link rel="stylesheet" href="night-updates/characters-v2/sinrok-motion.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -254,7 +255,7 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
    <div class="frame"><div class="scr">
     <div class="stat"><span>2:11</span><span>●●● 5G</span></div>
     <div class="top"><span class="pill g">← 지도</span><span class="pill">📖 신록 2/5</span></div>
-    <div class="meet-pic"><div class="rig" id="rig"><img id="rigImg" src="제주신록 시연 앱 2차/img/baekjutto.webp" alt="백주또"><i class="lid l"></i><i class="lid r"></i><i class="mouth" id="mouth"></i></div><div class="fx" id="fx"></div><span class="ai">AI 생성 그림</span></div>
+    <div class="meet-pic"><div class="srm-host" data-sinrok-motion="baekjutto" data-alt="백주또"></div><span class="ai">AI 생성 그림</span></div>
     <p class="place">구좌읍 송당리 · 송당 본향당 출입문 밖</p>
     <p class="gname">백주또<small>오름의 장 · 마을 당신들의 어머니</small></p>
     <div class="say"><span id="sayT"></span><button type="button" class="read" id="readBtn">🔊 읽어 주기</button><span class="src">📖 송당본풀이 요약 · 현용준 『제주도 무속자료사전』(1980) 바탕, 원서 대조 전</span></div>
@@ -305,38 +306,29 @@ ul.do li.no::before{content:'✕ ';color:var(--seal)}
 </section>
 <p class="foot">캐릭터 그림은 Google Gemini로 만든 AI 생성 그림입니다. 신의 말과 출처 표기는 시안용 예시이며, 본풀이 원서 대조는 아직 하지 않았습니다. · <a href="midterm.html">중간평가 발표자료</a> · <a href="제주신록 시연 앱 2차/">시연 앱 2차</a></p>
 </div>
+<script src="night-updates/characters-v2/sinrok-motion.js"></script>
 <script>
+/* v2 수묵담채 캐릭터 모션 모듈(night-updates/characters-v2)로 교체 — 이전 리그 스크립트는 git 기록(1d543cf)에 있음 */
 (()=>{
-const rig=document.getElementById('rig'),img=document.getElementById('rigImg'),mouth=document.getElementById('mouth'),
- fx=document.getElementById('fx'),sayT=document.getElementById('sayT'),seal=document.getElementById('seal'),toast=document.getElementById('toast'),btn=document.getElementById('readBtn');
-const LINE='"자손 신들 보내 주어 고맙구나. 이제 너희 여행길도 함께 살펴 주마."';
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// 피부색: 눈 위쪽 이마에서 뽑아 눈꺼풀 색으로
-function skin(){try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);
- const a=x.getImageData(369,424,1,1).data,b=x.getImageData(497,424,1,1).data;rig.style.setProperty('--skin',`rgb(${(a[0]+b[0])>>1},${(a[1]+b[1])>>1},${(a[2]+b[2])>>1})`)}catch(e){}}
-img.complete?skin():img.addEventListener('load',skin);
-// 눈 깜빡임: 2.5~5초마다, 가끔 두 번
-function blink(){rig.classList.add('blink');setTimeout(()=>rig.classList.remove('blink'),130);
- if(Math.random()<.25)setTimeout(()=>{rig.classList.add('blink');setTimeout(()=>rig.classList.remove('blink'),120)},300);
- setTimeout(blink,2500+Math.random()*2500)}
-// 입: 말하는 동안 크기를 바꿔 벙긋벙긋
-let talkT=null;function talk(on){clearInterval(talkT);if(!on){mouth.style.transform='scaleY(0)';return}
- talkT=setInterval(()=>{mouth.style.transform=`scaleY(${(.25+Math.random()*.75).toFixed(2)})`},95)}
-// 금빛(자손 신) · 풀잎
-if(!still){for(let i=0;i<9;i++){const p=document.createElement('span');p.className='p';p.style.cssText=`--x:${8+Math.random()*84}%;--d:${5+Math.random()*4}s;--dl:${-Math.random()*8}s;--dx:${(Math.random()*40-20)|0}px`;fx.appendChild(p)}
- for(let i=0;i<4;i++){const l=document.createElement('span');l.className='leaf';l.style.cssText=`--y:${55+Math.random()*35}%;--d:${7+Math.random()*4}s;--dl:${-Math.random()*10}s`;fx.appendChild(l)}}
-// 한 장면: 글자가 나오며 말함 → 인장 → 잠시 뒤 처음부터
-let run=0;
-function scene(speak){const id=++run;seal.classList.remove('go');toast.classList.remove('on');sayT.textContent='';
- let i=0;talk(true);
- if(speak&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(LINE.replace(/"/g,''));u.lang='ko-KR';u.rate=.9;
-  u.onend=()=>{if(id===run){talk(false);sayT.textContent=LINE;done(id)}};speechSynthesis.speak(u);
-  const tt=setInterval(()=>{if(id!==run)return clearInterval(tt);sayT.textContent=LINE.slice(0,++i);if(i>=LINE.length)clearInterval(tt)},115);return}
- const t=setInterval(()=>{if(id!==run)return clearInterval(t);sayT.textContent=LINE.slice(0,++i);if(LINE[i-1]===' '&&Math.random()<.3){}
-  if(i>=LINE.length){clearInterval(t);talk(false);done(id)}},85)}
-function done(id){setTimeout(()=>{if(id!==run)return;seal.classList.add('go');setTimeout(()=>toast.classList.add('on'),450);setTimeout(()=>{if(id===run)scene(false)},9000)},600)}
-btn.onclick=()=>scene(true);
-if(still){sayT.textContent=LINE;seal.classList.add('go');toast.classList.add('on')}else{blink();setTimeout(()=>scene(false),800)}
+  const c = SinrokMotion.autoMount(document).find(x=>x.god==='baekjutto');
+  const sayT=document.getElementById('sayT'), seal=document.getElementById('seal'), toast=document.getElementById('toast'), btn=document.getElementById('readBtn');
+  const LINE='"자손 신들 보내 주어 고맙구나. 이제 너희 여행길도 함께 살펴 주마."';
+  let run=0;
+  function done(id){setTimeout(()=>{if(id!==run)return;seal.classList.add('go');if(c)c.happy(3600);setTimeout(()=>toast.classList.add('on'),450);setTimeout(()=>{if(id===run)scene(false)},9000)},600)}
+  function scene(voice){
+    const id=++run; seal.classList.remove('go'); toast.classList.remove('on'); sayT.textContent='';
+    if(c)c.speak();
+    let i=0;
+    if(voice&&'speechSynthesis' in window){
+      speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(LINE.replace(/"/g,'')); u.lang='ko-KR'; u.rate=.9;
+      u.onend=()=>{if(id===run){if(c)c.stopTalking();sayT.textContent=LINE;done(id)}}; speechSynthesis.speak(u);
+      const tt=setInterval(()=>{if(id!==run)return clearInterval(tt);sayT.textContent=LINE.slice(0,++i);if(i>=LINE.length)clearInterval(tt)},115); return;
+    }
+    const t=setInterval(()=>{if(id!==run)return clearInterval(t);sayT.textContent=LINE.slice(0,++i);
+      if(i>=LINE.length){clearInterval(t);if(c)c.stopTalking();done(id)}},85);
+  }
+  btn.onclick=()=>scene(true);
+  if(c&&c.still){sayT.textContent=LINE;seal.classList.add('go');toast.classList.add('on')}else{setTimeout(()=>scene(false),800)}
 })();
 </script>
 </body>

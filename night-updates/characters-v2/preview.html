@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주신록 (神錄) · 캐릭터 v2 — 수묵담채 9신 & 모션 패키지 미리보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sinrok-motion.css">
+<style>
+  :root{
+    --ink:#1F2421; --ink2:#49504A; --hanji:#F5EFE6; --hanji2:#EAE0CE; --paper:#FBF7EF;
+    --seal:#B8322A; --teal:#1F6F78; --tang:#E0761C; --line:#D8CDB8; --gray:#7A7466;
+    --serif:'Gowun Batang','Noto Serif CJK KR',serif; --sans:'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); line-height:1.62;
+    background:#1B2220;
+    background-image:radial-gradient(circle at 18% 0%, rgba(255,196,138,.10), transparent 52%),
+                     radial-gradient(circle at 88% 12%, rgba(31,111,120,.18), transparent 50%);
+    min-height:100vh;
+  }
+  .wrap{max-width:1440px;margin:0 auto;padding:44px 28px 90px}
+  header.top{color:#fff;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+  header.top .k{color:#FFC48A;font-weight:700;font-size:13.5px;letter-spacing:.06em}
+  header.top h1{font-family:var(--serif);font-size:41px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em}
+  header.top p{color:#CFCBC2;font-size:15px;max-width:840px}
+  header.top b{color:#fff}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#EDE9DF;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .badge b{color:#FFC48A}
+
+  /* ── 한지 패널 ── */
+  .panel{
+    background:var(--hanji);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    border-radius:22px; padding:30px 30px 34px; margin-bottom:28px;
+    box-shadow:0 20px 48px rgba(0,0,0,.28);
+  }
+  .panel > .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px}
+  .panel > .ph .no{font-family:var(--serif);color:var(--seal);font-weight:700;font-size:15px;letter-spacing:.08em}
+  .panel > h2{font-family:var(--serif);font-size:29px;line-height:1.25}
+  .panel > .sub{color:var(--gray);font-size:14.5px;margin:4px 0 22px;max-width:1000px}
+  .panel > .sub b{color:var(--ink)}
+
+  /* ── 1. 9신 카드 ── */
+  .grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .godcard{
+    position:relative;display:flex;flex-direction:column;background:var(--paper);
+    border:1.5px solid #D9CDB6;border-radius:18px;overflow:hidden;
+    box-shadow:0 2px 0 rgba(31,36,33,.08);
+  }
+  .godcard .stage{
+    position:relative;height:352px;
+    background:radial-gradient(ellipse at 50% 68%, #FBE6D1 0%, #F7F2E8 62%, #F2ECDF 100%);
+    border-bottom:1.5px solid #E0D4BE;
+  }
+  .godcard .stage .srm-host{position:absolute;left:50%;top:6px;bottom:0;width:auto;height:calc(100% - 12px);aspect-ratio:3/4;transform:translateX(-50%)}
+  .godcard .stage .num{
+    position:absolute;left:14px;top:12px;font-family:var(--serif);font-weight:700;font-size:14px;
+    color:var(--seal);border:1.5px solid var(--seal);border-radius:6px;padding:0 6px;background:rgba(251,247,239,.7);z-index:4;
+  }
+  .godcard .stage .expr{
+    position:absolute;right:12px;top:12px;font-size:11.5px;font-weight:700;color:#fff;background:var(--seal);
+    border-radius:999px;padding:3px 9px;z-index:4;letter-spacing:.01em;
+  }
+  .godcard .stage .expr.plain{background:#8A8578}
+  .godcard .meta{padding:14px 18px 16px}
+  .godcard .titlerow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .godcard h3{font-family:var(--serif);font-size:23px;line-height:1.2}
+  .godcard .role{font-size:12.5px;color:var(--teal);font-weight:700}
+  .godcard .epithet{font-family:var(--serif);font-size:14.5px;color:var(--ink2);margin:4px 0 9px}
+  .godcard .tags{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+  .godcard .tags li{font-size:11.5px;font-weight:700;color:#574F42;background:#EFE6D4;border:1px solid #E0D3BB;border-radius:6px;padding:2px 7px}
+  .godcard .basis{font-size:12px;line-height:1.55;color:var(--gray);border-top:1px dashed #D8CCB6;padding-top:8px}
+  .godcard .basis b{color:#5A5142}
+
+  /* ── 2. 모션 · 표정 ── */
+  .mrow{margin-top:20px;background:var(--paper);border:1.5px solid #D9CDB6;border-radius:18px;padding:20px 22px 22px}
+  .mrow + .mrow{margin-top:18px}
+  .mrow .mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:14px}
+  .mrow .mhead h3{font-family:var(--serif);font-size:25px}
+  .mrow .mhead .t{font-size:13px;color:var(--gray)}
+  .mrow .mhead .t b{color:var(--teal)}
+  .mgrid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  .fstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .fcell{position:relative;border-radius:12px;border:1.5px solid #E0D4BE;background:radial-gradient(ellipse at 50% 68%, #FBE6D1 0%, #F7F2E8 62%, #F2ECDF 100%);overflow:hidden}
+  .fcell img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;object-position:50% 100%}
+  .fcell .lb{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:11.5px;font-weight:700;background:rgba(31,36,33,.78);color:#fff;padding:3px 2px;letter-spacing:.01em}
+  .fcell .lb i{font-style:normal;color:#FFC48A;font-family:var(--serif)}
+  .fnote{grid-column:1/-1;font-size:12px;color:var(--gray);margin-top:2px}
+
+  .liverow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .livecell{position:relative;border-radius:12px;border:1.5px solid #D9CDB6;background:linear-gradient(180deg,#FCF8F0,#F3ECDD);overflow:hidden}
+  .livecell .srm-host{width:100%}
+  .livecell .cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:11.5px;font-weight:700;color:#fff;background:rgba(31,36,33,.78);padding:3px 2px}
+  .livecell .cap i{font-style:normal;color:#FFC48A;font-family:var(--serif)}
+
+  .demo{margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#F6F0E3;border:1px dashed #CDBFA4;border-radius:14px;padding:12px 16px}
+  .demo .dst{position:relative;width:150px;aspect-ratio:3/4;flex:none}
+  .demo .dctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:240px}
+  .btn{appearance:none;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 13px/1 var(--sans);border-radius:999px;padding:9px 15px;cursor:pointer;transition:transform .1s,background .15s}
+  .btn:hover{background:#fff7e9}.btn:active{transform:translateY(1px)}
+  .btn.o{background:var(--tang);border-color:var(--tang);color:#fff}
+  .btn.s{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.r{background:var(--seal);border-color:var(--seal);color:#fff}
+  .demo .say{font-family:var(--serif);font-size:15px;color:var(--ink);flex-basis:100%;min-height:26px}
+  .demo .say b{color:var(--seal)}
+
+  /* ── 3. 투명 배경 검증 ── */
+  .tgrid{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+  .tgrid .th{font-size:12px;font-weight:700;color:var(--gray);display:flex;align-items:center;justify-content:center;text-align:center}
+  .tgrid .nm{display:flex;flex-direction:column;justify-content:center;font-family:var(--serif);font-weight:700;font-size:15px;padding-left:6px}
+  .tgrid .nm small{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--gray)}
+  .tcell{border-radius:10px;overflow:hidden;height:112px;display:flex;align-items:flex-end;justify-content:center;border:1px solid rgba(31,36,33,.14)}
+  .tcell .srm-host{height:100%;width:auto;aspect-ratio:3/4}
+  .bg-hanji{background:#F5EFE6}
+  .bg-white{background:#ffffff}
+  .bg-ink{background:#1F2421}
+  .bg-sunset{background:linear-gradient(160deg,#2C7F86,#1D4E56 55%,#E08A3C 130%)}
+
+  /* ── 4. 붙이는 법 ── */
+  .howto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .howto pre{background:#1F2421;color:#EDE7DA;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.65;overflow:auto;font-family:'Noto Sans Mono CJK KR',ui-monospace,monospace}
+  .howto pre b{color:#FFC48A;font-weight:700}
+  .howto h4{font-family:var(--serif);font-size:17px;margin:0 0 8px}
+  .howto p{font-size:13px;color:var(--ink2);margin-bottom:8px}
+  .files{font-size:13px;line-height:1.9;list-style:none}
+  .files code{background:#EFE6D4;border-radius:5px;padding:1px 6px;font-size:12.5px;margin-right:6px;font-weight:700}
+  footer.foot{color:#8C938C;font-size:12px;text-align:center;margin-top:26px;line-height:1.8}
+
+  @media (max-width:1100px){
+    .grid9{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mgrid,.howto{grid-template-columns:1fr}
+    .tgrid{grid-template-columns:110px repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="k">제주대 부트캠프 · 「제주 신록 (神錄)」 · 2026-12-18 캐릭터 v2 패키지</div>
+      <h1>9신 수묵담채 일러스트 &amp; 살아 움직이는 표정 모션</h1>
+      <p><b>백주또 · 삼승할망</b>의 확정 화풍(모던 동양풍 웹툰 선화 + 한지 수묵담채)을 기준으로, 나머지 7신을 원전·관계성에 맞춰 새로 그렸습니다. 모든 그림은 <b>투명 배경 PNG(RGBA)</b>이고, <b>표정 프레임 4종</b>(기본·눈 감음·말하기·기쁨)을 겹쳐 <b>숨쉬기 · 부유 · 깜빡임 · 입 벙긋 · 기쁨 · 파티클</b>이 움직입니다.</p>
+    </div>
+    <div class="badges">
+      <span class="badge"><b>9</b>신 일러스트</span>
+      <span class="badge">투명 PNG <b>15장</b></span>
+      <span class="badge">표정 프레임 <b>백주또·삼승할망</b></span>
+      <span class="badge">모션 <b>sinrok-motion.js</b></span>
+      <span class="badge">AI 생성 그림</span>
+    </div>
+  </header>
+
+  <!-- ═══════════ 1. 9신 전체 ═══════════ -->
+  <section class="panel" id="all9">
+    <div class="ph"><span class="no">Ⅰ</span><h2>9신 전체 — 수묵담채 일러스트</h2></div>
+    <p class="sub">이름을 가려도 누가 누군지 알아볼 수 있게 <b>나이 · 체형 · 얼굴형 · 눈매 · 복식 · 색감 · 소품</b>을 모두 다르게 잡았습니다. 카드 위에서 캐릭터는 실제로 숨 쉬고 떠다니며, <b>백주또·삼승할망</b>은 자동으로 눈을 깜빡입니다. (그림은 모두 AI 생성)</p>
+
+    <div class="grid9">
+
+      <article class="godcard" data-god="baekjutto">
+        <div class="stage">
+          <span class="num">01</span><span class="expr">표정 4종 · blink/talk/happy</span>
+          <div class="srm-host" data-sinrok-motion="baekjutto"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>백주또</h3><span class="role">수호신 · 오름</span></div>
+          <p class="epithet">제주 마을 당신들의 큰 어머니</p>
+          <ul class="tags"><li>40대 후반</li><li>달걀형 · 곧고 짙은 눈썹</li><li>쪽빛 저고리 · 풀색 고리 · 감귤 띠</li><li>붉은 실 타래 · 금빛 자손 아이들</li></ul>
+          <p class="basis"><b>원전:</b> 송당 본향당. 강남천자국에서 스스로 제주로 건너와 소천국과 짝이 되고, 남의 소를 먹은 일로 살림을 나눔. 아들 열여덟·딸 스물여덟의 자손이 마을 당신이 됨.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="samseung">
+        <div class="stage">
+          <span class="num">02</span><span class="expr">표정 4종 · blink/talk/happy</span>
+          <div class="srm-host" data-sinrok-motion="samseung"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>삼승할망</h3><span class="role">수호신 · 서천꽃밭</span></div>
+          <p class="epithet">아기와 아이를 돌보는 생명의 신</p>
+          <ul class="tags"><li>40대 중년 · 우아한 기품</li><li>은갈색 쪽머리 · 옥잠</li><li>상아빛 저고리 · 벚꽃빛 치마</li><li>서천꽃밭 꽃가지 · 꽃잎</li></ul>
+          <p class="basis"><b>원전:</b> 삼승할망본풀이. 서천꽃밭을 만들어 생불꽃으로 집집마다 아기를 점지. 저승할망과 겨룬 뒤에도 인정을 걸어 함께 대접받게 함.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="jacheongbi">
+        <div class="stage">
+          <span class="num">03</span><span class="expr plain">기본 프레임 + 모션</span>
+          <div class="srm-host" data-sinrok-motion="jacheongbi"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>자청비</h3><span class="role">수호신 · 농경</span></div>
+          <p class="epithet">오곡 씨앗을 가져온 당찬 농사의 여신</p>
+          <ul class="tags"><li>10대 후반~20대 초반</li><li>갸름한 얼굴 · 반짝이는 눈 · 한쪽 입꼬리</li><li>높이 묶은 머리 · 붉은 댕기</li><li>개량 한복 · 오곡 씨앗 주머니 · 벼 이삭</li></ul>
+          <p class="basis"><b>원전:</b> 세경본풀이. 남장하고 서천꽃밭에 가 부엉새를 잡아 준 공으로 환생꽃을 얻고, 오곡·메밀 씨앗을 가져와 농경신이 됨.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="seolmundae">
+        <div class="stage">
+          <span class="num">04</span><span class="expr plain">기본 프레임 + 모션</span>
+          <div class="srm-host" data-sinrok-motion="seolmundae"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>설문대할망</h3><span class="role">한라산 · 대지</span></div>
+          <p class="epithet">치마폭에 흙을 날라 섬을 만든 대지 여신</p>
+          <ul class="tags"><li>30~40대 장대한 기세 · 단단한 체격</li><li>넓적한 얼굴 · 굵은 눈썹 · 호탕한 큰 웃음</li><li>붉은 흙빛·현무암빛 치마폭에 흙과 오름</li><li>흐트러진 머리 · 맨발</li></ul>
+          <p class="basis"><b>원전:</b> 설문대할망 설화. 치마폭 흙으로 제주·한라산을 쌓고, 새어 나온 흙이 360여 오름이 됨. 뻔한 백발 노파 대신 호방한 대지의 기운으로 그렸습니다.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="yeongdeung">
+        <div class="stage">
+          <span class="num">05</span><span class="expr plain">기본 프레임 + 모션</span>
+          <div class="srm-host" data-sinrok-motion="yeongdeung"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>영등할망</h3><span class="role">바다 · 바람</span></div>
+          <p class="epithet">음력 2월 해풍을 타고 오는 바람·바다의 여신</p>
+          <ul class="tags"><li>날렵하고 신비로운 기운</li><li>가늘게 먼 곳을 보는 눈 · 처진 눈썹 · 옅은 미소</li><li>바람에 날리는 청록·은백색 비단</li><li>해초 · 소라 · 전복 씨앗</li></ul>
+          <p class="basis"><b>원전:</b> 영등본풀이·칠머리당 영등굿. 음력 2/1~2/15 바닷가를 돌며 미역·전복·소라 씨를 뿌림. 딸과 오면 바람, 며느리와 오면 비.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="yowang">
+        <div class="stage">
+          <span class="num">06</span><span class="expr plain">기본 프레임 + 모션</span>
+          <div class="srm-host" data-sinrok-motion="yowang"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>요왕</h3><span class="role">바다 · 용왕</span></div>
+          <p class="epithet">동해 바닷속 궁궐의 임금 — 백주또 막내아들 장인 · 저승할망 아버지</p>
+          <ul class="tags"><li>50대 위엄 · 근엄 · 각진 얼굴</li><li>긴 짙은 수염 · 굳게 다문 입</li><li>청록·남색 용포 · 은빛 물결 관</li><li>산호 지팡이 · 여의주 · 파도</li></ul>
+          <p class="basis"><b>원전:</b> 바다의 임금(요왕맞이). 궤네깃또의 장인이자 구삼승(저승할망)의 친정 아버지. 해녀·어부가 무사함과 풍요를 빔.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="gwenegeotto">
+        <div class="stage">
+          <span class="num">07</span><span class="expr plain">기본 프레임 + 모션</span>
+          <div class="srm-host" data-sinrok-motion="gwenegeotto"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>궤네깃또</h3><span class="role">바다 · 김녕</span></div>
+          <p class="epithet">무쇠 상자를 타고 온 김녕의 청년 장수 — 백주또의 여섯째 아들</p>
+          <ul class="tags"><li>20대 청년 장수 · 넓은 어깨</li><li>어머니를 닮은 곧은 눈매 · 호탕한 웃음</li><li>남색 무복 · 철빛 어깨갑옷 · 상투</li><li>무쇠 상자 · 장수의 창</li></ul>
+          <p class="basis"><b>원전:</b> 궤눼깃당본풀이. 세 살에 무쇠 상자로 동해 용왕국에 흘러가 사위가 되고, 돌아와 김녕에 좌정. 가난한 백성을 위해 돼지 제사(돗제)를 허락.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="sibil">
+        <div class="stage">
+          <span class="num">08</span><span class="expr plain">기본 프레임 + 모션</span>
+          <div class="srm-host" data-sinrok-motion="sibil"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>백조 십일도령</h3><span class="role">숲길 · 와흘</span></div>
+          <p class="epithet">와흘 마을을 지키는 고요하고 수줍은 젊은 신 — 백주또의 열한째 아들</p>
+          <ul class="tags"><li>20대 청년 선비 · 단정한 인상</li><li>내리깐 눈 · 둥근 눈썹 · 작은 입</li><li>흰 두루마기 · 하늘빛 고리</li><li>곁의 하얀 새 · 팽나무 잎</li></ul>
+          <p class="basis"><b>원전:</b> 와흘본향당. 송당 금백주·소로소천국의 열한째 아들. 하늘옥황에서 공부하고 내려와, 고기 금기를 깬 아내를 바람 아래로 내려앉게 한 뒤 동당이좌형이 됨.</p>
+        </div>
+      </article>
+
+      <article class="godcard" data-god="chilseong">
+        <div class="stage">
+          <span class="num">09</span><span class="expr plain">기본 프레임 + 모션</span>
+          <div class="srm-host" data-sinrok-motion="chilseong"></div>
+        </div>
+        <div class="meta">
+          <div class="titlerow"><h3>칠성신</h3><span class="role">바다·마을 · 곳간</span></div>
+          <p class="epithet">곡식 곳간과 집안을 지키는 신비롭고 나긋한 뱀신(안칠성·밧칠성)</p>
+          <ul class="tags"><li>30대 나긋한 여신 · 갸름한 달걀형</li><li>가늘고 고요한 눈 · 옅은 미소</li><li>짙은 자색·청록 복식 · 금빛 별 문양</li><li>곡식 주저리 · 곁의 작은 흰 뱀</li></ul>
+          <p class="basis"><b>원전:</b> 칠성본풀이. 돌함을 타고 함덕 바닷가에 닿은 뱀 모녀. 어머니는 고팡의 안칠성, 막내딸은 울담 밑 주저리의 밧칠성. 구삼싱 냄에서 구삼승의 부탁을 거절.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 2. 백주또 · 삼승할망 모션 ═══════════ -->
+  <section class="panel" id="motion">
+    <div class="ph"><span class="no">Ⅱ</span><h2>백주또 · 삼승할망 — 표정 4종과 상태 전환</h2></div>
+    <p class="sub">기존 <code>images --edit</code>으로 같은 얼굴 그대로 <b>눈 감음(blink)</b> · <b>입 벌림(talk)</b> · <b>기쁨(happy)</b>을 만들었습니다. 네 프레임은 864×1152 캔버스에서 <b>픽셀 정합(평균 이동 0.02px)</b>이라, 겹쳐 바꿔 끼워도 얼굴이 흔들리지 않습니다. 아래 <b>실제 움직이는 판</b>은 클릭해서 상태를 바꿔 볼 수 있습니다.</p>
+
+    <!-- 백주또 -->
+    <div class="mrow" data-mrow="baekjutto">
+      <div class="mhead">
+        <h3>백주또</h3>
+        <span class="t">파티클 <b>붉은 실 곡선 + 금빛 자손 불티</b> · 호흡 4.6s · 부유 7.5s · 자동 깜빡임 2.6~5.6s</span>
+      </div>
+      <div class="mgrid">
+        <div>
+          <div class="fstrip">
+            <div class="fcell"><img src="frames/baekjutto.png" alt="백주또 기본"><span class="lb"><i>기본</i> base</span></div>
+            <div class="fcell"><img src="frames/baekjutto_blink.png" alt="백주또 눈 감음"><span class="lb"><i>눈 감음</i> blink</span></div>
+            <div class="fcell"><img src="frames/baekjutto_talk.png" alt="백주또 말하기"><span class="lb"><i>말하기</i> talk</span></div>
+            <div class="fcell"><img src="frames/baekjutto_happy.png" alt="백주또 기쁨"><span class="lb"><i>기쁨</i> happy</span></div>
+            <p class="fnote">happy 프레임에서는 붉은 실 끝에 금빛 자손 아이들이 더 밝게 빛납니다.</p>
+          </div>
+        </div>
+        <div>
+          <div class="liverow">
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="baekjutto" data-autoblink="0" data-state="base"></div><span class="cap">기본 · 호흡</span></div>
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="baekjutto" data-autoblink="0" data-state="blink"></div><span class="cap">눈 감음</span></div>
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="baekjutto" data-autoblink="0" data-state="talk"></div><span class="cap">말하기 · 입 벙긋</span></div>
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="baekjutto" data-autoblink="0" data-state="happy"></div><span class="cap">기쁨 · 눈웃음</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="dst"><div class="srm-host" data-sinrok-motion="baekjutto" id="demo-baekjutto"></div></div>
+        <div class="dctl">
+          <button type="button" class="btn" data-demo="baekjutto" data-act="blink">눈 깜빡</button>
+          <button type="button" class="btn s" data-demo="baekjutto" data-act="talk">말하기</button>
+          <button type="button" class="btn r" data-demo="baekjutto" data-act="happy">기쁨</button>
+          <button type="button" class="btn o" data-demo="baekjutto" data-act="auto">자동 데모</button>
+          <p class="say" id="say-baekjutto">"자네가 신록의 새 주인인가. 나는 송당의 백주또일세."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 삼승할망 -->
+    <div class="mrow" data-mrow="samseung">
+      <div class="mhead">
+        <h3>삼승할망</h3>
+        <span class="t">파티클 <b>흩날리는 꽃잎 + 금빛 꽃가루</b> · 자동 깜빡임 2.6~5.6s</span>
+      </div>
+      <div class="mgrid">
+        <div>
+          <div class="fstrip">
+            <div class="fcell"><img src="frames/samseung.png" alt="삼승할망 기본"><span class="lb"><i>기본</i> base</span></div>
+            <div class="fcell"><img src="frames/samseung_blink.png" alt="삼승할망 눈 감음"><span class="lb"><i>눈 감음</i> blink</span></div>
+            <div class="fcell"><img src="frames/samseung_talk.png" alt="삼승할망 말하기"><span class="lb"><i>말하기</i> talk</span></div>
+            <div class="fcell"><img src="frames/samseung_happy.png" alt="삼승할망 기쁨"><span class="lb"><i>기쁨</i> happy</span></div>
+            <p class="fnote">happy 프레임에서는 꽃가지의 꽃잎이 더 환하게 피어납니다.</p>
+          </div>
+        </div>
+        <div>
+          <div class="liverow">
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="samseung" data-autoblink="0" data-state="base"></div><span class="cap">기본 · 호흡</span></div>
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="samseung" data-autoblink="0" data-state="blink"></div><span class="cap">눈 감음</span></div>
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="samseung" data-autoblink="0" data-state="talk"></div><span class="cap">말하기 · 입 벙긋</span></div>
+            <div class="livecell"><div class="srm-host" data-sinrok-motion="samseung" data-autoblink="0" data-state="happy"></div><span class="cap">기쁨 · 눈웃음</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="dst"><div class="srm-host" data-sinrok-motion="samseung" id="demo-samseung"></div></div>
+        <div class="dctl">
+          <button type="button" class="btn" data-demo="samseung" data-act="blink">눈 깜빡</button>
+          <button type="button" class="btn s" data-demo="samseung" data-act="talk">말하기</button>
+          <button type="button" class="btn r" data-demo="samseung" data-act="happy">기쁨</button>
+          <button type="button" class="btn o" data-demo="samseung" data-act="auto">자동 데모</button>
+          <p class="say" id="say-samseung">"어서 오렴. 서천꽃밭에서 네 몫의 꽃을 한 송이 피워 두었단다."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3. 투명 배경 검증 ═══════════ -->
+  <section class="panel" id="transparency">
+    <div class="ph"><span class="no">Ⅲ</span><h2>투명 배경 검증 — 네 가지 바탕 위에서</h2></div>
+    <p class="sub">한지(#F5EFE6) 바탕을 지우고 <b>RGBA 투명 PNG</b>로 바꾼 뒤, 밝은 바탕 · 흰 바탕 · 짙은 먹 바탕 · 바다빛 그러데이션 위에 올려 <b>베이지 테두리(프린지)나 종이 얼룩이 남지 않는지</b> 확인한 판입니다.</p>
+    <div class="tgrid" id="tgrid">
+      <div class="th">바탕 →</div>
+      <div class="th">한지 <span style="color:#B8AC94">#F5EFE6</span></div>
+      <div class="th">흰 바탕 <span style="color:#B8AC94">#FFFFFF</span></div>
+      <div class="th">짙은 먹 <span style="color:#B8AC94">#1F2421</span></div>
+      <div class="th">바다빛 그러데이션</div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 4. 붙이는 법 ═══════════ -->
+  <section class="panel" id="howto">
+    <div class="ph"><span class="no">Ⅳ</span><h2>파일과 붙이는 법</h2></div>
+    <div class="howto">
+      <div>
+        <h4>폴더에 든 것</h4>
+        <ul class="files">
+          <li><code>frames/*.png</code> 9신 기본 + 백주또·삼승할망 표정 3종씩 — 총 15장 (864×1152, RGBA)</li>
+          <li><code>sinrok-motion.css</code> 호흡 · 부유 · 프레임 전환 · 아우라 · 파티클 · 붉은 실</li>
+          <li><code>sinrok-motion.js</code> 마운트 · blink · speak · happy · 파티클 생성 (클래식 스크립트)</li>
+          <li><code>sinrok-motion.mjs</code> ES 모듈로 쓸 때의 얇은 껍데기</li>
+          <li><code>preview.html</code> 이 미리보기 (서버 없이 바로 열림)</li>
+          <li><code>CLAUDE_APPLY_PROMPT.md</code> 시연 앱 3차 · design.html에 붙이는 프롬프트</li>
+        </ul>
+      </div>
+      <div>
+        <h4>가장 짧은 사용법</h4>
+<pre>&lt;link rel="stylesheet" href="sinrok-motion.css"&gt;
+&lt;script src="sinrok-motion.js"&gt;&lt;/script&gt;
+
+&lt;div class="srm-host" data-sinrok-motion="<b>baekjutto</b>"&gt;&lt;/div&gt;
+&lt;script&gt;SinrokMotion.autoMount();&lt;/script&gt;
+
+<b>// 직접 제어</b>
+const c = SinrokMotion.mount(host, {god:'samseung'});
+c.blink();
+c.speak('어서 오렴.');   // 글자 수만큼 입 벙긋
+c.happy(3200);           // 3.2초 기쁨 표정
+c.setParticles(false);   // 파티클 끄기</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    「제주 신록 (神錄)」 캐릭터 v2 · 2026-12-18 제작 · 모든 캐릭터 그림은 AI 생성 이미지를 바탕으로 한지 배경을 제거한 것 · 신화 내용은 원서 대조 전 초안을 근거로 함
+  </footer>
+</div>
+
+<script src="sinrok-motion.js"></script>
+<script>
+(function(){
+  'use strict';
+  // ── 1) 모든 [data-sinrok-motion] 마운트 ──
+  var ctlList = SinrokMotion.autoMount(document);
+
+  // ── 2) 상태 고정판(기본/눈감음/말하기/기쁨)을 결정론적으로 세팅 ──
+  document.querySelectorAll('.livecell .srm-host[data-state]').forEach(function(host){
+    var c = SinrokMotion.get(host);
+    if (!c) return;
+    var st = host.getAttribute('data-state');
+    if (st === 'blink') { c.el.classList.add('is-blink'); }
+    if (st === 'talk')  { c.el.classList.add('is-talking','is-mouth-open'); }
+    if (st === 'happy') { c.happy(0); }
+  });
+
+  // ── 3) 투명 배경 검증 격자 (움직임 없이 정지) ──
+  var gods = ['baekjutto','samseung','jacheongbi','seolmundae','yeongdeung','yowang','gwenegeotto','sibil','chilseong'];
+  var names = {baekjutto:'백주또',samseung:'삼승할망',jacheongbi:'자청비',seolmundae:'설문대할망',yeongdeung:'영등할망',yowang:'요왕',gwenegeotto:'궤네깃또',sibil:'백조 십일도령',chilseong:'칠성신'};
+  var bgCls = ['bg-hanji','bg-white','bg-ink','bg-sunset'];
+  var tg = document.getElementById('tgrid');
+  gods.forEach(function(g){
+    var nm = document.createElement('div');
+    nm.className = 'nm'; nm.innerHTML = names[g] + '<small>frames/' + g + '.png</small>';
+    tg.appendChild(nm);
+    bgCls.forEach(function(bc){
+      var cell = document.createElement('div');
+      cell.className = 'tcell ' + bc;
+      var host = document.createElement('div');
+      host.className = 'srm-host';
+      host.setAttribute('data-sinrok-motion', g);
+      host.setAttribute('data-particles', '0');
+      host.setAttribute('data-autoblink', '0');
+      host.setAttribute('data-still', 'true');
+      cell.appendChild(host);
+      tg.appendChild(cell);
+    });
+  });
+  SinrokMotion.autoMount(tg);
+
+  // ── 4) 인터랙티브 데모 버튼 ──
+  var LINES = {
+    baekjutto: '자네가 신록의 새 주인인가. 나는 송당의 백주또일세. 궁금한 것이 있으면 물어보게.',
+    samseung: '어서 오렴. 서천꽃밭에서 네 몫의 꽃을 한 송이 피워 두었단다.'
+  };
+  var demo = {
+    baekjutto: SinrokMotion.get('#demo-baekjutto'),
+    samseung: SinrokMotion.get('#demo-samseung')
+  };
+  document.querySelectorAll('[data-demo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var g = btn.getAttribute('data-demo'), act = btn.getAttribute('data-act');
+      var c = demo[g]; if (!c) return;
+      var say = document.getElementById('say-' + g);
+      if (act === 'blink') c.blink();
+      if (act === 'talk')  { c.speak(LINES[g]); say.textContent = '"' + LINES[g] + '"'; }
+      if (act === 'happy') { c.happy(3000); }
+      if (act === 'auto') {
+        c.blink();
+        setTimeout(function(){ c.speak(LINES[g]); say.textContent = '"' + LINES[g] + '"'; }, 420);
+        var ms = Math.max(900, Math.min(7500, LINES[g].replace(/\s/g,'').length * 92));
+        setTimeout(function(){ c.happy(3200); }, 420 + ms + 200);
+      }
+    });
+  });
+  window.__srmDemo = demo;
+})();
+</script>
+</body>
+</html>
