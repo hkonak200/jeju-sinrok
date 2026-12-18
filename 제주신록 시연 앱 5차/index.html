@@ -85,6 +85,35 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .ovh{display:flex;align-items:center;gap:8px;padding:calc(10px + var(--st)) 16px 8px}
 .ovh h2{font-size:18px;flex:1}
 .x{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:16px}
+/* 5차: 로그인 없이 쓰기 / 로그인하고 쓰기 · 내 기록 */
+.gateP{padding:calc(30px + var(--st)) 22px calc(22px + var(--sb));display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6}
+.gateP h1{font-family:"Nanum Myeongjo",serif;font-size:30px;line-height:1.2}
+.gateP h2{font-size:20px}
+.gateP .sub,.mFine{color:var(--gray);font-size:13px;line-height:1.55}
+.gChoice{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;min-height:64px}
+.gChoice b{display:block;font-size:17px}
+.gChoice small{display:block;color:var(--gray);font-size:13px;margin-top:4px;line-height:1.5}
+.gChoice.o{border-color:var(--tang);background:#FFF6EA}
+.gChoice:disabled{opacity:.5;cursor:default}
+.gTabs{display:flex;gap:6px}
+.gTabs button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px}
+.gTabs button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.gForm label{display:block;font-size:14px;font-weight:700;margin:8px 0 4px}
+.gForm input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:#fff}
+.gForm input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.gErr{color:var(--red);font-size:14px;min-height:22px;margin:8px 0 4px}
+#mineBtn{background:rgba(255,253,248,.95);color:var(--ink);border:1px solid var(--line);padding:0 12px}
+.mineL{display:flex;flex-direction:column;gap:8px}
+.mRow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px}
+.mRow b{display:block;font-size:15px;line-height:1.4}
+.mRow small{color:var(--gray);font-size:13px}
+.mK{flex:0 0 auto;font-size:13px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--tangL)}
+.mK.quest{background:#DDEEE6}.mK.talk{background:#E8E4F2}
+.mDet{background:#fff;border-radius:12px;padding:12px 14px;margin:0}
+.mDet dt{font-size:13px;color:var(--gray);margin-top:8px}.mDet dt:first-child{margin-top:0}
+.mDet dd{font-size:15px;margin:2px 0 0;line-height:1.5}
+.mBtns{display:flex;gap:8px}.mBtns .btn{flex:1}
+.btn.r{background:#fff;color:var(--red);border:1.5px solid var(--red)}
 .pad{padding:8px 18px 22px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6}
 .pad h3{font-size:20px;line-height:1.35}
 .pad .sub{color:var(--gray);font-size:13px}
@@ -519,6 +548,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  <div class="top">
   <div class="chip" id="gChip"></div>
   <span class="sp"></span>
+  <button type="button" class="pill" id="mineBtn" hidden>내 기록</button>
   <button type="button" class="pill" id="bookBtn">신록 인장 0 / 7</button>
  </div>
  <button type="button" id="banner" aria-live="polite"></button>
@@ -543,6 +573,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  <section class="ov" id="book"></section>
  <section class="ov" id="talk" aria-label="신과 이야기"></section>
  <section class="ov" id="start"></section>
+ <section class="ov" id="mine" aria-label="내 기록"></section>
+ <section class="ov" id="gate" aria-label="쓰는 방법 고르기"></section>
  <div id="toast"></div>
 </main>
 </div>
@@ -639,9 +671,28 @@ const today=()=>{const d=new Date();return`${d.getMonth()+1}월 ${d.getDate()}�
 const fresh=()=>({version:4,started:false,comp:null,g:null,loc:null,limit:60,used:0,notify:true,col:{},heard:{},x:START[0],y:START[1],target:null,yd:false,busOnly:false,talk:{},buddy:null,ep:{},seals:{},rel:{},jeong:{},flags:{},tut:null,firstSeal:null});
 /* v3 → v4 마이그레이션: 3차에서 쓰던 값(모신 신 · 대화 · 수호신)을 그대로 살리고 새 칸만 더함. v3 원본은 지우지 않음 */
 function migrate(o){o=o||{};if((o.version||3)<4){o.version=4;o.migratedFrom=3;if(o.started&&o.g&&!o.tut)o.tut={done:true,from:'v3'}}return Object.assign(fresh(),o)}
-let S;
-try{const v4=localStorage.getItem(KEY),v3=localStorage.getItem(KEY3);S=migrate(JSON.parse(v4||v3||'{}'))}catch(e){S=fresh()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* 5차: 로그인 없이 쓰면 어디에도(브라우저 저장소 포함) 남기지 않음.
+   로그인하면 내 컴퓨터 테스트 서버(tools/ai-test-server.ps1)의 내 파일에만 저장: 진행 상태 + '내 기록' 목록.
+   서버로 보내지 않는 것: 지도 위 내 위치(x·y)와 가는 곳(target), 신과 나눈 대화 원문(talk.log) */
+let S=fresh();
+const AUTH={mode:null,id:null,who:null,server:null};
+let pushT=null,SNAP=null;
+const API=(p,o)=>fetch(p,Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},o||{})).then(async r=>{let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||'서버에 닿지 않아요'),{status:r.status});return j},e=>{throw Object.assign(new Error('서버에 닿지 않아요'),{status:0})});
+const slim=()=>{const o=JSON.parse(JSON.stringify(S));delete o.x;delete o.y;delete o.target;Object.values(o.talk||{}).forEach(t=>{delete t.log});return o};
+function loadSt(st){const o=migrate(st);delete o.updatedAt;const f=fresh();o.x=f.x;o.y=f.y;o.target=null;Object.values(o.talk||{}).forEach(t=>{t.log=t.log||[];t.done=t.done||{}});return o}
+function pushState(){if(AUTH.mode!=='user')return;API('/api/state',{method:'PUT',body:JSON.stringify({state:slim()})}).catch(e=>toast(e.status===401?'로그인이 끝났어요. 다시 로그인해 주세요':'서버에 저장하지 못했어요'))}
+const save=()=>{if(AUTH.mode!=='user')return;recDiff();clearTimeout(pushT);pushT=setTimeout(pushState,600)};
+/* '내 기록'에 쌓을 일: 저장할 때마다 직전과 비교해 새로 생긴 인장 · 푼 의뢰 · 나눈 이야기만 한 줄씩 */
+const snapOf=()=>({fs:!!S.firstSeal,col:Object.keys(S.col||{}),seals:Object.keys(S.seals||{}),talk:Object.fromEntries(Object.entries(S.talk||{}).map(([k,t])=>[k,{lv:t.lv||1,done:Object.keys(t.done||{})}]))});
+const TOPN={walk:'같이 걷기',greet:'인사하기',sibil:'십일도령 만나기',cross:'다른 신 이야기'};
+const topicName=(id,k)=>{const o=TALK[id]&&TALK[id].topics&&TALK[id].topics[k];return o?o.t.replace(/^\S+\s/,''):(TOPN[k]||k)};
+const wa=n=>n+jx(n,'과','와');
+function rec(kind,title,detail){API('/api/records',{method:'POST',body:JSON.stringify({kind,title:title.slice(0,60),detail})}).catch(()=>{})}
+function recDiff(){const n=snapOf(),o=SNAP;SNAP=n;if(!o)return;
+ if(n.fs&&!o.fs){const f=S.firstSeal;rec('seal',`${nameOf(f.g)} · 수호신 첫 인장`,{guardian:f.g,chapter:f.chapter,line:f.line})}
+ n.seals.filter(k=>!o.seals.includes(k)).forEach(k=>{const ep=SCN&&SCN.data.episodes[k],es=(S.ep||{})[k]||{},se=S.seals[k];rec('quest',`${ep?ep.title:k} · 의뢰 풀었음`,{ep:k,place:ep&&ep.place?ep.place.name:'',stage:'3. 신록 인장',clues:Object.keys(es.clues||{}),god:se.god,line:se.line})});
+ n.col.filter(k=>!o.col.includes(k)).forEach(k=>{if(n.seals.some(e=>S.seals[e].god===k&&!o.seals.includes(e)))return;rec('seal',`${nameOf(k)} · 신록 인장`,{god:k,place:S.col[k].place})});
+ Object.entries(n.talk).forEach(([id,t])=>{const p=o.talk[id]||{lv:1,done:[]};t.done.filter(k=>!p.done.includes(k)).forEach(k=>rec('talk',`${wa(nameOf(id))} 이야기 · ${topicName(id,k)}`,{god:id,topic:k,level:t.lv}));if(t.lv>p.lv)rec('talk',`${nameOf(id)} 친밀도 ${t.lv}단계`,{god:id,level:t.lv})})}
 const gl=()=>GUARD[S.g]||GUARD.samseung;
 const dist=g=>Math.hypot(g.x-S.x,g.y-S.y);
 const fmt=d=>d<100?`${Math.max(10,Math.round(d)*10)}m`:`${(d/100).toFixed(1)}km`;
@@ -1452,9 +1503,86 @@ $('#pYd').onclick=()=>{S.yd=!S.yd;save();$('#pYd').classList.toggle('on',S.yd);t
 $('#pWin').onclick=()=>{if(SCN&&SCN.win())return;if(E&&E.steps&&E.steps[E.i]==='ritual'){riteDone();return}toast('게임 · 의식 화면에서 누르면 바로 성공해요')};
 $('#pPing').onclick=()=>{if(!S.started){toast('먼저 시작 화면을 마쳐 주세요');return}closeAll();presHide();home();ping()};
 $('#pWx').onclick=()=>{const L=['맑음','바람','비'];WX=L[(L.indexOf(WX)+1)%L.length];$('#pWx').textContent=`날씨: ${WX}`;toast(`시연 날씨: ${WX}`)};
-function reset(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();closeAll();clearTimeout(pingT);$('#ping').classList.remove('show');$('#pYd').classList.remove('on');hush();home();openStart()}
+/* ---------- 5차: 처음 화면 (로그인 없이 쓰기 / 로그인하고 쓰기) ---------- */
+let GV='choose',GID='';
+async function openGate(){closeAll();['#start','#mine'].forEach(q=>$(q).classList.remove('show'));GV='choose';AUTH.who=null;$('#gate').classList.add('show');$('#gate').innerHTML='<div class="gateP"><p class="sub">확인하는 중…</p></div>';
+ /* 로그인 서버는 내 컴퓨터(localhost)에만 있음. GitHub Pages 같은 다른 주소에서는 묻지도 않음 */
+ if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))AUTH.server=false;
+ else try{const me=await API('/api/me');AUTH.server=true;AUTH.who=me.loginId||null}catch(e){AUTH.server=e.status===401}
+ drawGate()}
+function drawGate(err){const el=$('#gate'),noSrv=AUTH.server===false;
+ if(GV==='choose'){
+  el.innerHTML=`<div class="gateP"><p class="sub">제주 신들을 모시는 기록 책</p><h1>제주신록</h1><p>어떻게 쓸지 골라 주세요.</p>
+   <button type="button" class="gChoice" id="gGuest"><b>로그인 없이 쓰기</b><small>바로 시작해요. 기록은 어디에도 남지 않아서, 창을 닫으면 처음부터 다시 해요.</small></button>
+   <button type="button" class="gChoice o" id="gUser"${noSrv?' disabled':''}><b>${AUTH.who?esc(AUTH.who)+' 아이디로 이어서 하기':'로그인하고 쓰기'}</b><small>${noSrv?'로그인은 내 컴퓨터 테스트 서버에서만 돼요. 이 주소에서는 \'로그인 없이 쓰기\'로 둘러봐 주세요.':'받은 인장, 푼 의뢰, 신과 나눈 이야기를 서버에 저장하고 \'내 기록\'에서 다시 볼 수 있어요.'}</small></button>
+   ${AUTH.who?'<button type="button" class="btn g" id="gOther">다른 아이디로 로그인</button>':''}
+   <p class="mFine">가입할 때는 아이디와 비밀번호만 받아요. 이름, 전화번호, 걸어 다닌 위치, 직접 적은 대화는 저장하지 않아요.</p></div>`;
+  $('#gGuest').onclick=()=>{AUTH.mode='guest';AUTH.id=null;S=fresh();SNAP=null;begin()};
+  $('#gUser').onclick=()=>{if(AUTH.who)enterUser(AUTH.who);else{GV='login';drawGate()}};
+  if(AUTH.who)$('#gOther').onclick=async()=>{await API('/api/auth/logout',{method:'POST'}).catch(()=>{});AUTH.who=null;GV='login';drawGate()};
+  return}
+ const L=GV==='login';
+ el.innerHTML=`<div class="gateP"><div style="display:flex;align-items:center"><h2 style="flex:1">${L?'로그인':'가입하기'}</h2><button type="button" class="x" id="gBack" aria-label="처음 화면으로">✕</button></div>
+  <div class="gTabs" role="tablist"><button type="button" role="tab" aria-selected="${L}" class="${L?'on':''}" data-v="login">로그인</button><button type="button" role="tab" aria-selected="${!L}" class="${L?'':'on'}" data-v="signup">처음이에요 · 가입</button></div>
+  <form class="gForm" id="gForm" novalidate>
+   <label for="gId">아이디</label><input id="gId" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="영문 소문자 · 숫자 4~20자" value="${esc(GID)}">
+   <label for="gPw">비밀번호</label><input id="gPw" type="password" autocomplete="${L?'current-password':'new-password'}" maxlength="64" placeholder="8자 이상">
+   ${L?'':'<label for="gPw2">비밀번호 한 번 더</label><input id="gPw2" type="password" autocomplete="new-password" maxlength="64">'}
+   <p class="gErr" id="gErr" role="alert">${esc(err||'')}</p>
+   <button type="submit" class="btn o" id="gGo" style="width:100%">${L?'로그인':'가입하고 시작하기'}</button>
+  </form>
+  <p class="mFine">${L?'5번 틀리면 1분 동안 로그인을 막아요.':'비밀번호는 되돌릴 수 없는 해시로 바꿔 저장해서, 잊어버리면 아무도 찾아 줄 수 없어요. 꼭 기억해 주세요.'}</p></div>`;
+ $('#gBack').onclick=()=>{GV='choose';drawGate()};
+ el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{GID=$('#gId').value;GV=b.dataset.v;drawGate()});
+ $('#gForm').onsubmit=async e=>{e.preventDefault();const id=$('#gId').value.trim(),pw=$('#gPw').value,er=t=>{$('#gErr').textContent=t};GID=id;
+  if(!/^[a-z0-9]{4,20}$/.test(id))return er('아이디는 영문 소문자와 숫자 4~20자로 적어 주세요');
+  if(pw.length<8)return er('비밀번호는 8자 이상으로 적어 주세요');
+  if(!L&&pw!==$('#gPw2').value)return er('두 비밀번호가 서로 달라요');
+  const go=$('#gGo');go.disabled=true;go.textContent='확인하는 중…';er('');
+  try{const r=await API(L?'/api/auth/login':'/api/auth/signup',{method:'POST',body:JSON.stringify({loginId:id,password:pw})});GID='';enterUser(r.loginId,!L)}
+  catch(x){go.disabled=false;go.textContent=L?'로그인':'가입하고 시작하기';er(x.message)}};
+ setTimeout(()=>$(GID?'#gPw':'#gId').focus(),50)}
+async function enterUser(id,isNew){let st=null;try{st=(await API('/api/state')).state}catch(e){drawGate(e.message);return}
+ AUTH.mode='user';AUTH.id=id;S=st?loadSt(st):fresh();SNAP=snapOf();begin();toast(isNew?`${id} 아이디로 가입했어요. 이제 기록이 서버에 남아요`:st&&st.started?'지난번에 하던 곳부터 이어서 해요':`${id} 아이디로 로그인했어요`)}
+function begin(){$('#gate').classList.remove('show');$('#mineBtn').hidden=AUTH.mode!=='user';$('#pYd').classList.toggle('on',S.yd);home();if(!S.started)openStart();else{idle();schedulePing()}}
+function gateSkip(){if($('#gate').classList.contains('show')){AUTH.mode=AUTH.mode||'guest';$('#gate').classList.remove('show');$('#mineBtn').hidden=AUTH.mode!=='user'}}
+
+/* ---------- 5차: 내 기록 (목록 → 자세히 → 지우기) ---------- */
+const KN={seal:'인장',quest:'의뢰',talk:'대화'};
+const atF=s=>{const d=new Date(s);return isNaN(d)?s:`${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const DL={ep:'의뢰',stage:'단계',clues:'모은 단서',guardian:'수호신',god:'신',place:'장소',chapter:'신록의 장',line:'인장 문구',topic:'나눈 이야기',level:'친밀도'};
+function detVal(k,v,d){if(k==='guardian'||k==='god')return nameOf(v);if(k==='ep'){const e=SCN&&SCN.data.episodes[v];return e?e.title:v}if(k==='clues')return`${v.length}개`;if(k==='topic')return topicName(d.god,v);if(k==='level')return`${v}단계`;return v}
+const mHead=(t,back)=>`<div style="display:flex;align-items:center;gap:8px;padding-top:calc(8px + var(--st))">${back?'<button type="button" class="x" id="mBack" aria-label="목록으로">‹</button>':''}<h2 style="flex:1;font-size:20px">${t}</h2><button type="button" class="x" id="mX" aria-label="닫기">✕</button></div>`;
+const closeMine=()=>$('#mine').classList.remove('show');
+function openMine(){if(AUTH.mode!=='user')return;closeAll();$('#mine').classList.add('show');mineList()}
+async function mineList(){const el=$('#mine');
+ el.innerHTML=`<div class="pad">${mHead('내 기록')}<p class="sub">${esc(AUTH.id)} 아이디 · 이 기록은 나만 볼 수 있어요</p><div class="mineL" id="mL"><p class="empty">불러오는 중…</p></div></div>`;
+ $('#mX').onclick=closeMine;
+ let rs;try{rs=(await API('/api/records')).records}catch(e){$('#mL').innerHTML=`<p class="empty">${esc(e.message)}</p>`;return}
+ $('#mL').innerHTML=(rs.length?`<p class="sub">모두 ${rs.length}건 · 새것부터</p>`+rs.map(r=>`<button type="button" class="mRow" data-rid="${esc(r.rid)}"><span class="mK ${esc(r.kind)}">${KN[r.kind]||''}</span><span style="flex:1"><b>${esc(r.title)}</b><small>${atF(r.at)}</small></span><span aria-hidden="true">›</span></button>`).join(''):'<p class="empty">아직 기록이 없어요. 인장을 받거나 의뢰를 풀면 여기에 쌓여요.</p>')
+  +`<div class="mBtns" style="margin-top:10px"><button type="button" class="btn g" id="mOut">로그아웃</button><button type="button" class="btn r" id="mAll">기록 전체 지우기</button></div>
+  <p class="mFine">한 건만 지우면 목록에서만 빠지고, 받은 인장과 게임 진행은 그대로예요. 전체 지우기는 게임 진행까지 모두 지우고 처음부터 시작해요.</p>`;
+ $('#mL').querySelectorAll('[data-rid]').forEach(b=>b.onclick=()=>mineOne(b.dataset.rid));
+ $('#mOut').onclick=logout;
+ $('#mAll').onclick=async()=>{if(!confirm(`기록 ${rs.length}건과 게임 진행(받은 인장 · 푼 의뢰 · 친밀도)을 모두 지울까요?\n지우면 되돌릴 수 없어요.`))return;
+  try{await API('/api/records',{method:'DELETE'})}catch(e){toast(e.message);return}
+  clearTimeout(pushT);S=fresh();SNAP=snapOf();closeMine();clearTimeout(pingT);$('#ping').classList.remove('show');hush();home();openStart();toast('기록과 진행을 모두 지웠어요')}}
+async function mineOne(rid){const el=$('#mine');let r;try{r=(await API('/api/records/'+encodeURIComponent(rid))).record}catch(e){toast(e.message);mineList();return}
+ const d=r.detail||{},rows=Object.keys(DL).filter(k=>d[k]!=null&&d[k]!==''&&!(Array.isArray(d[k])&&!d[k].length&&k!=='clues'));
+ el.innerHTML=`<div class="pad">${mHead('기록 자세히',1)}
+  <div><span class="mK ${esc(r.kind)}">${KN[r.kind]||''}</span></div><h3>${esc(r.title)}</h3><p class="sub">${atF(r.at)}</p>
+  <dl class="mDet">${rows.map(k=>`<dt>${DL[k]}</dt><dd>${esc(detVal(k,d[k],d))}</dd>`).join('')||'<dd>더 적어 둔 내용이 없어요.</dd>'}</dl>
+  <div class="mBtns"><button type="button" class="btn g" id="mList">목록으로</button><button type="button" class="btn r" id="mDel">이 기록 지우기</button></div>
+  <p class="mFine">이 기록만 목록에서 지워요. 받은 인장과 게임 진행은 그대로 남아요.</p></div>`;
+ $('#mX').onclick=closeMine;$('#mBack').onclick=$('#mList').onclick=mineList;
+ $('#mDel').onclick=async()=>{if(!confirm('이 기록을 지울까요? 지우면 되돌릴 수 없어요.'))return;try{await API('/api/records/'+encodeURIComponent(rid),{method:'DELETE'})}catch(e){toast(e.message);return}toast('기록을 지웠어요');mineList()}}
+async function logout(){clearTimeout(pushT);pushState();await API('/api/auth/logout',{method:'POST'}).catch(()=>{});AUTH.mode=null;AUTH.id=null;S=fresh();SNAP=null;clearTimeout(pingT);$('#ping').classList.remove('show');hush();$('#mineBtn').hidden=true;home();openGate()}
+$('#mineBtn').onclick=openMine;
+
+/* 발표자 '처음부터 다시': 화면만 처음으로. 서버에 저장된 기록은 건드리지 않음 (로그인이 살아 있으면 '이어서 하기'로 돌아옴) */
+function reset(){clearTimeout(pushT);AUTH.mode=null;AUTH.id=null;S=fresh();SNAP=null;closeAll();closeMine();clearTimeout(pingT);$('#ping').classList.remove('show');$('#pYd').classList.remove('on');$('#mineBtn').hidden=true;hush();home();openGate()}
 $('#pReset').onclick=()=>{reset();presHide()};
-$('#pTalk').onclick=()=>{if(!S.started){S.started=true;S.comp=S.comp||'family';S.g=S.g||'samseung';save()}$('#start').classList.remove('show');if(!S.col.baekjutto){S.col.baekjutto={date:today(),place:'송당 본향당'};save();home()}closeAll();presHide();openTalk('baekjutto')};
+$('#pTalk').onclick=()=>{gateSkip();if(!S.started){S.started=true;S.comp=S.comp||'family';S.g=S.g||'samseung';save()}$('#start').classList.remove('show');if(!S.col.baekjutto){S.col.baekjutto={date:today(),place:'송당 본향당'};save();home()}closeAll();presHide();openTalk('baekjutto')};
 $('#pLv').onclick=()=>{if(!S.col.baekjutto){toast('먼저 백주또와 이야기를 열어 주세요');return}const T=tkSt('baekjutto');if(T.lv>=5){toast('이미 5단계예요');return}const gl=TALK.baekjutto.goal[T.lv];gl.k.forEach(([k])=>{if(k==='sibil'){if(!S.col.sibil)S.col.sibil={date:today(),place:'와흘 본향당'}}else T.done[k]=1});save();presHide();if(!TK)openTalk('baekjutto');else{drawTalk();checkUp()}};
 const presHide=()=>$('#pres').classList.remove('show');
 $('#presBtn').onclick=()=>{$('#pres').classList.add('show');$('#presClose').style.display='block'};
@@ -1469,13 +1597,12 @@ SCN=window.SinrokScenario?SinrokScenario.install({
 /* 5차: 의뢰로 가기 — 지도의 신이면 그곳으로 길 안내, 아니면 바로 의뢰 */
 function goEp(id){const ep=SCN.data.episodes[id],g=G(ep.godId);if(!g){openEp(id);return}if(dist(g)<=R2)openEnc(g);else pick(ep.godId)}
 mergeTalk();
-$('#pEp1').onclick=()=>{if(!SCN)return;if(!S.started){S.started=true;S.comp=S.comp||'family';S.g=S.g||'samseung';save();$('#start').classList.remove('show')}closeAll();presHide();const g=G('baekjutto');[S.x,S.y]=[g.x+8,g.y+8];home();openEp('ep1')};
-$('#pEp2').onclick=()=>{if(!SCN)return;if(!S.started){S.started=true;S.comp=S.comp||'family';S.g=S.g||'samseung';save();$('#start').classList.remove('show')}closeAll();presHide();home();openEp('ep2')};
+$('#pEp1').onclick=()=>{if(!SCN)return;gateSkip();if(!S.started){S.started=true;S.comp=S.comp||'family';S.g=S.g||'samseung';save();$('#start').classList.remove('show')}closeAll();presHide();const g=G('baekjutto');[S.x,S.y]=[g.x+8,g.y+8];home();openEp('ep1')};
+$('#pEp2').onclick=()=>{if(!SCN)return;gateSkip();if(!S.started){S.started=true;S.comp=S.comp||'family';S.g=S.g||'samseung';save();$('#start').classList.remove('show')}closeAll();presHide();home();openEp('ep2')};
 
 /* 시작 */
-$('#pYd').classList.toggle('on',S.yd);
 home();
-if(!S.started)openStart();else{idle();schedulePing()}
+openGate();
 window.__S=()=>S;
 }
 </script>

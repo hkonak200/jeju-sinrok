@@ -30,3 +30,6 @@ Thumbs.db
 desktop.ini
 ~$*
 *.tmp
+
+# ── 가입자 · 로그인 · 내 기록 (내 컴퓨터 테스트 서버가 만드는 파일) ──
+server-data/
