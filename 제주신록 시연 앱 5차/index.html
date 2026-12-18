@@ -302,7 +302,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  .phone::before,.phone::after{display:none}
  #pres{display:none;position:fixed;inset:10px;z-index:100;width:auto;overflow-y:auto}
  #pres.show{display:block}
- #presBtn{display:block;position:fixed;left:6px;bottom:calc(4px + var(--sb));z-index:101;font-size:13px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 7px}
+ /* 5차: 휴대폰에서는 발표 때만 보임(주소 끝 ?demo 또는 내 컴퓨터). 일반 방문자 화면의 버튼을 가리지 않게 */
+ html.demo #presBtn{display:block;position:fixed;left:6px;bottom:calc(4px + var(--sb));z-index:101;font-size:13px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 7px}
 }
 /* ===== 4차: v2 수묵담채 캐릭터 · 오프닝 · 튜토리얼 · 의뢰형 추리 ===== */
 .phone{overflow:clip}
@@ -542,6 +543,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  <button type="button" id="presClose" class="btn g" style="display:none;margin-top:10px">닫기</button>
 </aside>
 <button type="button" id="presBtn">발표자 메뉴</button>
+<script>(function(){var d=/[?&#]demo\b/.test(location.search+location.hash);try{if(d)sessionStorage.setItem('sinrok-demo','1');d=d||sessionStorage.getItem('sinrok-demo')==='1'}catch(e){}if(d||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))document.documentElement.classList.add('demo')})()</script>
 
 <main class="phone" id="phone">
  <svg id="map" aria-label="제주 북동부 지도"></svg>
