@@ -373,6 +373,7 @@
             var cls = (E.pick === k ? ' struck' : '') + ((E.hintLv >= 2 || E.seg === k || E.pw >= 2) && p.lie && E.pick !== k ? ' dotted' : '');
             return '<button type="button" class="ph-b' + cls + '" data-p="' + k + '">' + esc(p.t) + '</button>';
           }).join(' ') + '</div></div>' +
+          '<details class="sc-src"' + (E.ps === 0 && E.pick == null ? ' open' : '') + '><summary>모은 단서 보며 비교하기</summary>' + ep.beats.map(function (x) { var c = ep.clues[x.clue]; return c && epSt(ep.id).clues[x.clue] ? '<p><b>' + esc(c.name) + '</b> ' + esc(c.detail || c.text) + '</p>' : ''; }).join('') + '</details>' +
           (hasSkill(S().g === 'jacheongbi' || S().buddy === 'jacheongbi' ? 'jacheongbi' : '_') && !skillUsed('seg') && E.pick == null ? '<button type="button" class="skillB" id="skSeg">✦ 자청비의 가호 · 세경의 눈 (한 번)</button>' : ''));
         $('vnPanel').querySelectorAll('[data-p]').forEach(function (bt) { bt.onclick = function (e) { e.stopPropagation(); tapPhrase(+bt.dataset.p, bt); }; });
         var sk = $('skSeg'); if (sk) sk.onclick = function (e) { e.stopPropagation(); useSkill('seg'); E.seg = stp.say.findIndex(function (p) { return p.lie; }); sfx('chime'); draw(); };

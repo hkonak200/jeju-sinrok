@@ -69,6 +69,17 @@
       if (miss % 3 === 0) exHint();
     });
     if (el.hintB) el.hintB.addEventListener('click', function (e) { e.stopPropagation(); exHint(true); });
+    // 1단계 A 헛짚기
+    if (el.bgA) el.bgA.addEventListener('click', function (ev) {
+      if (ex.dataset.step !== 'A' || ev.target.closest('.site')) return;
+      var r = el.bgA.getBoundingClientRect(); if (!r.width) return;
+      var m = document.createElement('span'); m.className = 'exMiss';
+      m.style.left = (ev.clientX - r.left) / r.width * 100 + '%'; m.style.top = (ev.clientY - r.top) / r.height * 100 + '%';
+      el.bgA.appendChild(m); setTimeout(function () { m.remove(); }, 750);
+      exSfx('tick'); miss++;
+      if (el.guide) el.guide.textContent = miss === 1 ? '여긴 아니네… 좌우로 밀며 더 찾아봐요' : '좌우로 밀며 수상한 곳을 찾아요';
+      if (miss % 3 === 0) exHint();
+    });
     // 좌우 패닝 버튼
     function panBy(dir) {
       var w = el.panA.clientWidth || 390;
@@ -109,15 +120,21 @@
     el.imgA.alt = data.name + ' — 좌우로 밀어 둘러보는 공간 배경';
     el.bgA.querySelectorAll('.site').forEach(function (n) { n.remove(); });
     var site = document.createElement('button');
-    site.type = 'button'; site.className = 'site';
+    site.type = 'button'; site.className = 'site hid';
     site.style.left = data.site.x + '%';
     site.style.top = data.site.y + '%';
-    site.setAttribute('aria-label', data.site.label + ' — 살펴보기');
-    site.innerHTML = '<span class="halo"></span><span class="dash"></span><span class="ring"></span>' +
-      '<span class="core">' + STAR_SVG + '</span>' +
-      '<span class="tw t1"></span><span class="tw t2"></span>' +
-      '<span class="label">' + data.site.label + '</span>';
-    site.addEventListener('click', exEnterSite);
+    // 6차 수정: 1단계 A의 현장 지점도 처음엔 보이지 않는다. 찾아 누르면 이름표가 떠오르고 클로즈업으로
+    site.setAttribute('aria-label', '살펴볼 곳');
+    site.innerHTML = '';
+    site.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (ex.dataset.step !== 'A' || site.classList.contains('open')) return;
+      site.classList.remove('hid'); site.classList.add('open');
+      site.innerHTML = '<span class="ring"></span><span class="label">' + data.site.label + '</span>';
+      ex.querySelectorAll('.exGlint').forEach(function (n) { n.remove(); });
+      clearTimeout(idleT); exSfx('chime');
+      setTimeout(function () { exEnterSite(ev); }, exStill() ? 0 : 650);
+    });
     el.bgA.appendChild(site);
 
     // 2단계 B: 9:16 클로즈업 그림 + 핫스팟
@@ -138,12 +155,12 @@
     if (el.god) el.god.hidden = true;
     el.title.textContent = data.name + ' 살피기';
     ex.hidden = false; ex.setAttribute('aria-hidden', 'false');
+    miss = 0; exIdle();
     exUpdateUi();
     // 처음엔 현장 지점이 화면 가운데 오도록 패닝 위치를 맞춰 둔다 (거기서 좌우로 더 밀어 둘러봄)
     requestAnimationFrame(function () {
       var max = Math.max(0, el.panA.scrollWidth - el.panA.clientWidth);
-      var want = Math.round(data.site.x / 100 * el.panA.scrollWidth - el.panA.clientWidth / 2);
-      el.panA.scrollLeft = Math.max(0, Math.min(max, want));
+      el.panA.scrollLeft = data.site.x < 50 ? max : 0;   // 6차 수정: 지점에서 먼 쪽부터 둘러보게
     });
     exSfx('wind');   // ← 공간별 현장음(wind·wave·rain)로 바꿔도 좋음
     return true;
@@ -276,8 +293,8 @@
     if (!data) return;
     var total = data.spots.length, n = exFoundCount(curSpace);
     var stepA = ex.dataset.step !== 'B';
-    if (el.guide && (stepA || !miss)) el.guide.textContent = stepA ? '좌우로 밀어 둘러보세요' : (n >= total ? '모두 찾았어요!' : '구석구석 눌러 숨은 단서를 찾아요');
-    if (el.hintB) el.hintB.hidden = stepA || n >= total;
+    if (el.guide && !miss) el.guide.textContent = stepA ? '좌우로 밀며 수상한 곳을 찾아요' : (n >= total ? '모두 찾았어요!' : '구석구석 눌러 숨은 단서를 찾아요');
+    if (el.hintB) el.hintB.hidden = !stepA && n >= total;
     if (el.count) el.count.textContent = '발견 ' + n + '/' + total;
     if (el.stage) el.stage.innerHTML = '<i></i>' + (n >= total ? '모두 살폈다 · 돌아가기' : '1. 현장 살피기');
     if (el.noteN) el.noteN.textContent = String(typeof clueCount === 'function' ? clueCount() : n);
@@ -319,21 +336,28 @@
   /* 귀띔: 아직 못 찾은 곳 하나의 '근처'를 넓고 흐린 빛으로 한 번 */
   function exIdle() {
     clearTimeout(idleT);
-    idleT = setTimeout(function () { if (ex && !ex.hidden && ex.dataset.step === 'B') exHint(); }, HINT_IDLE);
+    idleT = setTimeout(function () { if (ex && !ex.hidden) exHint(); }, HINT_IDLE);
   }
   function exHint(asked) {
-    if (!ex || ex.dataset.step !== 'B') return;
-    var data = exData(curSpace), found = exFound(curSpace);
-    var left = data ? data.spots.filter(function (s) { return !found[s.id]; }) : [];
+    if (!ex || ex.hidden) return;
+    var data = exData(curSpace), found = exFound(curSpace), stepA = ex.dataset.step !== 'B';
+    var left = !data ? [] : stepA ? [data.site] : data.spots.filter(function (s) { return !found[s.id]; });
     if (!left.length) return;
     var s = left[0];
     ex.querySelectorAll('.exGlint').forEach(function (n) { n.remove(); });
-    var g = document.createElement('span'); g.className = 'exGlint';
+    var g = document.createElement('span'); g.className = 'exGlint' + (stepA ? ' a' : '');
+    if (stepA && el.panA) {   // 지점이 화면 밖이면 그 근처까지 밀어 준다 (가운데에 딱 맞추지는 않게)
+      var w = el.panA.clientWidth, sx = s.x / 100 * el.panA.scrollWidth, cur = el.panA.scrollLeft;
+      if (sx < cur + w * .15 || sx > cur + w * .85) {
+        var to = Math.max(0, Math.min(el.panA.scrollWidth - w, sx - w * (s.x < 50 ? .3 : .7)));
+        try { el.panA.scrollTo({ left: to, behavior: exStill() ? 'auto' : 'smooth' }); } catch (e) { el.panA.scrollLeft = to; }
+      }
+    }
     // 정확한 자리가 아니라 근처: 가로세로 ±6% 안에서 비켜 놓는다
     var j = function () { return (Math.random() * 12 - 6); };
     g.style.left = Math.max(10, Math.min(90, s.x + j())) + '%';
     g.style.top = Math.max(10, Math.min(90, s.y + j())) + '%';
-    el.canvas.appendChild(g);
+    (stepA ? el.bgA : el.canvas).appendChild(g);
     setTimeout(function () { g.remove(); }, exStill() ? 3200 : 2600);
     var who = exGuardian();
     if (el.guide) el.guide.textContent = who.name + ': 빛난 근처를 살펴봐요';
