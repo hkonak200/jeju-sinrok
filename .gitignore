@@ -18,6 +18,23 @@ config.local.js
 *token*.json
 service-account*.json
 
+# ── 안드로이드 앱 서명 키 · 비밀번호 (GitHub에 절대 올리지 않음) ──
+# 키는 내 컴퓨터(android/keys/)와 GitHub 저장소 Secrets에만 둡니다.
+*.jks
+*.keystore
+*.keystore.b64
+keystore.properties
+android/keys/
+
+# 안드로이드 빌드 찌꺼기
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+
 # 나중에 중계 서버를 만들 때 생길 수 있는 것
 node_modules/
 .vercel/

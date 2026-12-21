@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hanji">#F2EADC</color>
+    <color name="seal">#B9312A</color>
+    <color name="ic_launcher_background">#F3EBDC</color>
+
+    <!-- 한지색 바탕 · 제목줄 없음 (화면은 웹이 다 그림) -->
+    <style name="SinrokTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/hanji</item>
+        <item name="android:statusBarColor">@color/hanji</item>
+        <item name="android:navigationBarColor">@color/hanji</item>
+        <item name="android:colorPrimary">@color/seal</item>
+        <item name="android:colorAccent">@color/seal</item>
+    </style>
+</resources>

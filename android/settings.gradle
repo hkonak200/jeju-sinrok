@@ -1,0 +1,17 @@
+// 제주신록 안드로이드 앱 — 배포된 웹 주소(Vercel)를 앱 화면으로 보여 주는 껍데기 앱
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "JejuSinrok"
+include ':app'
