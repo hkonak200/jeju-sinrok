@@ -6,6 +6,13 @@
 - 처음 여는 주소: 7차 (`gradle.properties`의 `startUrl`)
 - 위치 권한(가까운 신당 거리) · 진동 · 효과음 · 로그인 유지 지원, 바깥 링크는 휴대폰 브라우저로 열림
 
+## 휴대폰으로 바로 받기
+<img src="qr-download.png" alt="제주신록 앱 받기 QR코드" width="260">
+
+- 받는 주소 (늘 최신 버전): https://github.com/hkonak200/jeju-sinrok/releases/latest/download/jeju-sinrok.apk
+- 릴리스 페이지: https://github.com/hkonak200/jeju-sinrok/releases
+- 새 버전을 올릴 때 파일 이름을 `jeju-sinrok.apk` 로 유지하면 QR코드는 그대로 써도 돼요.
+
 ## APK 받기 (GitHub이 자동으로 만듦)
 1. GitHub 저장소 → **Actions** 탭 → **안드로이드 APK 만들기**
 2. 맨 위 실행 결과(초록 체크)를 열고 아래 **Artifacts → jeju-sinrok-apk** 를 내려받아 압축을 풀면 APK가 있어요.
