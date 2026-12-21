@@ -1896,7 +1896,7 @@
 
   /* 대표 단서 컷 (07_단서컷) · 장면 일러스트 (06_일러스트) */
   var CLUE_IMG = { E1C2: 'songdang_thread', E2C1: 'seocheon_flower', EJC1: 'badang_basket', ESD2: 'gyorae_skirt', EYD1: 'chilmori_pouch', EYW4: 'hado_teawak', EGE2: 'gul_chest', ECL3: 'hamdeok_jar', ESB3: 'waeheul_candle' };
-  var ILLUS = { ep1: 'scene_songdang_thread', ep2: 'scene_flower_contest', epJ: 'scene_jacheongbi', ep4: 'scene_seolmundae', ep7: 'scene_iron_chest', ep9: 'scene_waeheul_forest' };
+  var ILLUS = { ep1: 'scene_songdang_thread', ep2: 'scene_flower_contest', epJ: 'scene_jacheongbi', ep4: 'scene_seolmundae', ep5: 'scene_yeongdeung', ep6: 'scene_yowang', ep7: 'scene_iron_chest', ep8: 'scene_chilseong', ep9: 'scene_waeheul_forest' };
   var COVER = { ep2: 'scene_seocheon' };
 
   /* 5차 ep1·ep2 를 v6 형식으로 (수호신 대사 {s,j} · 신 대사 {who,t}) */
