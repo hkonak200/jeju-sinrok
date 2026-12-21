@@ -90,6 +90,8 @@ h2{font-size:84px;margin-bottom:56px}
 [data-step].shown{opacity:1;pointer-events:auto}
 .fx-rise.shown{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
 .fx-stamp.shown{animation:stamp .55s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:var(--d,0s)}
+.fx-fade.shown{animation:fadeInk 1.2s ease-out both;animation-delay:var(--d,0s)}
+@keyframes fadeInk{from{opacity:0;filter:blur(8px);letter-spacing:.06em}to{opacity:1;filter:none}}
 @keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-6deg)}60%{opacity:1;transform:scale(.93) rotate(1deg)}100%{opacity:1;transform:none}}
 /* 카드 세 장은 한 번 누르면 왼쪽부터 차례로 */
@@ -97,7 +99,7 @@ h2{font-size:84px;margin-bottom:56px}
 #s2 .three.shown .card{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 #s2 .three.shown .card:nth-child(2){animation-delay:.18s}
 #s2 .three.shown .card:nth-child(3){animation-delay:.36s}
-@media (prefers-reduced-motion:reduce){.fx-rise.shown,.fx-stamp.shown,#s2 .three.shown .card{animation:none}}
+@media (prefers-reduced-motion:reduce){.fx-rise.shown,.fx-stamp.shown,.fx-fade.shown,#s2 .three.shown .card{animation:none}}
 
 /* 넘기기 안내 (마우스를 움직일 때만 잠깐) */
 #hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);color:#EFE4CC;font:500 14px "Noto Sans KR",sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -183,8 +185,9 @@ body.mv #hint{opacity:.7}
    <span class="arrow fx-rise" data-step="2">→</span>
    <div class="step goal fx-stamp" data-step="2" style="--d:.2s"><b>1만 8천 신의 섬</b><p>제주의 모습을<br>그대로 구현해요</p></div>
   </div>
-  <p class="close">잊힌 신들까지, <em>1만 8천 신의 섬</em>을<br>걸으며 다시 펼치는 책</p>
-  <p class="thanks">감사합니다 · 제주신록(神錄)</p>
+  <!-- 움직임 14 · 마무리 문장과 인사가 천천히 번지듯 -->
+  <p class="close fx-fade" data-step="3">잊힌 신들까지, <em>1만 8천 신의 섬</em>을<br>걸으며 다시 펼치는 책</p>
+  <p class="thanks fx-fade" data-step="3" style="--d:.8s">감사합니다 · 제주신록(神錄)</p>
   <span class="pageNo">5 / 5</span>
  </section>
 
