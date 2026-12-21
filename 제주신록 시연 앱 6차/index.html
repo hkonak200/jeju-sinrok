@@ -20,9 +20,9 @@
 html,body{height:100%}
 body{font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#E9E3D6;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.stage{min-height:100%;display:flex;gap:28px;align-items:center;justify-content:center;padding:24px}
+.stage{min-height:100%;display:flex;gap:28px;align-items:flex-start;justify-content:center;padding:24px}
 /* 발표자 메뉴 */
-#pres{width:280px;background:#fff;border-radius:18px;padding:18px;font-size:13px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.08);align-self:center}
+#pres{width:280px;background:#fff;border-radius:18px;padding:18px;font-size:13px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.08);align-self:flex-start;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
 #pres h1{font-size:17px}
 #pres h2{font-size:13px;margin:14px 0 6px;color:var(--gray)}
 #pres .fine{font-size:13px;color:var(--gray);margin-top:12px}
@@ -329,8 +329,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  :root{--st:max(env(safe-area-inset-top,0px),6px);--sb:max(env(safe-area-inset-bottom,0px),2px)}
  .phone{width:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
  .phone::before,.phone::after{display:none}
- #pres{display:none;position:fixed;inset:10px;z-index:100;width:auto;overflow-y:auto}
+ #pres{display:none;position:fixed;inset:10px;z-index:100;width:auto;height:calc(100dvh - 20px);top:10px;bottom:auto;max-height:none;overflow:auto;-webkit-overflow-scrolling:touch}
  #pres.show{display:block}
+ /* 6차: 탐색·이야기 화면에서는 아래 '돌아가기'를 덮지 않게 오른쪽 위로 */
+ html.demo body:has(#vnExplore:not([hidden])) #presBtn,html.demo body:has(#enc.show) #presBtn{top:64px;right:6px;left:auto;bottom:auto;opacity:.8}
  /* 5차: 휴대폰에서는 발표 때만 보임(주소 끝 ?demo 또는 내 컴퓨터). 일반 방문자 화면의 버튼을 가리지 않게 */
  html.demo #presBtn{display:block;position:fixed;left:6px;bottom:calc(4px + var(--sb));z-index:101;font-size:13px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 7px}
 }
@@ -605,7 +607,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #map .mk.lk{opacity:.82}
 #map .mkt{font-size:17px;stroke-width:5px}
 #banner b{font-weight:800}
-.strip .hd{display:none}
+/* 6차: 설문대할망의 가호 · 한라의 시선 — 할 일 아래 추천 공간 한 줄 */
+#hanra{position:absolute;left:12px;right:12px;top:calc(60px + var(--st));z-index:6;display:flex;align-items:center;gap:6px;text-align:left;background:rgba(246,239,224,.94);color:#5c4630;border:1px dashed #b49b6e;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hanra[hidden]{display:none}
+#banner.show~#hanra{top:calc(60px + var(--st) + 52px)}
+#hanra i{font-style:normal;color:#a6392f}
+.bk .skl{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:#5c4630;background:rgba(166,57,47,.07);border-radius:8px;padding:5px 7px;text-align:left}
+.bk .skl b{color:#a6392f;font-size:12.5px}
+.strip .hd{display:flex;margin-bottom:2px} /* 6차: 💬 물어보기 다시 보이게 */
 .cards{padding-top:12px}
 .card.sp{flex:0 0 112px;height:132px;justify-content:flex-start;gap:2px;padding:14px 6px 6px;background:var(--hj);border:2px solid #fff;box-shadow:0 0 0 2px var(--ac,#a6392f) inset,0 4px 10px rgba(0,0,0,.14)}
 .card.sp .ct{font:800 13px/1.2 "Gowun Batang",serif;color:var(--ac);letter-spacing:-.02em}
@@ -620,8 +629,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .card.sp .nth{position:absolute;top:3px;right:6px;font-size:13px;font-weight:800;color:var(--ac)}
 .card .here.arr{background:#4f7a3a}
 .card .here{background:var(--seal)}
-.stampS{position:absolute;bottom:6px;right:6px;font:800 13px "Gowun Batang",serif;color:var(--seal);border:2px solid var(--seal);border-radius:4px;padding:0 3px;transform:rotate(-8deg);background:rgba(246,239,224,.8)}
-.stampS.v{right:auto;left:6px;color:#4f7a3a;border-color:#4f7a3a}
+.stampS{position:absolute;top:4px;right:5px;font:800 13px "Gowun Batang",serif;color:var(--seal);border:2px solid var(--seal);border-radius:4px;padding:0 3px;transform:rotate(-8deg);background:rgba(246,239,224,.8)}
+.stampS.v{top:auto;bottom:6px;right:auto;left:6px;color:#4f7a3a;border-color:#4f7a3a}
+.card.sp.got .nth{right:auto;left:6px}
+.card.sp .ds{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#map .mkt.lk{fill:#6f6a60;font-size:15px}
 .outJ{flex:0 0 220px;align-self:center;font-size:13px;line-height:1.45;background:#fffaf0;border-radius:12px;padding:8px 10px;color:var(--mk)}
 #walk .wband{display:flex;gap:10px;align-items:center;background:rgba(246,239,224,.95);color:var(--mk);border-radius:14px;padding:10px 12px;max-width:320px;text-align:left;font-size:14.5px;line-height:1.5}
 #walk .wband b{display:block;color:var(--seal);font-size:13px}
@@ -1039,7 +1051,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .ex-top .mag svg{ width:19px; height:19px; display:block; }
 .ex-top .txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
 .ex-top .txt b{ font-size:14px; font-weight:800; line-height:1.15; letter-spacing:-.02em; color:#8f2f27; white-space:nowrap; }
-.ex-top .txt small{ overflow:hidden; text-overflow:ellipsis; font-size:11px; font-weight:600; line-height:1.2; letter-spacing:-.01em; color:#5c5040; white-space:nowrap; }
+.ex-top .txt small{ overflow:hidden; font-size:11px; font-weight:600; line-height:1.25; letter-spacing:-.01em; color:#5c5040; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:keep-all; }
+/* 6차: 들어온 직후 3초 화살표 강조 + 밀기 손짓 */
+.ex-panbtn.cue{ opacity:1 !important; transform:scale(1.15); box-shadow:0 0 0 3px rgba(166,57,47,.35),0 2px 10px rgba(30,20,10,.32); }
+.exSwipe{ position:absolute; left:50%; top:46%; z-index:30; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none; animation:exSwFade 2.6s ease forwards; }
+.exSwipe i{ width:34px; height:34px; border-radius:50%; background:rgba(252,248,238,.92); border:2px solid #a6392f; box-shadow:0 2px 10px rgba(0,0,0,.3); animation:exSwMove 1.2s ease-in-out 2; }
+.exSwipe span{ font-size:13px; font-weight:700; color:#fff; background:rgba(30,20,10,.62); padding:4px 10px; border-radius:12px; }
+@keyframes exSwMove{ 0%,100%{ transform:translateX(-44px) } 50%{ transform:translateX(44px) } }
+@keyframes exSwFade{ 0%{ opacity:0 } 12%,80%{ opacity:1 } 100%{ opacity:0 } }
 .ex-top .count{
   flex:0 0 auto; background:#a6392f; color:#fff6ea;
   font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif; font-size:11.5px; font-weight:700;
@@ -1133,7 +1152,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6"/></filter></svg>
 <div class="stage">
 <aside id="pres" aria-label="발표자 메뉴">
- <h1>제주신록 시연 앱 5차</h1>
+ <h1>제주신록 시연 앱 6차</h1>
  <p style="margin-top:6px">6차: 지도 허브(공간 9곳 · 거미줄 열림) · 모순 짚기 · 예 올리기 · 기록 2컷(神錄 낙관) · 인장 N / 8 · 곁말 · 현장 참배 · 방탈출 탐색. 이 패널은 발표자용이라 실제 앱에는 없습니다.</p>
  <h2>루트로 시작 (6차)</h2>
  <div class="row"><button type="button" id="pRouteS">삼승 루트로 시작</button><button type="button" id="pRouteJ">자청비 루트로 시작</button></div>
@@ -1144,14 +1163,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  <h2>현장 · 곁말</h2>
  <div class="row"><button type="button" id="pVisit">현장 참배 미리보기</button><button type="button" id="pVisitClr">참배 상태 지우기</button></div>
  <div class="row" style="margin-top:6px"><button type="button" id="pWhisper">곁말 미리보기</button><button type="button" id="pMute">소리 끄기</button></div>
- <h2>신들의 연락 (5차)</h2>
+ <h2>신들의 연락</h2>
  <div class="row"><button type="button" id="pPing">[신 연락 오기]</button><button type="button" id="pWx">날씨: 맑음</button></div>
  <h2>위치 흉내 (GPS 두 겹 확인)</h2>
  <div class="jump" id="jump"></div>
  <h2>시연 조건</h2>
  <div class="row"><button type="button" id="pYd">영등철 (음력 2월)</button><button type="button" id="pWin">게임 바로 성공</button></div>
  <div class="row" style="margin-top:6px"><button type="button" id="pReset">처음부터 다시</button></div>
- <h2>대화 · 친밀도 (3차)</h2>
+ <h2>대화 · 친밀도 (정 점수)</h2>
  <div class="row"><button type="button" id="pTalk">백주또와 이야기</button><button type="button" id="pLv">친밀도 다음 단계</button></div>
  <p class="fine">캐릭터는 모두 AI 생성 그림(수묵담채 v2, night-updates/characters-v2)입니다. 날씨는 시연용 예시예요. 신화 이야기는 원서 대조 전 초안이고, 의뢰 속 붉은 실 · 은비녀 · 수로처럼 게임을 위해 지은 부분은 화면에 '지은 이야기'로 표시합니다. 버스 정보와 걸리는 시간은 시연용 예시입니다. 지도는 제주 북동부를 단순하게 그린 것입니다.</p>
  <button type="button" id="presClose" class="btn g" style="display:none;margin-top:10px">닫기</button>
@@ -1168,6 +1187,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <button type="button" class="pill" id="bookBtn">신록 인장 0 / 7</button>
  </div>
  <button type="button" id="banner" aria-live="polite"></button>
+ <button type="button" id="hanra" hidden></button>
  <button type="button" id="ping" aria-live="polite"></button>
  <div class="bottom">
   <div id="say"></div>
@@ -1507,7 +1527,7 @@ function geoStart(){
 }
 function geoTick(){if(!document.querySelector('.ov.show'))home(true)}
 function drawMap(){
- const W=svg.clientWidth||390,H=svg.clientHeight||800,vw=HUB.x1-HUB.x0,vh=vw*H/W,cx=(HUB.x0+HUB.x1)/2,cy=HUB.cy+vh*.08;
+ const W=svg.clientWidth||390,H=svg.clientHeight||800,vw=(HUB.x1-HUB.x0)*1.16,vh=vw*H/W,cx=(HUB.x0+HUB.x1)/2,cy=HUB.cy+vh*.08;
  svg.setAttribute('viewBox',`${cx-vw/2} ${cy-vh/2} ${vw} ${vh}`);svg.classList.add('hub');
  const k=vw/430;
  let h=BASE;
@@ -1524,10 +1544,30 @@ function drawMap(){
   else h+=`<circle r="20" fill="#e6e1d6" stroke="#a49e92" stroke-width="3"/><path d="M-6 -1v-4a6 6 0 0 1 12 0v4" stroke="#8b857a" stroke-width="2.6" fill="none"/><rect x="-8" y="-1" width="16" height="12" rx="2.5" fill="#8b857a"/>`;
   if(vis)h+='<circle cx="-17" cy="-17" r="8" fill="#4f7a3a" stroke="#fff" stroke-width="2"/>';
   if(sel)h+=`<circle r="29" fill="none" stroke="#1F2421" stroke-width="3" stroke-dasharray="5 4"/>`;
-  h+=`<text class="mkt" y="${got?48:44}">${esc(sp.name)}</text></g>`;
+  // 6차: 열린 곳은 이름 그대로, 잠긴 곳은 자물쇠 + 짧은 약칭만 (390px에서 이름표가 겹치지 않게)
+  const lb=open?sp.name:(sp.short||String(sp.name).split(' ')[0].replace(/제주/,'').slice(0,4));
+  h+=`<text class="mkt${open?'':' lk'}" y="${got?48:44}">${esc(lb)}</text></g>`;
  });
  if(geoOk()&&!outsideJeju()&&geoFresh(120)){const u=C(S.geo.lng,S.geo.lat);h+=`<circle cx="${u[0]}" cy="${u[1]}" r="${Math.max(30,S.geo.acc/10)*k/3}" fill="#f0892b33" stroke="#f0892b88" stroke-width="${2*k}"/><circle cx="${u[0]}" cy="${u[1]}" r="${12*k}" fill="#f0892b" stroke="#fff" stroke-width="${4*k}"/>`}
  svg.innerHTML=h;
+ mapLabelFix();
+}
+/* 6차: 이름표 충돌 피하기 — 겹치면 아래·위로 14씩 비켜 보고, 지도 밖으로 나가면 안쪽으로 당김 */
+function mapLabelFix(){
+ const sr=svg.getBoundingClientRect();if(!sr.width)return;
+ const ts=[...svg.querySelectorAll('.mkt')].sort((a,b)=>(b.classList.contains('lk')?0:1)-(a.classList.contains('lk')?0:1));
+ const placed=[],ov=(r,q)=>Math.max(0,Math.min(r.right,q.right)-Math.max(r.left,q.left))*Math.max(0,Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top));
+ const marks=[...svg.querySelectorAll('.mk>circle:nth-of-type(2)')].map(c=>c.getBoundingClientRect());
+ ts.forEach(t=>{
+  const y0=+t.getAttribute('y');let best=null,bs=1e9;
+  // 겹친 넓이가 가장 적은 자리: 그대로 → 아래 14 → 위 14 → 아래 28 → 표지 위 → 표지 오른쪽·왼쪽 (겹친 넓이 + 옮긴 거리)
+  const C=[[0,0,'middle'],[0,14,'middle'],[0,-14,'middle'],[0,28,'middle'],[0,-(y0+30),'middle'],[30,-(y0-6),'start'],[-30,-(y0-6),'end']];
+  for(const [x,dy,an] of C){t.setAttribute('x',x);t.setAttribute('y',y0+dy);t.style.textAnchor=an;const r=t.getBoundingClientRect();const s=placed.reduce((a,q)=>a+3*ov(r,q),0)+marks.reduce((a,q)=>a+3*ov(r,q),0)+(Math.abs(dy)+Math.abs(x))*.5;if(s<bs){bs=s;best=[x,dy,an]}if(s===0)break}
+  t.setAttribute('x',best[0]);t.setAttribute('y',y0+best[1]);t.style.textAnchor=best[2];
+  let r=t.getBoundingClientRect();const pad=6;
+  if(r.left<sr.left+pad||r.right>sr.right-pad){const sc=r.width/(t.getBBox().width||r.width)||1,dx=r.left<sr.left+pad?(sr.left+pad-r.left):(sr.right-pad-r.right);t.setAttribute('x',(+t.getAttribute('x')||0)+dx/sc);r=t.getBoundingClientRect()}
+  placed.push(r);
+ });
 }
 svg.addEventListener('click',e=>{const m=e.target.closest('.mk');if(m)pick(m.dataset.id)});
 addEventListener('resize',()=>drawMap());
@@ -1548,7 +1588,31 @@ function cardHTML(id){
  const st=`style="--ac:${sp.accent};--acs:${sp.accentSoft}"`;
  if(!open)return`<button type="button" class="card sp lk" data-id="${id}" ${st}><span class="ct">${esc(sp.chapterTitle)}</span><span class="lock">🔒</span><span class="nm">${esc(sp.name)}</span><span class="why">${esc(sp.lockText)}</span></button>`;
  const next=ep&&((many&&eps.indexOf(ep)<eps.length-1&&!solvedEp(ep.id))||(!solvedEp(ep.id)&&!SCN.data.helpers.reqDone(ep,S)))?'<span class="why">다음 이야기 · 앞 이야기를 마치면 열려요</span>':'';
- return`<button type="button" class="card sp${got?' got':''}" data-id="${id}" ${st}>${badge}${nth}<span class="ct">${esc(sp.chapterTitle)}</span>${got?`<span class="face">${tkAv(g,'tk-av--sm')}</span>`:`<span class="q">${esc(g.name.slice(0,1))}</span>`}<span class="nm">${esc(sp.name)}</span>${far}${next}${got?'<span class="stampS">모심</span>':''}${vis?'<span class="stampS v">참배</span>':''}${sp.land==='book'?'<span class="ds">신록 속 · 책장 너머</span>':''}</button>`;
+ return`<button type="button" class="card sp${got?' got':''}" data-id="${id}" ${st}>${badge}${nth}<span class="ct">${esc(sp.chapterTitle)}</span>${got?`<span class="face">${tkAv(g,'tk-av--sm')}</span>`:`<span class="q">${esc(g.name.slice(0,1))}</span>`}<span class="nm">${esc(sp.name)}</span>${far}${next}${got?'<span class="stampS">모심</span>':''}${vis?'<span class="stampS v">참배</span>':''}${sp.land==='book'?'<span class="ds">책장 너머</span>':''}</button>`;
+}
+/* 6차: 9신 가호 — 이름과 한 줄 설명 (신록 책 카드 뒷면 · 홈 배너에 씀) */
+const SKILLS={
+ baekjutto:['붉은 실 잇기','핵심 단서에 붉은 실이 이어져 보여요'],
+ samseung:['생불꽃 되살리기','작은 놀이 시간이 다 돼 갈 때 5초를 더 살려 줘요 (한 번)'],
+ jacheongbi:['세경의 눈','모순 짚기에서 앞뒤가 다른 구절에 점선을 그어 줘요 (한 번)'],
+ seolmundae:['한라의 시선','홈 지도 위에 다음에 가 볼 만한 공간을 알려 줘요'],
+ yeongdeung:['바람 늦추기','작은 놀이 시간이 천천히 흐르고, 항아리 출렁임이 잦아들어요'],
+ yowang:['물길 살피기','추리 문제에서 틀린 답 하나를 흐리게 해 줘요 (한 번)'],
+ geunegit:['사냥꾼의 눈','작은 놀이가 시작될 때 맞는 쪽을 잠깐 반짝여 줘요'],
+ chilseong:['곳간의 넉넉함','예 올리기 첫 칸을 미리 채워 줘요 (한 번)'],
+ sibil:['열한 갈래 이야기','단서 출처를 펼쳐 보이고, 곁말이 더 자주 들려요 · 지은 이야기의 갈피도 알려 줘요']
+};
+const hasSk=g=>!!(S.col&&S.col[g])||S.buddy===g||S.g===g;
+function hanraLine(){
+ const el=$('#hanra');if(!el)return;
+ if(!SCN||!hasSk('seolmundae')){el.hidden=true;return}
+ let ids=SPACE_IDS().filter(id=>{if(!spaceOpen(id))return false;const ep=SCN.episodeFor(id);return ep&&!solvedEp(ep.id)&&SCN.data.helpers.reqDone(ep,S)});
+ if(geoOk()&&!outsideJeju())ids.sort((a,b)=>(geoD(SPC()[a])||1e9)-(geoD(SPC()[b])||1e9));
+ const id=ids.find(x=>x!==S.target)||ids[0];
+ if(!id){el.hidden=true;return}
+ const sp=SPC()[id];el.hidden=false;
+ el.innerHTML=`<i>✦</i> 한라의 시선 · ${esc(sp.name)}${jx(sp.name,'으로','로')} 가 보렴 <span style="margin-left:auto;color:#a6392f">›</span>`;
+ el.onclick=()=>{hush();pick(id)};
 }
 function home(fromGeo){
  drawMap();
@@ -1560,6 +1624,7 @@ function home(fromGeo){
  const td=todo(),bn=$('#banner');bn.classList.toggle('show',!!td);
  if(td){const i=td.text.indexOf(':');bn.innerHTML=`<b>${esc(td.text.slice(0,i+1))}</b>${esc(td.text.slice(i+1))}<span class="go">${esc(td.label)} ›</span>`;bn.onclick=()=>{hush();td.f()}}
  $('#busOnly').hidden=true;
+ hanraLine();
  const here=SPACE_IDS().find(id=>visitReady(id));
  const mt=$('#meet');mt.classList.toggle('show',!!here&&spaceOpen(here));
  if(here){const sp=SPC()[here];mt.textContent=S.visit&&S.visit[sp.godId]?`${sp.name} 이야기 열기`:'현장 참배';mt.onclick=()=>{hush();if(S.visit&&S.visit[sp.godId])enterSpace(here);else startVisit(here)}}
@@ -1745,6 +1810,7 @@ function encDraw(){
  liveStart(el);
  if(st==='bless'){
   sfx('drum');setTimeout(()=>sfx('seal'),90);if(LIVE.ctl)LIVE.ctl.happy(4200);
+  {const vs=$('#seal');if(vs)setTimeout(()=>vs.classList.add('go'),stillMode()?0:250)} // 6차: 참배 神錄 도장이 찍히게
   const sid=sp.id;$('#nx').onclick=()=>{closeEnc();enterSpace(sid)};$('#vMap').onclick=closeEnc;
  }
 }
@@ -1797,7 +1863,7 @@ function drawBook(focus){
    const seals=Object.values(S.seals||{}).filter(x=>x.god===g);
    if(!done)return`<button type="button" class="bcard emp" data-e="${sp.id}"><div class="in"><div class="fc"><div class="sil"><img src="${esc(godImg(g))}" alt=""><b>?</b></div><span class="nm" style="font-size:13px">${esc(sp.name||'')}</span><span class="ds" style="color:var(--gray)">${spaceOpen(sp.id)?'열려 있어요':esc(sp.lockText||'')}</span>${knots(g)}<span class="btn t" style="font-size:13px;padding:5px 10px;margin-top:6px">${spaceOpen(sp.id)?'이야기 열기':'잠김'}</span></div></div></button>`;
    return`<div role="button" tabindex="0" class="bcard${focus===g?' flip':''}" data-f="${g}" aria-label="${esc(o.name)} 카드 뒤집기"><div class="in"><div class="fc">${pic(o)}<span class="nm">${esc(o.name)}</span><span>${esc(sp.name||'')}</span><span style="color:var(--gray)">${esc(c?c.date:seals[0]?seals[0].date:'')}에 ${own?'수호':'모심'}</span>${knots(g)}<span class="ailbl">AI 생성 그림</span></div>
-   <div class="bk"><b>${esc(o.name)}</b>${seals.map(x=>`<span class="sealName">「${esc(x.line)}」</span>`).join('')}<span style="color:var(--gray);font-size:13px">${esc(SRC)}</span></div></div></div>${TALK[g]?`<button type="button" class="talkGo" data-talk="${g}">💬 ${esc(o.name)}${jx(o.name,'과','와')} 이야기 · 정 ${tkPts(g)}점 · ${tkSt(g).lv}단계 ${LVN[tkSt(g).lv]}</button>`:''}`}).join('')}</div>`;
+   <div class="bk"><b>${esc(o.name)}</b>${seals.map(x=>`<span class="sealName">「${esc(x.line)}」</span>`).join('')}<span style="color:var(--gray);font-size:13px">${esc(SRC)}</span>${SKILLS[g]?`<span class="skl"><b>✦ 가호 · ${esc(SKILLS[g][0])}</b>: ${esc(SKILLS[g][1])}</span>`:''}</div></div></div>${TALK[g]?`<button type="button" class="talkGo" data-talk="${g}">💬 ${esc(o.name)}${jx(o.name,'과','와')} 이야기 · 정 ${tkPts(g)}점 · ${tkSt(g).lv}단계 ${LVN[tkSt(g).lv]}</button>`:''}`}).join('')}</div>`;
  }
  $('#book').innerHTML=top+body;$('#book').scrollTop=0;
  $('#bkX').onclick=()=>{$('#book').classList.remove('show');home()};
@@ -1901,7 +1967,9 @@ function whisperPick(){
  const W=SCN&&SCN.data.whisper||{},VB=SCN&&SCN.data.visitBlessing||{};
  const pool=[...new Set([S.g||'samseung',...Object.keys(S.col||{}),S.buddy].filter(g=>g&&W[g]))];
  if(!pool.length)return null;
- const last=S.whisperLast||{},cand=pool.length>1?pool.filter(g=>g!==last.god):pool,god=cand[Math.floor(Math.random()*cand.length)];
+ const last=S.whisperLast||{};let cand=pool.length>1?pool.filter(g=>g!==last.god):pool;
+ if(hasSk('sibil')&&cand.includes('sibil'))cand=cand.concat(['sibil']); // 6차: 백조 십일도령의 가호 · 곁말 가중치
+ const god=cand[Math.floor(Math.random()*cand.length)];
  let lines=W[god].slice();if(S.visit&&S.visit[god]&&VB[god]&&VB[god].whisper)lines.push(VB[god].whisper);
  if(lines.length>1)lines=lines.filter(t=>t!==last.t);
  const t=lines[Math.floor(Math.random()*lines.length)];S.whisperLast={god,t};return{god,t};
@@ -2308,7 +2376,8 @@ $('#mineBtn').onclick=openMine;
 function reset(){clearTimeout(pushT);AUTH.mode=null;AUTH.id=null;S=fresh();SNAP=null;closeAll();closeMine();clearTimeout(pingT);$('#ping').classList.remove('show');$('#pYd').classList.remove('on');$('#mineBtn').hidden=true;hush();home();openGate()}
 $('#pReset').onclick=()=>{reset();presHide()};
 $('#pTalk').onclick=()=>{gateSkip();if(!S.started){S.started=true;S.comp=S.comp||'family';S.g=S.g||'samseung';save()}$('#start').classList.remove('show');if(!S.col.baekjutto){S.col.baekjutto={date:today(),place:'송당 본향당'};save();home()}closeAll();presHide();openTalk('baekjutto')};
-$('#pLv').onclick=()=>{if(!S.col.baekjutto){toast('먼저 백주또와 이야기를 열어 주세요');return}const T=tkSt('baekjutto');if(T.lv>=5){toast('이미 5단계예요');return}const gl=TALK.baekjutto.goal[T.lv];gl.k.forEach(([k])=>{if(k==='sibil'){if(!S.col.sibil)S.col.sibil={date:today(),place:'와흘 본향당'}}else T.done[k]=1});save();presHide();if(!TK)openTalk('baekjutto');else{drawTalk();checkUp()}};
+// 6차: '친밀도 다음 단계'도 정 점수 누적제로 — 다음 단계까지 모자란 만큼(최소 2) addJeong
+$('#pLv').onclick=()=>{if(!S.col.baekjutto){toast('먼저 백주또와 이야기를 열어 주세요');return}const T=tkSt('baekjutto'),lv=T.lv||1;if(lv>=JEONG_THRESHOLDS.length){toast('이미 5단계예요');return}const need=Math.max(2,JEONG_THRESHOLDS[lv]-tkPts('baekjutto'));presHide();if(!TK)openTalk('baekjutto');addJeong('baekjutto',need,'발표자');if(TK&&TK.id==='baekjutto'&&typeof drawTalk==='function')drawTalk()};
 const presHide=()=>$('#pres').classList.remove('show');
 $('#presBtn').onclick=()=>{$('#pres').classList.add('show');$('#presClose').style.display='block'};
 $('#presClose').onclick=presHide;

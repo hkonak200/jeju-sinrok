@@ -394,12 +394,12 @@
         bindZoom($('vnPanel'));
         narr(b.kind === 'witness' ? '귀 기울이기 · ' + b.title : '살피기 · ' + b.title, b.text, function () {
           var list = [{ tag: '살피기', t: '다음', f: next }];
-          if (window.SINROK_EXPLORE && SINROK_EXPLORE[ep.spaceId] && b.id === 'site2') list.push({ tag: '살피기', t: '현장을 한 번 더 둘러보기', f: function () { exploreThen(render); } });
+          if (window.SINROK_EXPLORE && SINROK_EXPLORE[SINROK_EXPLORE[ep.id] ? ep.id : ep.spaceId] && b.id === 'site2') list.push({ tag: '살피기', t: '현장을 한 번 더 둘러보기', f: function () { exploreThen(render); } });
           choices(list);
         });
       };
       // [14-5] site1에서는 2단 방탈출 탐색부터 (닫으면 원래 단서 흐름 그대로)
-      if (b.id === 'site1' && !E.explored && window.SINROK_EXPLORE && SINROK_EXPLORE[ep.spaceId]) {
+      if (b.id === 'site1' && !E.explored && window.SINROK_EXPLORE && (SINROK_EXPLORE[ep.id] || SINROK_EXPLORE[ep.spaceId])) {
         E.explored = 1; showPanel(null);
         gline({ s: '우리 아기, 현장을 천천히 둘러보자꾸나. 수상한 데가 보이면 눌러 보렴.', j: '현장 둘러보자! 수상한 데 보이면 바로 눌러 봐.' }, function () { exploreThen(show); });
         return;
@@ -408,7 +408,7 @@
     }
     function exploreThen(after) {
       window.onExploreClose = function () { window.onExploreClose = null; after(); };
-      if (!window.openExplore || !openExplore(E.ep.spaceId)) { window.onExploreClose = null; after(); }
+      if (!window.openExplore || !openExplore(window.SINROK_EXPLORE && SINROK_EXPLORE[E.ep.id] ? E.ep.id : E.ep.spaceId)) { window.onExploreClose = null; after(); }
     }
 
     function rGame(b) {
@@ -681,6 +681,7 @@
       sfx('cross');
       showPanel('<div class="sc-cut"><small>그 무렵, 다른 곳에서는… · ' + esc((x.cut && x.cut.place) || '') + '</small>' + ((x.cut && x.cut.lines) || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
         ((ep.unlockRel || []).length ? '<div class="sc-rel"><b>관계도에 새 연결이 생겼어요</b>' + ep.unlockRel.map(function (r) { return '<p>' + esc(api.nameOf(r.from)) + ' ─ ' + esc(api.nameOf(r.to)) + '<small>' + esc(r.memo) + '</small></p>'; }).join('') + '</div>' : '') +
+        (hasSkill('sibil') && ep.seal && ep.seal.storyNote ? '<div class="sc-tip">✦ 백조 십일도령의 가호 · 이야기 갈피: ' + esc(ep.seal.storyNote) + '</div>' : '') +
         (E.joined ? '<div class="sc-tip">🎗 ' + esc(api.nameOf(ep.seal.god)) + jx(api.nameOf(ep.seal.god), '이', '가') + ' 길동무가 되었어요 · 곁말 · 연락 · 대화가 열려요</div>' : '') +
         '<p class="sc-fine">' + esc(SC.ui.sourceLine) + '</p>');
       es.stage = 'done'; api.save();
@@ -689,12 +690,16 @@
       if (E.joined && SC.joinBuddy && SC.joinBuddy[ep.seal.god]) lines.push({ who: ep.seal.god, t: SC.joinBuddy[ep.seal.god] });
       if (nx.hint) lines.push({ who: 'guardian', s: nx.hint, j: nx.hintJ || toJ(nx.hint) });
       say(lines, function () {
+        // 6차: 1장(관계도 새 연결 확인) → '계속 ›' → 2장(다음 할 일 선택) — 선택지가 목록을 덮지 않게
+        choices([{ t: '계속 ›', cls: 'done', f: function () { showPanel(''); crossNext(); } }]);
+      });
+      function crossNext() {
         var list = [];
         if (nextEp && nextOpen) { var sp = SC.spaces[nextEp.spaceId]; list.push({ tag: '살피기', t: '📍 ' + sp.name + jx(sp.name, '으로', '로') + ' 가기', f: function () { var id = nextEp.spaceId; close(); api.goSpace(id); } }); }
         list.push({ tag: '귀 기울이기', t: api.nameOf(ep.godId) + jx(api.nameOf(ep.godId), '과', '와') + ' 이야기', f: function () { var g = ep.godId; close(); api.openTalk(g); } });
         list.push({ t: '책 띠로 돌아가기', f: close });
         choices(list);
-      });
+      }
     }
     /* 수호신 한 줄이 한 벌뿐일 때 자청 말투 어미로 바꿔 줌 (데이터에 j가 없을 때만) */
     function toJ(t) {
@@ -800,7 +805,9 @@
         var revive = hasSkill('samseung') && (S().g === 'samseung' || S().buddy === 'samseung') && !skillUsed('rv');
         return '<div class="sc-mgh"><b>' + esc(gd.prompt || gd.goal || '') + '</b><span id="scT" class="sc-time">' + api.icon('clock') + ' <em>' + time + '</em>초</span></div>' +
           (help ? '<p class="sc-help">✨ ' + esc(guardName() + jx(guardName(), '이', '가')) + ' 반짝이는 쪽을 알려 줘요</p>' : '') +
-          (revive ? '<button type="button" class="skillB sm" id="skRv">✦ 삼승할망의 가호 · 생불꽃 되살리기 (+5초)</button>' : '');
+          (revive ? '<button type="button" class="skillB sm" id="skRv">✦ 삼승할망의 가호 · 생불꽃 되살리기 (+5초)</button>' : '') +
+          (slow < 1 ? '<p class="sc-help sk">✦ 영등할망의 가호 · 바람이 시간을 늦춰 줘요</p>' : '') +
+          (hasSkill('geunegit') ? '<p class="sc-help sk">✦ 궤네깃또의 가호 · 사냥꾼의 눈이 맞는 쪽을 잠깐 비춰 줘요</p>' : '');
       };
       function bindRevive() { var r = $('skRv'); if (r) r.onclick = function (e) { e.stopPropagation(); useSkill('rv'); left += 5; sfx('chime'); r.remove(); var tEl = $('scT'); if (tEl) { tEl.classList.remove('warn'); tEl.querySelector('em').textContent = left; } }; }
       function countdown(onEnd) {
@@ -809,7 +816,7 @@
           if (!MG) return clearInterval(t); left--;
           if (tEl) { tEl.querySelector('em').textContent = Math.max(0, left); tEl.classList.toggle('warn', left <= 5); if (left <= 5 && left > 0) sfx('tick'); }
           if (left <= 0) { clearInterval(t); onEnd(); }
-        }, 1000);
+        }, (slow < 1 && gd.type !== 'balance') ? Math.round(1000 / slow) : 1000);   // 6차: 영등할망의 가호 · 바람 늦추기 (모든 시간 놀이)
         MG.timers.push(t);
       }
       function hunterHint(sel) { if (!hasSkill('geunegit')) return; var el = box.querySelector(sel); if (!el) return; el.classList.add('glow'); MG.timers.push(setTimeout(function () { if (el && !help) el.classList.remove('glow'); }, 1500)); }
@@ -1040,6 +1047,13 @@
         });
         bindRevive(); countdown(function () { again('물길이 아직 엇갈려 있어.'); });
       }
+      // 6차: 궤네깃또의 가호 · 사냥꾼의 눈 — 고르기·물결 말고 나머지 놀이에도
+      if (gd.type === 'sequence') hunterHint((gd.remove || []).length ? '.sc-pest' : '#scOrd [data-s="' + String(gd.order[0].t).replace(/"/g, '') + '"]');
+      else if (gd.type === 'rotate') hunterHint('.sc-pipe:not(.ok)');
+      else if (gd.type === 'balance') hunterHint('.sc-band');
+      else if (gd.type === 'trace') hunterHint('#scTrA');
+      else if (gd.type === 'match') hunterHint('.sc-card');
+      else if (gd.type === 'rhythm') hunterHint('[data-pad]');
     }
 
     /* ---------- 튜토리얼 · 책 ---------- */
@@ -1061,7 +1075,7 @@
       var shown = allRel().filter(function (r) { return r.id.indexOf('base-') === 0 ? !open[pair(r)] : rel[r.id]; });
       var known = {}; shown.forEach(function (r) { known[r.from] = known[r.to] = 1; });
       Object.keys(s.col || {}).forEach(function (k) { known[k] = 1; }); known[s.g || 'samseung'] = 1; if (s.buddy) known[s.buddy] = 1;
-      var svg = '<svg class="sc-map" viewBox="0 0 100 100" role="img" aria-label="신들의 관계도">' +
+      var svg = '<svg class="sc-map" viewBox="0 0 100 104" role="img" aria-label="신들의 관계도">' +
         shown.map(function (r) { var a = NODES[r.from], b = NODES[r.to]; if (!a || !b) return ''; return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>'; }).join('') +
         Object.keys(NODES).map(function (k) {
           var p = NODES[k], on = known[k];

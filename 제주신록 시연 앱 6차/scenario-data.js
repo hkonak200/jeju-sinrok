@@ -495,8 +495,8 @@
               why: '그 꽃은 병을 걷는 꽃이란다. 사람을 걷는 꽃이 아니야.'
             },
             {
-              t: '꽃밭 어귀를 봉인한다', ok: false, locked: true,
-              why: '신을 가두지 않습니다. 신록은 인연을 적는 책이지, 문을 잠그는 책이 아닙니다.'
+              t: '저승할망이 다시 못 오게 꽃밭 문을 닫아 건다', ok: false, locked: true,
+              why: '신을 막아서는 일은 하지 않아요. 신록은 신과 사람의 인연을 잇는 책이지, 문을 닫아 거는 책이 아니에요.'
             }
           ]
         },
@@ -1896,8 +1896,97 @@
 
   /* 대표 단서 컷 (07_단서컷) · 장면 일러스트 (06_일러스트) */
   var CLUE_IMG = { E1C2: 'songdang_thread', E2C1: 'seocheon_flower', EJC1: 'badang_basket', ESD2: 'gyorae_skirt', EYD1: 'chilmori_pouch', EYW4: 'hado_teawak', EGE2: 'gul_chest', ECL3: 'hamdeok_jar', ESB3: 'waeheul_candle' };
-  var ILLUS = { ep1: 'scene_songdang_thread', ep2: 'scene_flower_contest', epJ: 'scene_jacheongbi', ep4: 'scene_seolmundae', ep5: 'scene_yeongdeung', ep6: 'scene_yowang', ep7: 'scene_iron_chest', ep8: 'scene_chilseong', ep9: 'scene_waeheul_forest' };
-  var COVER = { ep2: 'scene_seocheon' };
+  var ILLUS = { ep1: 'scene_songdang_thread', ep2: 'scene_flower_contest', ep2b: 'scene_seocheon', epJ: 'scene_jacheongbi', ep4: 'scene_seolmundae', ep5: 'scene_yeongdeung', ep6: 'scene_yowang', ep7: 'scene_iron_chest', ep8: 'scene_chilseong', ep9: 'scene_waeheul_forest' };
+  var COVER = { ep2: 'scene_seocheon', ep2b: 'scene_seocheon' };
+
+  /* 6차 시연: 1:N 후속 이야기 — 서천꽃밭 2화 (ep2를 마치면 같은 공간에서 이어서 열림) */
+  EP.ep2b = {
+    id: 'ep2b', godId: 'samseung', spaceId: 'flowerfield', order: 2, requires: 'ep2',
+    bookNo: '신록 2장', chapter: '서천꽃밭', chapterTitle: '서천꽃밭 장', subtitle: '두 번째 이야기 · 나란히 핀 꽃',
+    title: '아침마다 자리를 옮기는 꽃 한 송이', tagline: '어귀 자리에 놓은 꽃이, 왜 아침이면 꽃사발 곁에 와 있을까?',
+    place: { id: 'flowerfield', name: '서천꽃밭', where: '신록 2장 · 꽃밭 어귀와 꽃사발 사이' },
+    when: '서천꽃밭 첫 이야기를 마친 뒤 · 언제나 체험 가능(시연)', minutes: '3~4분',
+    note: { from: '꽃밭지기', lines: [
+      '말씀대로 어귀에 저승할망 자리를 만들고 꽃 한 송이를 놓아 두었습니다.',
+      '그런데 아침마다 그 꽃이 삼승할망 꽃사발 곁으로 옮겨 와 있습니다.',
+      '누가 밤사이 몰래 옮기는 걸까요?'
+    ] },
+    guardianIntro: {
+      s: '어귀에 놓은 꽃이 자리를 옮긴다고? 할망 꽃밭에서 무슨 일인지 같이 가 보자꾸나.',
+      j: '꽃이 혼자 걸어 다닌대! 말도 안 돼. 누가 옮기는지 같이 가 보자!'
+    },
+    beats: [
+      { id: 'site1', kind: 'scene', title: '이슬 맺힌 길', text: '어귀 자리에서 꽃사발까지, 모래 위에 이슬방울이 한 줄로 떨어져 있다. 꽃을 손에 들고 천천히 걸어간 자국이다.', clue: 'E2BC1', gain: 'auto' },
+      { id: 'mg1', kind: 'game', game: 'mgTwoFlowers', title: '꽃사발 함께 채우기', before: '두 꽃이 한 사발에 설 수 있게, 꽃사발에 들어갈 것만 골라 보자.', clue: 'E2BC2' },
+      { id: 'site2', kind: 'scene', title: '꽃사발 곁', text: '삼승할망의 동백 곁에 옮겨 온 한 송이가 서 있다. 두 꽃대가 서로를 향해 살짝 기울어 있다.', clue: 'E2BC3', gain: 'auto' }
+    ],
+    clues: {
+      E2BC1: { id: 'E2BC1', name: '어귀에서 꽃사발까지 이슬 길', tag: 'made',
+        text: '어귀 자리에서 꽃사발까지 이슬방울이 한 줄로 이어진다. 꽃을 든 누군가가 밤마다 같은 길을 걸었다.',
+        source: '[연출] 이슬 길 — 지은 이야기', made: '이슬 길', key: true },
+      E2BC2: { id: 'E2BC2', name: '함께 피우는 꽃사발', tag: 'custom',
+        text: '불도맞이의 꽃사발은 쌀 사발에 꽃을 꽂아 올린다. 한 사발에 꽃 여러 가지가 함께 설 수 있다.',
+        source: '불도맞이의 꽃사발(쌀 사발+동백꽃) — 한국민족문화대백과 「불도맞이」' },
+      E2BC3: { id: 'E2BC3', name: '서로 기운 두 꽃대', tag: 'fact',
+        text: '꽃사발의 동백과 옮겨 온 한 송이가 서로를 향해 기울어 있다. 시든 데 없이 싱싱하다.',
+        source: '삼승할망과 저승할망(구삼승)의 꽃 피우기 겨루기 — 「삼승할망본풀이」 + [연출] 기운 꽃대', made: '기운 꽃대', key: true }
+    },
+    games: {
+      mgTwoFlowers: { type: 'pick', time: 25, prompt: '꽃사발에 들어갈 것만 골라 보자',
+        good: [ { t: '쌀 한 사발', em: '🍚' }, { t: '동백꽃', em: '🌼' }, { t: '맑은 물', em: '💧' } ],
+        bad: [
+          { t: '돌멩이', em: '🪨', why: '꽃사발엔 돌을 넣지 않는단다' },
+          { t: '마른 잎', em: '🍂', why: '시든 것은 꽃사발에 두지 않아' },
+          { t: '서리', em: '❄️', why: '서리는 꽃을 얼게 한단다' }
+        ],
+        hint: { s: '쌀 사발에 꽃을 꽂고 맑은 물을 곁들이는 거란다.', j: '쌀 사발에 꽃 꽂고, 맑은 물 곁들이면 돼!' },
+        source: '불도맞이의 꽃사발 — 한국민족문화대백과 「불도맞이」' }
+    },
+    probe: { speaker: '꽃밭지기', steps: [
+      { speaker: '꽃밭지기',
+        say: [ { t: '밤마다 누가' }, { t: '꽃을 훔쳐 가려다 놓고 간 겁니다.', lie: ['E2BC1', 'E2BC3'] } ],
+        hint: { s: '이슬 길이 어디서 끝나는지, 꽃이 어디에 서 있는지 보렴.', j: '이슬 길이 어디서 끝나는지, 꽃이 어디 서 있는지 봐 봐.' },
+        success: [ { who: 'guardian', s: '훔쳐 가려던 길이 아니구나. 꽃을 꽃사발 곁에 곱게 세워 두고 간 길이란다.', j: '훔쳐 가려던 게 아니야! 꽃사발 곁에 곱게 세워 두고 간 거잖아.' } ] }
+    ] },
+    deduction: [
+      { id: 'E2BQ1', q: '밤마다 꽃을 옮긴 이는 누구일까?',
+        options: [ { t: '꽃을 훔치려던 도둑', ok: false }, { t: '그 자리의 주인, 저승할망', ok: true }, { t: '바람', ok: false } ],
+        hint: { s: '이슬 길은 어귀 자리에서 시작된단다. 그 자리는 누구 자리였지?', j: '이슬 길은 어귀 자리에서 시작해. 그 자리 누구 자리였어?' } },
+      { id: 'E2BQ2', q: '꽃을 꽃사발 곁으로 옮긴 뜻은?',
+        options: [ { t: '자리가 마음에 안 들어서', ok: false }, { t: '겨루던 사이에서, 이제는 나란히 피우고 싶어서', ok: true }, { t: '꽃이 시들어서', ok: false } ],
+        hint: { s: '두 꽃대가 어느 쪽으로 기울었는지 보렴.', j: '두 꽃대가 어느 쪽으로 기울었는지 봐 봐.' } }
+    ],
+    resolution: { q: '그럼, 지금 무엇을 할까?', options: [
+      { t: '두 꽃을 한 꽃사발에 나란히 꽂아 준다', ok: true },
+      { t: '꽃을 다시 어귀로 돌려놓는다', ok: false, why: '그 아이가 밤마다 걸어온 마음을 되돌리는 일이란다.' },
+      { t: '어귀 자리를 없앤다', ok: false, locked: true, why: '한번 내어 준 자리는 거두지 않아요. 신록은 인연을 잇는 책이에요.' }
+    ] },
+    offer: { title: '한 사발에 두 꽃', prompt: '꽃사발을 함께 채워 보자.',
+      steps: [
+        { t: '쌀 한 사발을 놓는다', hint: '먼저 쌀 한 사발부터.' },
+        { t: '동백 곁에 옮겨 온 한 송이를 꽂는다', hint: '그다음 두 꽃을 나란히.' },
+        { t: '맑은 물 한 사발을 곁들인다', hint: '마지막은 맑은 물.' }
+      ],
+      success: [ { who: 'samseung', t: '어이구, 한 사발에 두 꽃이 서니 꽃밭이 환하구나.' } ],
+      wrong: '순서가 조금 다르네… 쌀 한 사발부터.' },
+    truth: [
+      { who: 'guardian', s: '꽃을 옮긴 건 도둑이 아니었구나. 어귀 자리에서 꽃사발까지, 밤마다 같은 길을 걸은 이가 있었지.', j: '도둑이 아니었어! 어귀 자리에서 꽃사발까지 밤마다 같은 길을 걸은 누가 있었던 거야.' },
+      { who: 'samseung', name: '삼승할망', t: '저승할망이 다녀갔구나. 겨루던 꽃을 내 꽃 곁에 세워 두고 갔어. …이제는 나란히 피우고 싶다는 뜻이겠지.' },
+      { who: 'samseung', name: '삼승할망', t: '좋다. 내 꽃사발에 그 아이 꽃 한 송이 자리를 두마. 이승 꽃 곁에 저승 꽃 하나, 그래야 꽃밭이 온전하지.' }
+    ],
+    seal: { ask: '이 일도 신록에 적어도 될까요?', god: 'samseung',
+      permission: '적어라. 겨루던 두 꽃이 한 사발에 섰다고.',
+      line: '겨루던 두 꽃이 한 사발에 나란히 섰다.', chapter: '서천꽃밭', no: 3,
+      storyNote: '이슬 길·옮겨 온 꽃 한 송이·기운 꽃대는 지은 이야기' },
+    unlockRel: [],
+    crossover: {
+      cut: { place: '꽃밭 어귀', lines: [
+        '어귀 자리는 비어 있지만, 쓸쓸하지 않다.',
+        '꽃사발에는 동백 곁에 낯선 꽃 한 송이가 나란히 서 있다.'
+      ] },
+      next: { spaceId: 'songdang', godId: 'baekjutto', hint: '송당의 어머니가 아들에게 맨 실도 보러 가자꾸나.' }
+    }
+  };
 
   /* 5차 ep1·ep2 를 v6 형식으로 (수호신 대사 {s,j} · 신 대사 {who,t}) */
   function toV6(ep) {
@@ -2176,4 +2265,21 @@ window.SINROK_EXPLORE = {
         say: { s: '어이구, 밤인데도 이렇게 환하구나. 누가 여기를 오래도록 돌봐 온 걸까.', j: '와, 밤에도 이렇게 빨갛네! 괜히 크게 말하면 깨질 것 같아.' } }
     ]
   }
+};
+
+/* 6차 시연: 서천꽃밭 2화(ep2b) 전용 탐색 — 같은 그림, 다른 단서 2곳 */
+window.SINROK_EXPLORE.ep2b = {
+  name: '서천꽃밭 · 두 번째', god: '삼승할망', ep: 'ep2b',
+  bg: 'img/bg/bg_seocheon_ink.png',
+  site: { x: 37, y: 42, label: '꽃밭 어귀 · 꽃사발' },
+  img: 'img/explore/explore_flowerfield.png',
+  alt: '서천꽃밭 어귀 클로즈업 — 이슬 길과 꽃사발',
+  spots: [
+    { id: 'dew', x: 40, y: 84, name: '어귀에서 이어진 이슬 길', clue: 'E2BC1',
+      text: '젖은 모래 위로 이슬방울이 꽃사발 쪽으로 한 줄 이어진다.',
+      say: { s: '어이구, 누가 꽃을 들고 이 길을 걸었을까. 이슬이 어디로 가는지 따라가 보렴.', j: '봐 봐, 이슬이 줄지어 있어! 누가 꽃 들고 걸어간 길 같아.' } },
+    { id: 'pair', x: 42, y: 29, name: '꽃사발 곁의 낯선 한 송이', clue: 'E2BC3',
+      text: '동백 곁에 낯선 꽃 한 송이가 서 있다. 두 꽃대가 서로 기울어 있다.',
+      say: { s: '내 동백 곁에 꽃 하나가 와 있구나. 두 꽃이 어느 쪽을 보고 있는지 보렴.', j: '동백 옆에 꽃이 하나 더 있어! 둘이 서로 쳐다보는 것 같지 않아?' } }
+  ]
 };

@@ -17,7 +17,7 @@
   /* 6차 수정: 숨은 단서 찾기 — 2단계 B의 물건 자리는 처음엔 보이지 않는다.
      구석구석 눌러 찾고, 헛짚으면 먹물 물결만. 세 번 헛짚거나 14초 동안 못 찾으면(또는 '귀띔'을 누르면)
      수호신이 '그 근처'를 넓게 한 번 반짝여 준다 (정확한 점이 아니라 근처). */
-  var miss = 0, idleT = null, HINT_IDLE = 14000;
+  var miss = 0, idleT = null, HINT_IDLE = 8000;
   var FOUND_INNER = function () {
     return '<span class="halo"></span><span class="ring"></span><span class="core"><span class="stamp">✓</span></span><span class="tag">발견</span>';
   };
@@ -157,13 +157,30 @@
     ex.hidden = false; ex.setAttribute('aria-hidden', 'false');
     miss = 0; exIdle();
     exUpdateUi();
-    // 처음엔 현장 지점이 화면 가운데 오도록 패닝 위치를 맞춰 둔다 (거기서 좌우로 더 밀어 둘러봄)
+    // 6차: 처음엔 첫 현장 지점이 화면 가로 40~60% 안에 오도록 맞춰 시작 (첫 살피기에서 막히지 않게)
     requestAnimationFrame(function () {
-      var max = Math.max(0, el.panA.scrollWidth - el.panA.clientWidth);
-      el.panA.scrollLeft = data.site.x < 50 ? max : 0;   // 6차 수정: 지점에서 먼 쪽부터 둘러보게
+      var max = Math.max(0, el.panA.scrollWidth - el.panA.clientWidth), w = el.panA.clientWidth;
+      var sx = data.site.x / 100 * el.panA.scrollWidth, off = data.site.x < 50 ? 0.58 : 0.42;
+      el.panA.scrollLeft = Math.max(0, Math.min(max, sx - w * off));
+      exPanCue();
     });
     exSfx('wind');   // ← 공간별 현장음(wind·wave·rain)로 바꿔도 좋음
     return true;
+  }
+
+  // 6차: 들어온 뒤 3초 동안 좌우 화살표를 또렷하게 + 밀기 손짓 한 번
+  function exPanCue() {
+    var on = [el.panL, el.panR].filter(Boolean);
+    on.forEach(function (b) { b.classList.add('cue'); b.style.opacity = '1'; });
+    if (el.panA && !exStill() && !ex.querySelector('.exSwipe')) {
+      var s = document.createElement('div'); s.className = 'exSwipe'; s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '<i></i><span>좌우로 밀어 봐요</span>';
+      ex.appendChild(s); setTimeout(function () { s.remove(); }, 2600);
+    }
+    setTimeout(function () {
+      on.forEach(function (b) { b.classList.remove('cue'); });
+      if (el.panA) el.panA.dispatchEvent(new Event('scroll'));
+    }, 3000);
   }
 
   function closeExplore() {
