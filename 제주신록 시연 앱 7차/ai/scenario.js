@@ -379,7 +379,7 @@
       if (on) setTimeout(function () { if (bg) bg.classList.remove('look'); }, 2600);
     }
     function siteSound() {
-      var s = E.ep.spaceId, m = { hado: 'wave', kimnyeong_badang: 'wave', chilmori: 'wind', waeheul: 'wave', hamdeok: 'wave', gyorae: 'wind', songdang: 'wind', kimnyeong_gul: 'wave', flowerfield: 'rain' };
+      var s = E.ep.spaceId, m = { hado: 'wave', kimnyeong_badang: 'wave', chilmori: 'wind', waeheul: 'wind', hamdeok: 'wave', gyorae: 'wind', songdang: 'wind', kimnyeong_gul: 'wave', flowerfield: 'rain' };
       sfx(m[s] || 'wind');
     }
     function rScene(b) {

@@ -9,7 +9,7 @@
  *   ep6 하도   : mg1 mgTrashPick→EYW2 · mg2 mgTeawak→EYW4               | pairQ E6P  = EYW1+EYW3
  *   ep7 김녕굴 : mg1 mgChestFloat→EGE2 · mg2 mgDotsje→EGE4 (새 rhythm)  | pairQ E7P  = EGE1+EGE4
  *   ep8 함덕   : mg1 mgGrainPick→ECL2 (새 match) · mg2 mgJujeoriCover→ECL4 | pairQ E8P = ECL1+ECL3
- *   ep9 와흘   : mg1 mgCountBirds→ESB2 (새 rhythm) · mg2 mgAltarOrder→ESB4 | pairQ E9P = ESB3+ESB4
+ *   ep9 와흘   : mg1 mgCountBirds→ESB2 (팽나무 바람 rhythm) · mg2 mgAltarOrder→ESB4 | pairQ E9P = ESB3+ESB4
  * 합계: bridge 19 · offerPrompt 9 · pairQ 9 · games 4
  * 새 놀이 4개에는 beat.before 를 바꿀 때 쓸 `before` 문구도 함께 넣어 둠 (옛 문구가 ‘눌러 모아/골라’라 새 방식과 어긋남).
  */
@@ -263,23 +263,23 @@ window.SINROK_PATCH = {
       time: 30
     },
 
-    /* ep9 십일도령 — 새소리 따라 부르기 */
+    /* ep9 십일도령 — 팽나무 바람 소리 따르기 (7차 고증: 백조는 새가 아니라 어머니 금백조의 이름 — 새 모티프 뺌) */
     mgCountBirds: {
       type: 'rhythm',
-      title: '신목의 새소리 따라 하기',
-      before: '출입문 밖 신목에 새가 날아왔다. 새가 우는 차례를 듣고 따라 불러 보자.',
-      prompt: '새가 짧게, 길게 우는 차례를 듣고 그대로 따라 불러 보자.',
+      title: '팽나무 바람 소리 따르기',
+      before: '출입문 밖에서 신목 팽나무 두 그루를 올려다보자. 바람이 잎을 흔드는 차례를 듣고 따라 해 보자.',
+      prompt: '바람이 잎을 짧게, 길게 흔드는 차례를 듣고 그대로 따라 해 보자.',
       pads: [
-        { t: '짧게', ic: 'bird' },
-        { t: '길게', ic: 'feather' }
+        { t: '살랑 (짧게)', ic: 'leaf' },
+        { t: '쏴아 (길게)', ic: 'wind' }
       ],
       rounds: [
         [0, 0, 1],
         [0, 1, 0, 1],
         [1, 0, 0, 1, 0]
       ],
-      hint: { s: '짧은 소리와 긴 소리를 손가락으로 세며 들어 보렴.', j: '짧게, 길게 — 손가락으로 세면서 들어 봐!' },
-      source: '와흘 신목 팽나무 — 자리를 달리한 두 제단'
+      hint: { s: '살랑은 짧게, 쏴아는 길게. 손가락으로 세며 들어 보거라.', j: '살랑은 짧게, 쏴아는 길게! 손가락으로 세면서 들어 봐.' },
+      source: '와흘 신목 팽나무(만년폭낭) 두 그루 — 바람 위·아래로 자리를 달리한 두 제단 + [연출] 바람 소리'
     }
   }
 };

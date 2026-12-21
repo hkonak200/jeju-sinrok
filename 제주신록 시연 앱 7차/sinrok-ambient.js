@@ -32,7 +32,7 @@
 
    ── 공간 id 9 ────────────────────────────────────────────────────────────
    flowerfield(서천꽃밭) · kimnyeong_badang(김녕 바당밭) · songdang(송당 본향당)
-   waeheul(와흘 밤바다) · kimnyeong_gul(김녕 궤네기동굴) · hado(하도 바닷가·불턱)
+   waeheul(와흘 본향당) · kimnyeong_gul(김녕 궤네기동굴) · hado(하도 바닷가·불턱)
    chilmori(칠머리당) · hamdeok(함덕 해변) · gyorae(교래 한라산·오름)
    ========================================================================== */
 (function (global, factory) {
@@ -114,20 +114,22 @@
       ]
     },
 
-    /* ── 와흘 밤바다 : 달빛 아래 은빛 물결 반짝임 ── */
+    /* ── 와흘 본향당 : 해 질 녘 제단 둘레의 촛불 금빛 + 팽나무 잎새와 저녁 먼지 ── */
     waeheul: {
-      name: '와흘 밤바다', bg: 'bg_nightsea_ink.png', pos: '55% 50%', theme: '#2e4a78', seed: 404, staticT: 4.2,
+      name: '와흘 본향당', bg: 'bg_waeheul.png', pos: '36% 50%', theme: '#2e4a78', seed: 404, staticT: 5.2,
       fx: [
-        { k: 'glow', x: 63.5, y: 15.5, w: 14, h: 25, c: 'rgba(222,236,255,.50)', o: .8, anim: 'sra-breathe', d: 8 },
-        { k: 'column', x: 63, y: 58, w: 17, h: 26, c: 'rgba(212,230,255,.30)', o: .9, anim: 'sra-shimmer', d: 5.5 }
+        { k: 'glow', x: 31, y: 63, w: 22, h: 26, c: 'rgba(255,190,96,.26)', o: .82, anim: 'sra-breathe', d: 9 },
+        { k: 'glow', x: 55, y: 68, w: 12, h: 18, c: 'rgba(255,196,110,.22)', o: .78, anim: 'sra-breathe', d: 11, delay: -3 },
+        { k: 'glow', x: 78, y: 40, w: 30, h: 24, c: 'rgba(255,214,150,.18)', o: .72, anim: 'sra-breathe', d: 13, delay: -5 },
+        { k: 'band', x: 52, y: 50, w: 76, h: 8, c: 'rgba(236,229,214,.55)', o: .30, anim: 'sra-drift', d: 58, dx: 4, delay: -10 }
       ],
       parts: [
-        { type: 'glint', n: 24, blend: 'lighter', colors: ['#eaf3ff', '#cfe2fa', '#ffffff', '#bcd4f0'], size: [8, 20],
-          reg: [[0.48, 0.49, 0.76, 0.71, 1]], vx: [-.004, .006], vy: [0, 0],
-          sway: [1, 3], sw: [.5, 1.2], alpha: [.24, .78], tw: [1.4, 3.4] },
-        { type: 'glint', n: 18, blend: 'lighter', colors: ['#eaf3ff', '#cfe2fa', '#ffffff', '#c2d8f4'], size: [6, 16],
-          reg: [[0.26, 0.48, 0.97, 0.72, 1]], vx: [-.005, .007], vy: [0, 0],
-          sway: [1, 3], sw: [.5, 1.2], alpha: [.20, .62], tw: [1.2, 3.0] }
+        { type: 'seed', n: 9, blend: 'source-over', colors: ['#c9a45a', '#b98b3c', '#8e9a5a', '#a7b072'], size: [4.5, 8.5],
+          reg: [[0.06, 0.12, 0.92, 0.70, 1]], vx: [.012, .036], vy: [.010, .030],
+          sway: [10, 24], sw: [.5, 1.2], rot: [-1.2, 1.2], alpha: [.50, .88], tw: [.4, 1.1] },
+        { type: 'dust', n: 20, blend: 'source-over', colors: ['#f0c060', '#e0a944', '#f7d88a'], size: [2.2, 4.2],
+          reg: [[0.08, 0.28, 0.72, 0.78, 1]], vx: [-.006, .009], vy: [-.008, .004],
+          sway: [5, 12], sw: [.4, 1.0], alpha: [.35, .72], tw: [.5, 1.5] }
       ]
     },
 

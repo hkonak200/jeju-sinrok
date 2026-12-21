@@ -1597,7 +1597,7 @@
   EP.ep9 = {
     id: 'ep9', godId: 'sibil', spaceId: 'waeheul', order: 1, requires: 'ep1',
     bookNo: '신록 6장', chapter: '숲길',
-    chapterTitle: '밤바다 장', subtitle: '십일도령의 제단',
+    chapterTitle: '숲길 장', subtitle: '십일도령의 제단',
     title: '바람 아래 제단', tagline: '도령이 부인을 내치고, 사람들은 부인을 잊었을까?',
     place: { id: 'waeheul', name: '와흘 본향당', where: '조천읍 와흘리 · 출입문 밖' },
     when: '언제나 (해 질 무렵이면 더 좋다)', minutes: '7~9분',
@@ -1607,32 +1607,32 @@
       '두 제단 사이에 길이 없어요. 바람만 지나갑니다.'
     ] },
     guardianIntro: {
-      s: '와흘 본향당이구나. 밤바다가 가까이 보이는구나. 문 밖에서 조용히 인사하자꾸나. …제단이 둘이나 있구나.',
+      s: '와흘 본향당이구나. 팽나무 두 그루가 하늘을 덮었구나. 문 밖에서 조용히 인사하자꾸나. …제단이 둘이나 있구나.',
       j: '우와, 저 팽나무 두 그루! 그 아래 제단이 두 개나 있어. 한쪽은 크고, 한쪽은 작고… 왜 한 곳에만 상이 오르지?'
     },
     beats: [
       { id: 'site1', kind: 'scene', title: '두 제단의 자리', text: '큰 제단은 남향 세 단, 작은 제단은 동쪽 구석. 두 신이 한 당에 자리를 달리해 앉았다 — 동당이좌.', clue: 'ESB1',
         angle: { s: '한 당에 자리를 달리 앉았어도, 둘 다 마을 아이들을 지키는 자리란다.', j: '제단 자리가 다른 건 상 차리는 법이 달라서야. 고기 금기를 지키는 쪽과 아닌 쪽, 일하는 순서가 갈린 거지.' } },
-      { id: 'mg1', kind: 'game', game: 'mgCountBirds', title: '신목에 날아온 새 세기', before: '출입문 밖에서 보이는 신목에 새가 날아왔다. 새만 눌러 세어 보자.', clue: 'ESB2' },
+      { id: 'mg1', kind: 'game', game: 'mgCountBirds', title: '팽나무 바람 소리 따르기', before: '출입문 밖에서 신목 팽나무 두 그루를 올려다보자. 바람이 잎을 흔드는 소리를 듣고 따라 해 보자.', clue: 'ESB2' },
       { id: 'site2', kind: 'scene', title: '작은 제단의 지전과 물색', text: '작은 제단 옆 신목 가지에 지전·소지·색동천이 걸려 있고, 제단 위에 사발시루·돌래떡·구운 생선·삶은 달걀·과일·채소·술이 오른다.', clue: 'ESB3' },
       { id: 'mg2', kind: 'game', game: 'mgAltarOrder', title: '제단에 올릴 차례', before: '작은 제단의 제물을 같은 차례로 놓아 보자.', clue: 'ESB4' }
     ],
     clues: {
       ESB1: { id: 'ESB1', name: '두 제단의 자리', tag: 'fact', text: '큰 제단은 남향 세 단, 작은 제단은 동쪽 구석. 두 신이 한 당에 자리를 달리해 앉았다 — 동당이좌.', source: '[원전] 제단 두 곳 / 동당이좌형(한국민속대백과 「와흘본향당」·제주의소리 427377, 2024)', key: true },
-      ESB2: { id: 'ESB2', name: '신목에 똬리 튼 바람', tag: 'custom', text: '새들이 큰 제단 쪽이 아니라 작은 제단 쪽 나무에 많이 앉는다. 가지가 작은 제단 쪽으로 더 넓게 뻗어 있다.', source: '[관행·관찰] 와흘 신목 팽나무 가지가 대부분 서정승 따님 제단 쪽으로 뻗어 있다(현장 기록 2018) + [연출] 새 세기', made: '새 세기' },
+      ESB2: { id: 'ESB2', name: '신목에 똬리 튼 바람', tag: 'custom', text: '바람이 불 때마다 팽나무 잎은 큰 제단 쪽보다 작은 제단 쪽에서 더 오래 떨린다. 가지가 작은 제단 쪽으로 더 넓게 뻗어 있다.', source: '[관행·관찰] 와흘 신목 팽나무 가지가 대부분 서정승 따님 제단 쪽으로 뻗어 있다(현장 기록 2018) + [연출] 잎 떨리는 소리', made: '새 세기' },
       ESB3: { id: 'ESB3', name: '작은 제단의 지전과 물색', tag: 'fact', text: '작은 제단 옆 신목 가지에 지전·소지·색동천이 걸려 있고, 제단 위에 사발시루·돌래떡·구운 생선·삶은 달걀·과일·채소·술이 오른다.', source: '[원전] 서정승 따님 제단 진설·지전·소지·물색 / 공식 제사는 본향제단에만 제물, 평소 기원은 처신께(제주의소리 427377, 2024)', key: true },
       ESB4: { id: 'ESB4', name: '바람 위와 바람 아래', tag: 'fact', text: '바람은 큰 제단(하늬바람 쪽)에서 작은 제단(마파람 쪽)으로 분다. 임신 중 고기 금기를 깨자 바람 아래로 내려앉게 했다.', source: '[원전] 바람 위/아래 — 고기를 먹어 부정한 신은 바람 아래(제주투데이 「제주신화산책」·한국민속대백과 「와흘본향당」)', key: true }
     },
     games: {
       mgCountBirds: {
         type: 'pick', time: 25,
-        prompt: '출입문 밖에서 보이는 신목에 새가 날아왔다. 새만 눌러 세어 보자.',
-        good: [ { t: '새', em: '🐦' } ],
+        prompt: '신목 팽나무에 떨어진 잎만 주워 모아 보자.',
+        good: [ { t: '팽나무 잎', em: '🍃' } ],
         bad: [
-          { t: '벌', em: '🐝', why: '날개가 있는 새만 세요. 벌은 아니에요.' },
-          { t: '낙엽', em: '🍂', why: '날개가 있는 새만 세요. 낙엽은 아니에요.' }
+          { t: '돌멩이', em: '🪨', why: '잎만 주워요. 돌담 돌은 그대로 두자.' },
+          { t: '지전', em: '📜', why: '지전은 신께 올린 것이야. 그대로 두자.' }
         ],
-        hint: { s: '날개가 있는 새만 세렴. 벌과 낙엽은 아니란다.', j: '날개가 있는 새만 세는 거야. 벌이랑 낙엽은 아니잖아!' },
+        hint: { s: '팽나무 잎만 줍거라. 돌과 지전은 그대로 두는 거란다.', j: '팽나무 잎만 주워! 돌이랑 지전은 그대로 둬.' },
         source: '와흘 신목 팽나무 — 자리를 달리한 두 제단'
       },
       mgAltarOrder: {
@@ -1762,7 +1762,7 @@
       '곡식 한 톨도 허투루 버리지 않는단다. 네 마음도 그렇게 다뤄 주렴.'
     ],
     sibil: [
-      '…조용히 걷는 걸 좋아하는군. 나도 밤바다가 조용할 때가 제일 좋다.',
+      '…조용히 걷는 걸 좋아하는군. 나도 해 질 무렵 팽나무 그늘이 제일 좋다.',
       '활을 쏘던 시절이 있었지. 지금은… 네 걸음이 더 보고 싶구나.',
       '어머니께서는 아무에게도 말하지 않으신단다. 나도 그 마음을 조금 닮아 있었다.'
     ]
@@ -1810,7 +1810,7 @@
       whisper: '서무오름 아래 모래에 남은 네모 자국, 보이니? 그게 우리가 먼 바다를 건너온 자리란다.'
     },
     sibil: {
-      line: [ '…와흘에 온 걸 환영한다.', '해 질 무렵이면 이곳 바람이 밤바다 냄새를 싣고 온단다.', '문 밖에서만, 조용히 인사하자.' ],
+      line: [ '…와흘에 온 걸 환영한다.', '해 질 무렵이면 이곳 바람이 풋풋한 들내음을 싣고 온단다.', '문 밖에서만, 조용히 인사하자.' ],
       whisper: '저 두 팽나무 아래, 두 제단이 보이나. 이제는 그 사이에 길이 있지.'
     }
   };
@@ -1973,7 +1973,7 @@
     flowerfield: SP({ id: 'flowerfield', godId: 'samseung', name: '서천꽃밭', area: '신록 속 · 책장 너머', where: '꽃밭 어귀 (지도 위 실제 장소 아님)', chapterTitle: '서천꽃밭 장', chapter: '서천꽃밭', bookNo: '신록 2장', ll: null, land: 'book', accent: '#e39aa5', accentSoft: '#f7dfe3', bgImg: 'img/bg/bg_seocheon_ink.png', dang: false, lockText: '바당밭의 씨앗이 꽃밭으로 이어져요' }),
     kimnyeong_badang: SP({ id: 'kimnyeong_badang', godId: 'jacheongbi', name: '김녕 바당밭', area: '구좌읍 김녕리', where: '김녕 성세깃당 바당밭 · 동김녕 바닷가', chapterTitle: '바당밭 장', chapter: '바다', bookNo: '신록 5장', ll: [126.75550, 33.55790], accent: '#7fa05a', accentSoft: '#efe9d8', bgImg: 'img/bg/bg_kimnyeong_badang.png', dang: false, lockText: '요왕의 잔치가 끝나면 바당밭 길이 열려요' }),
     songdang: SP({ id: 'songdang', godId: 'baekjutto', name: '송당 본향당', area: '구좌읍 송당리', where: '당오름 기슭 · 출입문 밖', chapterTitle: '오름 장', chapter: '오름', bookNo: '신록 3장', ll: [126.7895, 33.4625], accent: '#b23a32', accentSoft: '#f0dcc0', bgImg: 'img/bg/bg_songdang.png', dang: true, lockText: '' }),
-    waeheul: SP({ id: 'waeheul', godId: 'sibil', name: '와흘 본향당', area: '조천읍 와흘리', where: '출입문 밖', chapterTitle: '밤바다 장', chapter: '숲길', bookNo: '신록 6장', ll: [126.6975, 33.4915], accent: '#2e4a78', accentSoft: '#e6d8b0', bgImg: 'img/bg/bg_nightsea_ink.png', dang: true, lockText: '송당의 아들 이야기를 들으면 열려요' }),
+    waeheul: SP({ id: 'waeheul', godId: 'sibil', name: '와흘 본향당', area: '조천읍 와흘리', where: '출입문 밖', chapterTitle: '숲길 장', chapter: '숲길', bookNo: '신록 6장', ll: [126.6975, 33.4915], accent: '#2e4a78', accentSoft: '#e6d8b0', bgImg: 'img/bg/bg_waeheul.png', dang: true, lockText: '송당의 아들 이야기를 들으면 열려요' }),
     kimnyeong_gul: SP({ id: 'kimnyeong_gul', godId: 'geunegit', name: '김녕 궤네기동굴', area: '구좌읍 김녕리', where: '동굴 입구 철문 밖 팽나무 앞', chapterTitle: '동굴 장', chapter: '바다', bookNo: '신록 5장', ll: [126.75265, 33.54885], accent: '#3a4a5c', accentSoft: '#f3d2b0', bgImg: 'img/bg/bg_kimnyeong_gul.png', dang: true, lockText: '붉은 실의 주인을 먼저 찾아가요' }),
     hado: SP({ id: 'hado', godId: 'yowang', name: '하도 바닷가', area: '구좌읍 하도리', where: '해녀박물관 앞 해안 · 불턱', chapterTitle: '하도 바다 장', chapter: '바다', bookNo: '신록 5장', ll: [126.8615, 33.5215], accent: '#2f8f8d', accentSoft: '#d3ebe5', bgImg: 'img/bg/bg_hado.png', dang: false, lockText: '꽃밭에 물을 부은 이가 누군지 알면 열려요' }),
     chilmori: SP({ id: 'chilmori', godId: 'yeongdeung', name: '칠머리당', area: '제주시 건입동', where: '사라봉 아래', chapterTitle: '바람 장', chapter: '바다', bookNo: '신록 5장', ll: [126.5455, 33.5185], accent: '#3a8d8f', accentSoft: '#e1ecd2', bgImg: 'img/bg/bg_chilmori.png', dang: true, lockText: '영등할망은 음력 2월에만 오신단다 (시연은 영등철 버튼)' }),
@@ -2347,25 +2347,23 @@ window.SINROK_EXPLORE = {
   },
   waeheul: {
     name: '와흘 본향당', god: '백조 십일도령', ep: 'ep9',
-    bg: 'img/bg/bg_nightsea_ink.png',
-    site: { x: 30, y: 60, label: '바닷가 바위' },
+    bg: 'img/bg/bg_waeheul.png',
+    site: { x: 31, y: 69, label: '팽나무 아래 제단' },
     img: 'img/explore/explore_waeheul.png',
-    alt: '와흘 본향당 클로즈업 — 동백나무 아래 제단 돌판·흰 백조 깃털·맑은 놋그릇',
+    alt: '와흘 본향당 클로즈업 — 팽나무 가지 아래 3단 현무암 판석 제단·동쪽 작은 제단·이끼 낀 돌담 위 놋그릇',
     spots: [
-      { id: 'altar',    x: 42, y: 61, name: '동백나무 아래 제단 돌판',     clue: 'ESB1',
-        text: '동백나무 아래 넓적한 돌판. 그 위에 붉은 꽃잎이 떨어져 있다.',
-        say: { s: '어이구, 여기가 사람들이 인사 올리던 자리구나. 돌이 낡은 걸 보니 세월이 꽤 흘렀구나.', j: '어? 여기가 사람들이 절하던 곳이야? 근데 왜 이렇게 쓸쓸해 보이지…' } },
-      { id: 'feather',  x: 54, y: 55, name: '떨어진 흰 백조 깃털',         clue: null,
-        text: '돌판 위에 흰 깃털 두 개가 나란히 놓였다. 깃대가 길고 곧다.',
-        say: { s: '어이구, 누가 여기다 두고 간 걸까. 밤바람에 실려 온 것치고는 너무 가지런하구나.', j: '와, 진짜 새 거 같아! 누가 일부러 올려 둔 건 아니겠지? 밤새 누가 다녀간 걸까?' } },
-      { id: 'bowl',     x: 72, y: 72, name: '이끼 낀 돌담 위 맑은 놋그릇', clue: 'ESB3',
-        text: '돌담 위 놋그릇. 물이 맑고 먼지가 없다.',
-        say: { s: '어이구, 누가 조용히 정성을 올려 둔 자리구나. 밤하늘이 고스란히 담겨 있네.', j: '봐 봐, 밤하늘이 그대로 비쳐 있잖아! 누가 이렇게 정갈하게 채워 뒀을까?' } },
-      { id: 'camellia', x: 32, y: 14, name: '동백나무의 붉은 꽃',          clue: null,
-        text: '동백나무 가지마다 붉은 꽃이 달려 있다. 잎은 짙은 초록이다.',
-        say: { s: '어이구, 밤인데도 이렇게 환하구나. 누가 여기를 오래도록 돌봐 온 걸까.', j: '와, 밤에도 이렇게 빨갛네! 괜히 크게 말하면 깨질 것 같아.' } }
+      { id: 'altar',      x: 29, y: 54, name: '3단 현무암 판석 제단', clue: 'ESB1',
+        text: '판석을 세 단으로 포갠 제단이다. 위는 비어 있고 흙먼지만 앉았다.',
+        say: { s: '어이구, 남향으로 해를 가득 받는 자리구나. 오늘은 상을 차린 날이 아닌가 보네.', j: '우와, 반듯하게 쌓아 올린 걸 좀 봐! 근데 왜 아무것도 없지?' } },
+      { id: 'side_altar', x: 80, y: 52, name: '동쪽 구석 작은 제단', clue: 'ESB3',
+        text: '작은 상돌 위에 사발시루와 돌래떡 한 접시가 놓여 있다.',
+        say: { s: '어이구, 이 구석 자리에 정성스레 차려 둔 걸 보니 누가 다녀간 모양이구나.', j: '봐 봐, 이쪽에만 먹을 게 있잖아! 누가 정성껏 차리고 간 걸까?' } },
+      { id: 'bowl',       x: 69, y: 76, name: '이끼 낀 돌담 위 맑은 놋그릇', clue: null,
+        text: '이끼 낀 돌담 위 놋그릇에 물이 가득 담겨 있다. 잔잔하다.',
+        say: { s: '어이구, 누가 정갈하게 채워 두었구나. 하늘빛이 고스란히 비치네.', j: '봐 봐, 하늘이 그대로 비쳐 있잖아! 누가 이렇게 맑게 채워 놨을까?' } }
     ]
   }
+
 };
 
 /* 7차 시연: 서천꽃밭 2화(ep2b) 전용 탐색 — 「꽃사발의 다음 봄」 물가 그림, 단서 2곳 */
