@@ -84,6 +84,21 @@ h2{font-size:84px;margin-bottom:56px}
 #s5 .close em{font-style:normal;color:var(--red)}
 #s5 .thanks{text-align:center;font-size:40px;color:var(--gray);margin-top:30px;font-weight:700}
 
+/* ===== 움직임: 오른쪽 화살표를 누를 때마다 data-step 순서대로 하나씩 =====
+   2 · 13 = 도장 찍기(쿵) / 5 · 12 = 아래에서 떠오르기(차례로, --d 만큼 늦게) */
+[data-step]{opacity:0;pointer-events:none}
+[data-step].shown{opacity:1;pointer-events:auto}
+.fx-rise.shown{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.fx-stamp.shown{animation:stamp .55s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-6deg)}60%{opacity:1;transform:scale(.93) rotate(1deg)}100%{opacity:1;transform:none}}
+/* 카드 세 장은 한 번 누르면 왼쪽부터 차례로 */
+#s2 .three.shown{animation:none}
+#s2 .three.shown .card{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+#s2 .three.shown .card:nth-child(2){animation-delay:.18s}
+#s2 .three.shown .card:nth-child(3){animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){.fx-rise.shown,.fx-stamp.shown,#s2 .three.shown .card{animation:none}}
+
 /* 넘기기 안내 (마우스를 움직일 때만 잠깐) */
 #hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);color:#EFE4CC;font:500 14px "Noto Sans KR",sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}
 body.mv #hint{opacity:.7}
@@ -100,7 +115,8 @@ body.mv #hint{opacity:.7}
    <li>풍경만 보고 지나가는 관광</li>
    <li>어렵고 잊혀 가는 본풀이</li>
   </ul>
-  <div class="num"><div><b>18,000</b><span>제주의 신</span></div></div>
+  <!-- 움직임 2 · 도장 찍기 -->
+  <div class="num fx-stamp" data-step="1"><div><b>18,000</b><span>제주의 신</span></div></div>
   <span class="pageNo">1 / 5</span>
  </section>
 
@@ -108,7 +124,8 @@ body.mv #hint{opacity:.7}
  <section class="slide" id="s2" aria-label="2장 해결">
   <div class="ttl"><span class="seal">神<br>錄</span><h2>제주신록(神錄)</h2></div>
   <p class="sub">걸으며 펼치는 신들의 기록 책 · 위치 기반 모바일 게임</p>
-  <div class="three">
+  <!-- 움직임 5 · 카드 세 장이 차례로 떠오르기 -->
+  <div class="three" data-step="1">
    <div class="card"><i>📍</i><b>현장에서 추리</b><p>당과 마을에 가서<br>신의 의뢰를 풀어요</p></div>
    <div class="card"><i>🔴</i><b>신록에 인장</b><p>의뢰를 풀면<br>신의 인장을 받아요</p></div>
    <div class="card"><i>💬</i><b>신과 정 쌓기</b><p>대화로 친해지고<br>길동무의 가호를 받아요</p></div>
@@ -158,12 +175,13 @@ body.mv #hint{opacity:.7}
  <section class="slide" id="s5" aria-label="5장 계획과 마무리">
   <p class="kick">앞으로의 계획 · 확장 가능성</p>
   <h2>알려진 신에서, 잊힌 신까지</h2>
+  <!-- 움직임 12 · 알려진 신 → 잊힌 작은 신 (차례로) / 움직임 13 · 1만 8천 신의 섬 도장 -->
   <div class="flow">
-   <div class="step"><b>알려진 신</b><p>지금의 아홉 신에서<br>시작해요</p></div>
-   <span class="arrow">→</span>
-   <div class="step"><b>잊힌 작은 신</b><p>거슬러 찾아<br>이야기로 엮어요</p></div>
-   <span class="arrow">→</span>
-   <div class="step goal"><b>1만 8천 신의 섬</b><p>제주의 모습을<br>그대로 구현해요</p></div>
+   <div class="step fx-rise" data-step="1"><b>알려진 신</b><p>지금의 아홉 신에서<br>시작해요</p></div>
+   <span class="arrow fx-rise" data-step="1" style="--d:.2s">→</span>
+   <div class="step fx-rise" data-step="1" style="--d:.4s"><b>잊힌 작은 신</b><p>거슬러 찾아<br>이야기로 엮어요</p></div>
+   <span class="arrow fx-rise" data-step="2">→</span>
+   <div class="step goal fx-stamp" data-step="2" style="--d:.2s"><b>1만 8천 신의 섬</b><p>제주의 모습을<br>그대로 구현해요</p></div>
   </div>
   <p class="close">잊힌 신들까지, <em>1만 8천 신의 섬</em>을<br>걸으며 다시 펼치는 책</p>
   <p class="thanks">감사합니다 · 제주신록(神錄)</p>
@@ -177,11 +195,17 @@ body.mv #hint{opacity:.7}
  const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];
  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
  function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
- function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));history.replaceState(null,'','#'+(i+1))}
+ // 움직임: 장마다 data-step 1, 2 … 순서. 같은 번호는 한 번에 (늦게 나올 것은 --d)
+ const maxStep=s=>Math.max(0,...[...s.querySelectorAll('[data-step]')].map(e=>+e.dataset.step));
+ let st=0;
+ function paint(){slides[i].querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('shown',+e.dataset.step<=st))}
+ function show(n,all){i=Math.max(0,Math.min(slides.length-1,n));st=all?maxStep(slides[i]):0;slides.forEach((s,k)=>s.classList.toggle('on',k===i));paint();history.replaceState(null,'','#'+(i+1))}
+ function next(){if(st<maxStep(slides[i])){st++;paint()}else if(i<slides.length-1)show(i+1)}
+ function prev(){if(st>0){st--;paint()}else if(i>0)show(i-1,true)}
  addEventListener('resize',fit);
  addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
-  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
   else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
  });
