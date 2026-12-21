@@ -63,6 +63,14 @@ h2{font-size:84px;margin-bottom:56px}
 #s3 ol{list-style:none;counter-reset:st}
 #s3 li{counter-increment:st;display:flex;align-items:center;gap:34px;font-size:54px;font-weight:700;margin:30px 0}
 #s3 li::before{content:counter(st);flex:none;width:88px;height:88px;border-radius:50%;background:var(--red);color:#FFF6EA;display:grid;place-items:center;font-size:48px;font-family:"Nanum Myeongjo",serif}
+#s3 .phone{position:relative}
+#s3 .phone iframe{position:absolute;left:0;top:0;width:420px;height:745px;border:0;transform:scale(1.1714);transform-origin:0 0;background:#EFE4CC}
+#s3 .phone .ph{position:relative}
+#s3 .phone.live .ph{display:none}
+#s3 li{transition:opacity .4s}
+#s3 ol.playing li{opacity:.35}
+#s3 ol.playing li.now{opacity:1}
+#s3 ol.playing li.now::before{box-shadow:0 0 0 10px rgba(168,56,42,.22)}
 #s3 li small{display:block;font-size:34px;font-weight:500;color:var(--gray);margin-top:4px}
 
 /* 4장 · 배운 점 */
@@ -148,15 +156,15 @@ body.mv #hint{opacity:.7}
 
  <!-- 3장 · 시연 (55초) — 시연 캡처는 ⑤단계에서 휴대폰 틀 안에 넣음 -->
  <section class="slide" id="s3" aria-label="3장 시연">
-  <div class="phone"><div class="ph">시연 화면<br>(⑤단계에서<br>캡처를 넣어요)</div></div>
+  <div class="phone"><iframe id="demoFrame" title="제주신록 자동 시연" tabindex="-1"></iframe><div class="ph" id="demoPh">시연 화면</div></div>
   <div>
    <p class="kick">시연</p>
    <h2>직접 펼쳐 볼게요</h2>
    <ol>
     <li><span>첫 화면<small>신록을 펼치고 수호신 만나기</small></span></li>
-    <li><span>현장 · 추리<small>살피기, 작은 놀이, 단서 잇기</small></span></li>
-    <li><span>인장<small>신록에 신의 이름이 올라요</small></span></li>
-    <li><span>신과 대화<small>화두 · 권능 · 작은 부탁</small></span></li>
+    <li><span>현장 · 추리<small>현장을 살펴 단서 찾기</small></span></li>
+    <li><span>인장<small>진실을 밝히고 신록에 적기</small></span></li>
+    <li><span>신과 대화<small>화두에 닿으면 정이 쌓여요</small></span></li>
    </ol>
   </div>
   <span class="pageNo">3 / 5</span>
@@ -203,6 +211,16 @@ body.mv #hint{opacity:.7}
  let st=0;
  function paint(){slides[i].querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('shown',+e.dataset.step<=st))}
  function show(n,all){i=Math.max(0,Math.min(slides.length-1,n));st=all?maxStep(slides[i]):0;slides.forEach((s,k)=>s.classList.toggle('on',k===i));paint();history.replaceState(null,'','#'+(i+1))}
+ // 3장 자동 시연: 3장에 들어오면 실제 앱이 휴대폰 틀 안에서 스스로 눌러 가며 움직여요 (R = 처음부터 다시)
+ const DEMO='../제주신록 시연 앱 7차/index.html?demo&autoplay';
+ const dF=document.getElementById('demoFrame'),dOl=document.querySelector('#s3 ol');let dOn=false;
+ function demo(play){
+  if(play){dF.src=DEMO+'&t='+Date.now();dF.parentElement.classList.add('live');dOn=true;mark(0)}
+  else if(dOn){dF.src='about:blank';dF.parentElement.classList.remove('live');dOn=false;mark(0)}
+ }
+ function mark(n){dOl.classList.toggle('playing',n>0&&n<5);[...dOl.children].forEach((li,k)=>li.classList.toggle('now',k+1===n))}
+ addEventListener('message',e=>{const n=e.data&&e.data.sinrokDemo;if(n&&dOn)mark(n)});
+ const _show=show;show=function(n,all){_show(n,all);demo(slides[i].id==='s3')};
  function next(){if(st<maxStep(slides[i])){st++;paint()}else if(i<slides.length-1)show(i+1)}
  function prev(){if(st>0){st--;paint()}else if(i>0)show(i-1,true)}
  addEventListener('resize',fit);
@@ -210,6 +228,7 @@ body.mv #hint{opacity:.7}
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
   else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if((e.key==='r'||e.key==='R')&&slides[i].id==='s3'){demo(true)}
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
  });
  let t;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('mv'),1500)});
