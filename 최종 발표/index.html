@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주신록(神錄) · 최종 발표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 16:9 무대(1920×1080)를 창 크기에 맞춰 늘리고 줄임 */
+:root{--ink:#2A221A;--paper:#F6EFE0;--paper2:#EFE4CC;--red:#A8382A;--red2:#8F2F27;--gray:#6E6253;--teal:#2F6F6A;--line:#D9C9A8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#16120D;overflow:hidden}
+body{font-family:"Noto Sans KR",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--paper)}
+.slide{position:absolute;inset:0;padding:110px 140px;display:none;overflow:hidden;
+ background:radial-gradient(ellipse at 30% 20%,#FBF6EA 0%,var(--paper) 55%,var(--paper2) 100%)}
+.slide.on{display:block}
+/* 한지 결 */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+ background-image:repeating-linear-gradient(97deg,rgba(150,120,80,.06) 0 2px,transparent 2px 9px),repeating-linear-gradient(7deg,rgba(150,120,80,.05) 0 1px,transparent 1px 13px)}
+.slide>*{position:relative}
+.kick{font-size:34px;font-weight:700;color:var(--red);letter-spacing:.04em;margin-bottom:22px}
+h1,h2{font-family:"Nanum Myeongjo",serif;font-weight:800;letter-spacing:-.02em;line-height:1.22}
+h2{font-size:84px;margin-bottom:56px}
+.big{font-size:50px;line-height:1.55}
+.seal{display:inline-grid;place-items:center;background:var(--red);color:#FFF6EA;font-family:"Nanum Myeongjo",serif;font-weight:800;border-radius:10px;box-shadow:3px 3px 0 rgba(42,34,26,.25)}
+.pageNo{position:absolute;right:56px;bottom:40px;font-size:26px;color:var(--gray);font-weight:700;letter-spacing:.06em}
+
+/* 1장 · 문제 */
+#s1{background:linear-gradient(90deg,rgba(246,239,224,.97) 0%,rgba(246,239,224,.93) 52%,rgba(246,239,224,.35) 100%),url("../제주신록 시연 앱 7차/img/bg/bg_seocheon_ink.png") right center/cover no-repeat}
+#s1 h2{font-size:92px;max-width:1150px}
+#s1 h2 em{font-style:normal;color:var(--red)}
+#s1 .num{position:absolute;right:150px;top:150px;width:430px;height:430px;border-radius:50%;border:6px solid var(--red);display:grid;place-items:center;text-align:center;background:rgba(251,246,234,.85)}
+#s1 .num b{display:block;font-family:"Nanum Myeongjo",serif;font-size:112px;letter-spacing:-.03em;color:var(--red);line-height:1}
+#s1 .num span{font-size:42px;font-weight:700}
+#s1 ul{list-style:none;margin-top:10px}
+#s1 li{font-size:52px;line-height:1.5;margin:18px 0;padding-left:70px;position:relative}
+#s1 li::before{content:"";position:absolute;left:0;top:30px;width:40px;height:6px;background:var(--red)}
+
+/* 2장 · 해결 */
+#s2 .ttl{display:flex;align-items:center;gap:40px;margin-bottom:24px}
+#s2 .ttl .seal{width:170px;height:170px;font-size:72px;line-height:1.02;text-align:center}
+#s2 h2{margin:0;font-size:96px}
+#s2 .sub{font-family:"Nanum Myeongjo",serif;font-size:50px;color:var(--gray);margin-bottom:60px}
+#s2 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+#s2 .card{background:#FFFBF2;border:3px solid var(--ink);border-radius:22px;padding:44px 40px;box-shadow:8px 8px 0 rgba(42,34,26,.18)}
+#s2 .card i{font-style:normal;font-size:70px;display:block;margin-bottom:12px}
+#s2 .card b{display:block;font-size:52px;margin-bottom:12px}
+#s2 .card p{font-size:38px;line-height:1.45;color:var(--gray)}
+#s2 .gods{position:absolute;left:140px;right:140px;bottom:56px;display:flex;justify-content:space-between}
+/* 앱과 같은 얼굴 클로즈업 (신마다 얼굴 위치 --fx/--fy) */
+#s2 .gods span{--k:2.4;width:150px;height:150px;border-radius:50%;overflow:hidden;border:4px solid #FFFBF2;box-shadow:0 0 0 3px var(--line);background:#FBE7D2}
+#s2 .gods img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform:translate(calc((0.5 - var(--fx)) * var(--k) * 100%),calc((0.5 - var(--fy) * 1.3333) * var(--k) * 100%)) scale(var(--k))}
+
+/* 3장 · 시연 */
+#s3{display:none;grid-template-columns:600px 1fr;gap:110px;align-items:center}
+#s3.on{display:grid}
+#s3 .phone{width:520px;height:900px;border:14px solid #1F1A14;border-radius:66px;background:#EFE4CC;display:grid;place-items:center;text-align:center;box-shadow:16px 16px 0 rgba(42,34,26,.2);overflow:hidden;justify-self:center}
+#s3 .phone img{width:100%;height:100%;object-fit:cover}
+#s3 .phone .ph{font-size:34px;color:var(--gray);line-height:1.5;padding:40px}
+#s3 h2{margin-bottom:50px}
+#s3 ol{list-style:none;counter-reset:st}
+#s3 li{counter-increment:st;display:flex;align-items:center;gap:34px;font-size:54px;font-weight:700;margin:30px 0}
+#s3 li::before{content:counter(st);flex:none;width:88px;height:88px;border-radius:50%;background:var(--red);color:#FFF6EA;display:grid;place-items:center;font-size:48px;font-family:"Nanum Myeongjo",serif}
+#s3 li small{display:block;font-size:34px;font-weight:500;color:var(--gray);margin-top:4px}
+
+/* 4장 · 배운 점 */
+#s4 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:20px}
+#s4 .card{background:#FFFBF2;border-top:14px solid var(--red);border-radius:12px;padding:56px 44px;min-height:520px;box-shadow:8px 8px 0 rgba(42,34,26,.14)}
+#s4 .card .n{font-family:"Nanum Myeongjo",serif;font-size:100px;font-weight:800;color:var(--red);line-height:1}
+#s4 .card b{display:block;font-size:56px;line-height:1.3;margin:26px 0 22px}
+#s4 .card p{font-size:38px;line-height:1.5;color:var(--gray)}
+
+/* 5장 · 계획 + 마무리 */
+#s5 .flow{display:flex;align-items:center;gap:30px;margin:10px 0 80px}
+#s5 .step{flex:1;background:#FFFBF2;border:3px solid var(--ink);border-radius:22px;padding:40px 36px;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+#s5 .step b{display:block;font-size:54px;margin-bottom:14px}
+#s5 .step p{font-size:36px;color:var(--gray);line-height:1.45}
+#s5 .step.goal{background:var(--red);border-color:var(--red2);color:#FFF6EA}
+#s5 .step.goal p{color:#F6DCCF}
+#s5 .arrow{font-size:80px;color:var(--red);flex:none}
+#s5 .close{text-align:center;font-family:"Nanum Myeongjo",serif;font-size:64px;font-weight:800;line-height:1.4}
+#s5 .close em{font-style:normal;color:var(--red)}
+#s5 .thanks{text-align:center;font-size:40px;color:var(--gray);margin-top:30px;font-weight:700}
+
+/* 넘기기 안내 (마우스를 움직일 때만 잠깐) */
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);color:#EFE4CC;font:500 14px "Noto Sans KR",sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}
+body.mv #hint{opacity:.7}
+</style>
+</head>
+<body>
+<div id="stage">
+
+ <!-- 1장 · 문제 (18초) -->
+ <section class="slide" id="s1" aria-label="1장 문제">
+  <p class="kick">제주 콘텐츠 AI 부트캠프 · 고나경</p>
+  <h2><em>1만 8천 신</em>의 섬,<br>그런데 아무도 모르는 신들</h2>
+  <ul>
+   <li>풍경만 보고 지나가는 관광</li>
+   <li>어렵고 잊혀 가는 본풀이</li>
+  </ul>
+  <div class="num"><div><b>18,000</b><span>제주의 신</span></div></div>
+  <span class="pageNo">1 / 5</span>
+ </section>
+
+ <!-- 2장 · 해결 (22초) -->
+ <section class="slide" id="s2" aria-label="2장 해결">
+  <div class="ttl"><span class="seal">神<br>錄</span><h2>제주신록(神錄)</h2></div>
+  <p class="sub">걸으며 펼치는 신들의 기록 책 · 위치 기반 모바일 게임</p>
+  <div class="three">
+   <div class="card"><i>📍</i><b>현장에서 추리</b><p>당과 마을에 가서<br>신의 의뢰를 풀어요</p></div>
+   <div class="card"><i>🔴</i><b>신록에 인장</b><p>의뢰를 풀면<br>신의 인장을 받아요</p></div>
+   <div class="card"><i>💬</i><b>신과 정 쌓기</b><p>대화로 친해지고<br>길동무의 가호를 받아요</p></div>
+  </div>
+  <div class="gods" aria-label="지금의 아홉 신">
+   <span style="--fx:.50;--fy:.15"><img src="../제주신록 시연 앱 7차/img/v2/samseung.png" alt="삼승할망"></span>
+   <span style="--fx:.49;--fy:.155"><img src="../제주신록 시연 앱 7차/img/v2/jacheongbi.png" alt="자청비"></span>
+   <span style="--fx:.50;--fy:.15"><img src="../제주신록 시연 앱 7차/img/v2/baekjutto.png" alt="백주또"></span>
+   <span style="--fx:.535;--fy:.14"><img src="../제주신록 시연 앱 7차/img/v2/sibil.png" alt="백조 십일도령"></span>
+   <span style="--fx:.53;--fy:.17"><img src="../제주신록 시연 앱 7차/img/v2/gwenegeotto.png" alt="궤네깃또"></span>
+   <span style="--fx:.42;--fy:.17"><img src="../제주신록 시연 앱 7차/img/v2/yowang.png" alt="요왕"></span>
+   <span style="--fx:.50;--fy:.18"><img src="../제주신록 시연 앱 7차/img/v2/yeongdeung.png" alt="영등할망"></span>
+   <span style="--fx:.58;--fy:.19"><img src="../제주신록 시연 앱 7차/img/v2/chilseong.png" alt="칠성신"></span>
+   <span style="--fx:.50;--fy:.16"><img src="../제주신록 시연 앱 7차/img/v2/seolmundae.png" alt="설문대할망"></span>
+  </div>
+  <span class="pageNo">2 / 5</span>
+ </section>
+
+ <!-- 3장 · 시연 (55초) — 시연 캡처는 ⑤단계에서 휴대폰 틀 안에 넣음 -->
+ <section class="slide" id="s3" aria-label="3장 시연">
+  <div class="phone"><div class="ph">시연 화면<br>(⑤단계에서<br>캡처를 넣어요)</div></div>
+  <div>
+   <p class="kick">시연</p>
+   <h2>직접 펼쳐 볼게요</h2>
+   <ol>
+    <li><span>첫 화면<small>신록을 펼치고 수호신 만나기</small></span></li>
+    <li><span>현장 · 추리<small>살피기, 작은 놀이, 단서 잇기</small></span></li>
+    <li><span>인장<small>신록에 신의 이름이 올라요</small></span></li>
+    <li><span>신과 대화<small>화두 · 권능 · 작은 부탁</small></span></li>
+   </ol>
+  </div>
+  <span class="pageNo">3 / 5</span>
+ </section>
+
+ <!-- 4장 · 배운 점 (15초) -->
+ <section class="slide" id="s4" aria-label="4장 배운 점">
+  <h2>만들며 배운 세 가지</h2>
+  <div class="three">
+   <div class="card"><span class="n">一</span><b>원전 고증이 먼저</b><p>와흘 십일도령을<br>원전에 맞게<br>다시 고쳤어요</p></div>
+   <div class="card"><span class="n">二</span><b>AI는 규칙 위에</b><p>화두 · 금기 규칙이<br>먼저 답하고,<br>AI가 보태요</p></div>
+   <div class="card"><span class="n">三</span><b>모바일 화면 기준</b><p>휴대폰 크기에서<br>처음부터<br>점검했어요</p></div>
+  </div>
+  <span class="pageNo">4 / 5</span>
+ </section>
+
+ <!-- 5장 · 계획 + 마무리 (15초 + 8초) -->
+ <section class="slide" id="s5" aria-label="5장 계획과 마무리">
+  <p class="kick">앞으로의 계획 · 확장 가능성</p>
+  <h2>알려진 신에서, 잊힌 신까지</h2>
+  <div class="flow">
+   <div class="step"><b>알려진 신</b><p>지금의 아홉 신에서<br>시작해요</p></div>
+   <span class="arrow">→</span>
+   <div class="step"><b>잊힌 작은 신</b><p>거슬러 찾아<br>이야기로 엮어요</p></div>
+   <span class="arrow">→</span>
+   <div class="step goal"><b>1만 8천 신의 섬</b><p>제주의 모습을<br>그대로 구현해요</p></div>
+  </div>
+  <p class="close">잊힌 신들까지, <em>1만 8천 신의 섬</em>을<br>걸으며 다시 펼치는 책</p>
+  <p class="thanks">감사합니다 · 제주신록(神錄)</p>
+  <span class="pageNo">5 / 5</span>
+ </section>
+
+</div>
+<div id="hint">← → 화살표로 넘기기 · F 전체 화면</div>
+<script>
+(function(){
+ const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];
+ let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
+ function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+ function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));history.replaceState(null,'','#'+(i+1))}
+ addEventListener('resize',fit);
+ addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+ });
+ let t;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('mv'),1500)});
+ fit();show(i);
+})();
+</script>
+</body>
