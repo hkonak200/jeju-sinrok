@@ -111,7 +111,8 @@
     function spaceOf(ep) { return SC.spaces[ep.spaceId] || {}; }
     function stageNo(ep, st) { var s = stepsOf(ep), i = s.indexOf(st); if (i < s.indexOf('board')) return 1; if (i < s.indexOf('truth')) return 2; return 3; }
     function label(tag) { return (SC.ui.label || {})[tag] || ''; }
-    function hasSkill(god) { var s = S(); return !!(s.col && s.col[god]) || s.buddy === god || s.g === god; }
+    // 7차 최종: 가호는 수호신 + 지금 고른 길동무 한 명의 것만 (모신 신을 모두 켜 두지 않음 — 길동무를 바꿔 권능을 고름)
+    function hasSkill(god) { var s = S(); return s.buddy === god || s.g === god; }
     function skillUsed(k) { E.skill = E.skill || {}; return E.skill[k]; }
     function useSkill(k) { E.skill = E.skill || {}; E.skill[k] = 1; }
     function cur() { return E && E.steps[E.i]; }
@@ -156,7 +157,8 @@
       img.style.objectPosition = focus;
       if (window.SinrokAmbient) { try { SinrokAmbient.show($('vnBg'), ep.spaceId, { still: still() }); } catch (e) {} }
       var g = api.godObj(ep.godId);
-      $('vnChap').textContent = ep.chapterTitle + ' · ' + g.name;
+      // 7차 최종: 장 이름만 (신 이름이 '…'로 잘리지 않게) · 신 이름은 길게 누르면 보이는 제목으로
+      $('vnChap').textContent = ep.chapterTitle; $('vnChap').title = ep.chapterTitle + ' · ' + g.name;
       $('vnGuardSeal').hidden = !S().firstSeal;
       $('vnPill').textContent = api.sealPill();
     }
@@ -391,10 +393,13 @@
         var c = ep.clues[b.clue];
         showPanel('<p class="pk">현장 · ' + esc(b.title) + '</p><div class="sc-scene">' + esc(b.text) + '</div>' +
           (b.angle ? angleBox(b.angle) : '') +
-          (c ? '<p class="sc-got">' + (got ? '단서를 얻었어요' : '이미 모은 단서예요') + '</p>' + clueCard(c, got) : ''));
+          (c ? '<p class="sc-got">' + (got ? '단서를 얻었어요' : (E.explored && S().exploreClues && S().exploreClues[b.clue] ? '방금 그 자리에서 찾은 단서를 적어 두었어요' : '이미 모은 단서예요')) + '</p>' + clueCard(c, got) : ''));
         bindZoom($('vnPanel'));
         narr(b.kind === 'witness' ? '귀 기울이기 · ' + b.title : '살피기 · ' + b.title, b.text, function () {
-          if (b.angle && !E['ang_' + b.id]) { E['ang_' + b.id] = 1; say([{ who: 'guardian', s: b.angle.s, j: b.angle.j }], afterScene); return; }
+          if (b.angle && !E['ang_' + b.id]) {
+            E['ang_' + b.id] = 1; var aw = angleWho();
+            say([aw === gs() ? { who: 'guardian', s: b.angle.s, j: b.angle.j } : { who: aw, t: aw === 'jacheongbi' ? b.angle.j : b.angle.s }], afterScene); return;
+          }
           afterScene();
         });
         function afterScene() {
@@ -412,8 +417,10 @@
       show();
     }
     // 7차: 길동무 시선 분기 — 같은 현장도 누구와 보느냐에 따라 짚는 결이 다름
+    // 7차 최종: 시선은 '지금 고른 길동무' 기준 (길동무가 삼승할망·자청비일 때). 그 밖의 길동무·혼자일 때는 수호신의 눈
+    function angleWho() { var b = S().buddy; return (b === 'samseung' || b === 'jacheongbi') ? b : gs(); }
     function angleBox(a) {
-      var j = gs() === 'jacheongbi';
+      var j = angleWho() === 'jacheongbi';
       return '<div class="sc-angle ' + (j ? 'j' : 's') + '"><b>' + (j ? '🌾 자청비의 눈 · 곡식 · 일 · 약속' : '🌸 삼승할망의 눈 · 생명 · 꽃 · 아이') + '</b><p>' + esc(j ? a.j : a.s) + '</p></div>';
     }
     function exploreThen(after) {
@@ -537,15 +544,26 @@
       showPanel('<p class="pk">추리 ' + (E.dq + 1) + ' / ' + ep.deduction.length + '</p><h3 class="ph">' + esc(q.q) + '</h3>' +
         (wrongN ? '<div class="note p">💡 ' + esc(gl(q.hint)) + '</div>' : '') +
         (hasSkill('yowang') && !skillUsed('yw') ? '<button type="button" class="skillB" id="skYw">✦ 요왕의 가호 · 물길 살피기 (한 번)</button>' : '') +
-        '<details class="sc-src"><summary>단서 다시 보기</summary>' + ep.beats.map(function (x) { var c = ep.clues[x.clue]; return c && es.clues[x.clue] ? '<p><b>' + esc(c.name) + '</b> ' + esc(c.detail || c.text) + '</p>' : ''; }).join('') + '</details>');
+        // 7차 최종: 백조 십일도령 — 신록 출처 펼치기 (단서마다 원전 출처 + 이 문제의 실마리를 힌트 횟수에 세지 않고 보여 줌)
+        (hasSkill('sibil') && !skillUsed('sb') ? '<button type="button" class="skillB" id="skSb">✦ 백조 십일도령의 가호 · 신록 출처 펼치기 (한 번)</button>' : '') +
+        (E.sbOpen === q.id ? '<div class="note p">📜 십일도령: ' + esc(gl(q.hint)) + '</div>' : '') +
+        // 7차 최종: 설문대할망 — 큰 산의 버팀 (헛짚음 한 번을 받쳐 줘 세지 않음)
+        (hasSkill('seolmundae') && !skillUsed('sd') ? '<p class="sc-help sk">✦ 설문대할망의 가호 · 큰 산의 버팀 — 이번 의뢰에서 헛짚음 한 번은 받쳐 줘요</p>' : '') +
+        '<details class="sc-src"' + (E.sbOpen === q.id ? ' open' : '') + '><summary>단서 다시 보기</summary>' + ep.beats.map(function (x) { var c = ep.clues[x.clue]; return c && es.clues[x.clue] ? '<p><b>' + esc(c.name) + '</b> ' + esc(c.detail || c.text) + (E.sbOpen === q.id && c.source ? '<br><small>출처 · ' + esc(c.source) + '</small>' : '') + '</p>' : ''; }).join('') + '</details>');
       var sk = $('skYw'); if (sk) sk.onclick = function (e) { e.stopPropagation(); useSkill('yw'); E.dim = E.dim || {}; E.dim[q.id] = q.options.findIndex(function (o, k) { return !o.ok && !E.wrong[q.id + ':' + k]; }); sfx('chime'); rDeduce(); };
+      var sb = $('skSb'); if (sb) sb.onclick = function (e) { e.stopPropagation(); useSkill('sb'); E.sbOpen = q.id; sfx('chime'); rDeduce(); };
       setPortrait(null);
       say([{ who: 'guardian', s: '찬찬히 생각해 보렴. 틀려도 괜찮단다.', j: '천천히 생각해 봐. 틀려도 괜찮아!' }], function () {
         choices(q.options.map(function (o, k) {
           var w = E.wrong[q.id + ':' + k], hd = (E.hintLv >= 2 && !o.ok && k === q.options.findIndex(function (x) { return !x.ok; })) || dim === k;
           return { tag: '여쭙기', t: o.t, locked: !!w, cls: hd ? 'faint' : '', f: function (btn) {
             if (o.ok) { sfx('ok'); btn.classList.add('pop'); api.toast('맞았어!'); E.dq++; if (E.dq >= ep.deduction.length) { E.dq = 0; if (ep.pairQ && !E.pairDone) rPair(); else if (ep.combo && !E.comboDone) rCombo(); else next(); } else rDeduce(); }
-            else { sfx('no'); addMiss(); E.wrong[q.id + ':' + k] = 1; btn.classList.add('shake'); setTimeout(rDeduce, 380); }
+            else {
+              sfx('no'); E.wrong[q.id + ':' + k] = 1; btn.classList.add('shake');
+              if (hasSkill('seolmundae') && !skillUsed('sd')) { useSkill('sd'); api.toast('✦ 설문대할망이 큰 손으로 받쳐 줬어요 · 이번 헛짚음은 세지 않아요', 3200); }
+              else addMiss();
+              setTimeout(rDeduce, 380);
+            }
           } };
         }));
       }, { auto: true });
@@ -596,8 +614,8 @@
         return '<button type="button" class="pc' + (on ? ' on' : '') + (glow ? ' glow' : '') + '" data-cs="' + side + '" data-cid="' + esc(o.id) + '" aria-pressed="' + on + '"><b>' + esc(o.name) + '</b><small>' + (o.kind ? '<i class="ck">' + esc(o.kind) + '</i> ' : '') + esc(o.text || '') + '</small></button>';
       };
       var draw = function () {
-        showPanel('<p class="pk">추리 · 현장과 기록 잇기</p><h3 class="ph">' + esc(C.q) + '</h3><p class="pfine">이번 현장 단서 하나와, 신록에 이미 적힌 사실 하나를 골라 이어 보세요</p>' +
-          '<p class="cmbH">① 이번 현장 단서</p><div class="pairs">' + here.map(function (id) { var c = ep.clues[id]; return card({ id: id, name: c.name, text: c.text }, 'a'); }).join('') + '</div>' +
+        showPanel('<p class="pk">추리 · 현장과 기록 잇기</p><h3 class="ph">' + esc(C.q) + '</h3><p class="pfine">이번에 모은 단서 하나와, 신록에 이미 적힌 사실 하나를 골라 이어 보세요</p>' +
+          '<p class="cmbH">① 이번에 모은 단서</p><div class="pairs">' + here.map(function (id) { var c = ep.clues[id]; return card({ id: id, name: c.name, text: c.text }, 'a'); }).join('') + '</div>' +
           '<p class="cmbH">② 신록에 적힌 사실</p><div class="pairs mem">' + mem.map(function (o) { return card(o, 'b'); }).join('') + '</div>' +
           '<button type="button" class="btn o pairGo" id="cmbGo"' + (E.cp.a && E.cp.b ? '' : ' disabled') + '>현장과 기록 잇기</button>');
         $('vnPanel').querySelectorAll('[data-cs]').forEach(function (bt) {
@@ -740,7 +758,8 @@
       var isOwn = se.god === s.g, joined = false;
       if (!isOwn && !s.col[se.god]) {
         s.col[se.god] = { date: api.today(), place: (ep.place && ep.place.name) || '' };
-        if ((se.god === 'samseung' || se.god === 'jacheongbi') && !s.buddy) { s.buddy = se.god; joined = true; }
+        // 7차 최종: 처음 모신 신이 길동무로 붙음 (그 뒤에는 신록 · 홈 칩에서 모신 신 가운데 한 명으로 바꿀 수 있음)
+        if (!s.buddy) { s.buddy = se.god; joined = true; }
       }
       (ep.unlockRel || []).forEach(function (r) { s.rel[r.id] = 1; });
       if (se.jeong) { s.jeong = s.jeong || {}; s.jeong[se.jeong.godId] = { name: se.jeong.name, memo: se.jeong.memo }; }
@@ -921,14 +940,17 @@
         readyGame(b, gd, why || '조금 아까웠어.');
       }
       MG.win = win;
-      var time = gameTime(gd, help), left = time;
+      // 7차 최종: 설문대할망의 가호 · 큰 산의 버팀 — 작은 놀이 시간 4초 보태기
+      var sdT = hasSkill('seolmundae') ? 4 : 0;
+      var time = gameTime(gd, help) + sdT, left = time;
       var head = function () {
         var revive = hasSkill('samseung') && (S().g === 'samseung' || S().buddy === 'samseung') && !skillUsed('rv');
         return '<div class="sc-mgh"><b>' + esc(gd.prompt || gd.goal || '') + '</b><span id="scT" class="sc-time">' + api.icon('clock') + ' <em>' + time + '</em>초</span></div>' +
           (help ? '<p class="sc-help">✨ ' + esc(guardName() + jx(guardName(), '이', '가')) + ' 반짝이는 쪽을 알려 줘요</p>' : '') +
           (revive ? '<button type="button" class="skillB sm" id="skRv">✦ 삼승할망의 가호 · 생불꽃 되살리기 (+5초)</button>' : '') +
           (slow < 1 ? '<p class="sc-help sk">✦ 영등할망의 가호 · 바람이 시간을 늦춰 줘요</p>' : '') +
-          (hasSkill('geunegit') ? '<p class="sc-help sk">✦ 궤네깃또의 가호 · 사냥꾼의 눈이 맞는 쪽을 잠깐 비춰 줘요</p>' : '');
+          (hasSkill('geunegit') ? '<p class="sc-help sk">✦ 궤네깃또의 가호 · 사냥꾼의 눈이 맞는 쪽을 잠깐 비춰 줘요</p>' : '') +
+          (sdT ? '<p class="sc-help sk">✦ 설문대할망의 가호 · 큰 산의 버팀 — 시간이 ' + sdT + '초 넉넉해요</p>' : '');
       };
       function bindRevive() { var r = $('skRv'); if (r) r.onclick = function (e) { e.stopPropagation(); useSkill('rv'); left += 5; sfx('chime'); r.remove(); var tEl = $('scT'); if (tEl) { tEl.classList.remove('warn'); tEl.querySelector('em').textContent = left; } }; }
       function countdown(onEnd) {
