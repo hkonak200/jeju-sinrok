@@ -54,7 +54,10 @@ h2{font-size:84px;margin-bottom:56px}
 #s2 .gods img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform:translate(calc((0.5 - var(--fx)) * var(--k) * 100%),calc((0.5 - var(--fy) * 1.3333) * var(--k) * 100%)) scale(var(--k))}
 
 /* 3장 · 시연 */
-#s3{display:none;grid-template-columns:600px 1fr;gap:110px;align-items:center}
+#s3{display:none;padding:0;place-items:center}
+#s3 .wrap{display:grid;grid-template-columns:520px auto;gap:120px;align-items:center;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#s3.big .wrap{transform:scale(1.18)}
+#s3.big .pageNo{opacity:0}
 #s3.on{display:grid}
 #s3 .phone{width:520px;height:900px;border:14px solid #1F1A14;border-radius:66px;background:#EFE4CC;display:grid;place-items:center;text-align:center;box-shadow:16px 16px 0 rgba(42,34,26,.2);overflow:hidden;justify-self:center}
 #s3 .phone img{width:100%;height:100%;object-fit:cover}
@@ -71,12 +74,9 @@ h2{font-size:84px;margin-bottom:56px}
 #s3 ol.playing li{opacity:.35}
 #s3 ol.playing li.now{opacity:1}
 #s3 ol.playing li.now::before{box-shadow:0 0 0 10px rgba(168,56,42,.22)}
-#s3 .phone{transition:transform .35s ease}
 #s3 .phone .hit{position:absolute;inset:0;z-index:3;cursor:zoom-in}
-#s3.big .phone{transform:translateX(30px) scale(1.2);z-index:5}
 #s3.big .phone .hit{cursor:zoom-out}
 #s3.big .phone iframe{width:380px;height:674px;transform:scale(1.2947)}
-#s3.big .kick,#s3.big h2{opacity:.0}
 #s3 li small{display:block;font-size:34px;font-weight:500;color:var(--gray);margin-top:4px}
 
 /* 4장 · 배운 점 */
@@ -162,6 +162,7 @@ body.mv #hint{opacity:.7}
 
  <!-- 3장 · 시연 (55초) — 시연 캡처는 ⑤단계에서 휴대폰 틀 안에 넣음 -->
  <section class="slide" id="s3" aria-label="3장 시연">
+  <div class="wrap">
   <div class="phone" title="두 번 누르면 크게 · 작게"><iframe id="demoFrame" title="제주신록 자동 시연" tabindex="-1"></iframe><div class="hit"></div><div class="ph" id="demoPh">시연 화면</div></div>
   <div>
    <p class="kick">시연</p>
@@ -172,6 +173,7 @@ body.mv #hint{opacity:.7}
     <li><span>인장<small>진실을 밝히고 신록에 적기</small></span></li>
     <li><span>신과 대화<small>화두에 닿으면 정이 쌓여요</small></span></li>
    </ol>
+  </div>
   </div>
   <span class="pageNo">3 / 5</span>
  </section>
@@ -221,8 +223,8 @@ body.mv #hint{opacity:.7}
  const DEMO='../제주신록 시연 앱 7차/index.html?demo&autoplay';
  const dF=document.getElementById('demoFrame'),dOl=document.querySelector('#s3 ol');let dOn=false;
  function demo(play){
-  if(play){dF.src=DEMO+'&t='+Date.now();dF.parentElement.classList.add('live');dOn=true;mark(0)}
-  else if(dOn){dF.src='about:blank';dF.parentElement.classList.remove('live');dOn=false;mark(0)}
+  if(play){dF.src=DEMO+'&t='+Date.now();dF.parentElement.classList.add('live');dOn=true;mark(0);const S3=document.getElementById('s3');S3.classList.remove('big');clearTimeout(window.__bigT);window.__bigT=setTimeout(()=>S3.classList.add('big'),1200)}
+  else if(dOn){dF.src='about:blank';dF.parentElement.classList.remove('live');dOn=false;mark(0);clearTimeout(window.__bigT);document.getElementById('s3').classList.remove('big')}
  }
  function mark(n){dOl.classList.toggle('playing',n>0&&n<5);[...dOl.children].forEach((li,k)=>li.classList.toggle('now',k+1===n))}
  addEventListener('message',e=>{const n=e.data&&e.data.sinrokDemo;if(n&&dOn)mark(n)});
