@@ -19,6 +19,77 @@
     var stageEl = null;
     var PANEL_STEPS = ['note', 'board', 'probe', 'deduce', 'tell', 'offer', 'cross'];
     var TAGC = { '살피기': 'k1', '여쭙기': 'k2', '보여 드리기': 'k3', '예 올리기': 'k4', '귀 기울이기': 'k5' };
+    /* 6차 보강: 작은 놀이 그림은 휴대폰 이모지 대신 먹선 SVG (한지·수묵 화풍에 맞춤) */
+    var INK = {
+      drum: '<ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/><path d="M8 11.5l8 4M16 11.5l-8 4"/>',
+      gong: '<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="2.4"/><path d="M12 6V3M7 3h10"/>',
+      bell: '<path d="M6 16c1-1 1-3 1-6a5 5 0 0 1 10 0c0 3 0 5 1 6z"/><path d="M4 16h16M10.5 19a1.5 1.5 0 0 0 3 0"/>',
+      bird: '<path d="M3 14c3 0 5-4 9-4 2 0 3 1 4 2l5-1-3 3c0 3-3 5-7 5-4 0-6-2-8-5z"/><path d="M9 14l3 2"/><circle cx="15.2" cy="12.2" r=".7"/>',
+      feather: '<path d="M19 3C10 5 5 11 5 21"/><path d="M19 3c1 8-4 13-12 14"/><path d="M9 12l5-1M7 16l5-1"/>',
+      millet: '<path d="M12 21V9"/><path d="M12 9c-3-1-4-4-3-6 2 0 4 2 3 6zM12 13c3-1 5-3 5-6-3 0-5 2-5 6zM12 16c-3 0-5-2-5-5 3 0 5 2 5 5z"/>',
+      bean: '<path d="M8 4c4-1 9 2 9 7 0 6-6 10-10 8-3-1-3-5 0-7 2-1 2-4 1-8z"/><path d="M11 10c1 1 1 3 0 4"/>',
+      barley: '<path d="M12 21V6"/><path d="M12 7l-3-3M12 7l3-3M12 11l-3.5-3M12 11l3.5-3M12 15l-3.5-3M12 15l3.5-3"/><path d="M12 4V2"/>',
+      rice: '<path d="M4 13h16a8 6 0 0 1-16 0z"/><path d="M8 10.5c0-2 1-3 2-3M12 10c0-2.5 1-4 2-4M15.5 10.5c0-1.5.5-2.5 1.5-2.5"/>',
+      buckwheat: '<path d="M12 4l6 9-6 7-6-7z"/><path d="M12 4v16M6 13h12"/>',
+      sesame: '<path d="M8 6c2-1 3 1 2 3s-3 1-2-3zM15 8c2-1 3 1 2 3s-3 1-2-3zM10 14c2-1 3 1 2 3s-3 1-2-3z"/>',
+      seed: '<path d="M12 3c4 4 5 9 0 15-5-6-4-11 0-15z"/><path d="M12 8v8"/>',
+      sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-4 3-6 7-6 0 4-3 6-7 6z"/>',
+      shell: '<path d="M12 4c5 0 8 5 8 10H4c0-5 3-10 8-10z"/><path d="M12 4v10M8 5.5l2 8.5M16 5.5l-2 8.5"/><path d="M9 14l3 4 3-4"/>',
+      fish: '<path d="M3 12c4-5 10-5 14 0-4 5-10 5-14 0z"/><path d="M17 12l4-3v6z"/><circle cx="7.5" cy="11" r=".7"/>',
+      crab: '<ellipse cx="12" cy="14" rx="6" ry="4"/><path d="M6 13l-3-4M18 13l3-4M7 17l-3 2M17 17l3 2"/><path d="M4 9a2 2 0 0 1 0-3M20 9a2 2 0 0 0 0-3"/>',
+      stone: '<path d="M4 17c0-5 3-9 8-9s8 3 8 7c0 2-1 3-3 3H6c-1 0-2 0-2-1z"/><path d="M9 12c1 0 2 1 2 2M14 11c1 1 1 2 0 3"/>',
+      soil: '<path d="M3 18c2-4 5-6 9-6s7 2 9 6z"/><circle cx="9" cy="15.5" r=".6"/><circle cx="14" cy="15" r=".6"/><circle cx="12" cy="17" r=".6"/>',
+      oreum: '<path d="M2 19c3-6 6-9 10-9s7 3 10 9z"/><path d="M8 13c2-1 6-1 8 0"/>',
+      flower: '<circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c-1-3 2-5 2-2.5M14.2 10c3-1 4 2 1.6 2.4M12 12.2c1 3-2 4.5-2 2M9.8 10c-3 1-4-2-1.6-2.4M10 8c-2-2 0-4 1.5-2"/><path d="M12 13v8M12 18c2-2 4-2 5-1"/>',
+      leaf: '<path d="M5 19C5 9 11 5 20 4c0 9-5 15-15 15z"/><path d="M5 19c4-4 8-8 12-11"/>',
+      wave: '<path d="M2 10c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1 5 0M2 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1 5 0"/>',
+      wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
+      cloud: '<path d="M6 18a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 0 1 1 9z"/>',
+      rain: '<path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 0 1 1 9z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+      sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+      water: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>',
+      frost: '<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><path d="M10 4l2 2 2-2M10 20l2-2 2 2"/>',
+      bug: '<ellipse cx="12" cy="14" rx="4" ry="5.5"/><circle cx="12" cy="7" r="2.2"/><path d="M8 12H4M8 15.5H4M16 12h4M16 15.5h4M11 5l-2-2M13 5l2-2M12 9v10"/>',
+      rope: '<path d="M3 8c3 3 6-3 9 0s6-3 9 0M3 14c3 3 6-3 9 0s6-3 9 0"/>',
+      star: '<path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/>',
+      jar: '<path d="M9 4h6M9.5 4v3C6 8 5 11 5 14c0 4 3 7 7 7s7-3 7-7c0-3-1-6-4.5-7V4"/><path d="M6 13h12"/>',
+      cup: '<path d="M6 7h12l-1.5 13h-9z"/><path d="M6 7l1-3h10l1 3M12 4V2"/>',
+      bottle: '<path d="M10 2h4v4l2 3v12H8V9l2-3z"/><path d="M8 13h8"/>',
+      bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+      egg: '<path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/>',
+      meat: '<path d="M14 4c4 0 6 3 6 6 0 5-6 9-11 9-3 0-5-2-5-4 0-4 4-11 10-11z"/><path d="M9 14c2 0 4-2 5-4"/>',
+      pig: '<ellipse cx="12" cy="13" rx="7" ry="5.5"/><ellipse cx="12" cy="14" rx="2.4" ry="1.7"/><path d="M7 8.5L6 5l3 2.5M17 8.5L18 5l-3 2.5"/><circle cx="9.5" cy="11.5" r=".6"/><circle cx="14.5" cy="11.5" r=".6"/>',
+      cake: '<path d="M4 10h16v8H4z"/><path d="M4 14h16M8 10V7M12 10V6M16 10V7"/>',
+      tangerine: '<circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1-3 3-3M12 6c-2-2-4-2-5-1"/><path d="M10 11l1 1M14 13l1 1"/>',
+      loop: '<path d="M3 15c4 0 4-8 9-8 4 0 4 6 0 6s-4-6 0-6c5 0 5 8 9 8"/>',
+      paper: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+      down: '<path d="M12 4v15M6 13l6 6 6-6"/>', left: '<path d="M20 12H5M11 6l-6 6 6 6"/>', right: '<path d="M4 12h15M13 6l6 6-6 6"/>'
+    };
+    var EMO = { '🌾': 'barley', '🐚': 'shell', '🍚': 'rice', '🌿': 'leaf', '🪨': 'stone', '🧱': 'stone', '🦪': 'shell', '🛍️': 'bag', '🐟': 'fish', '🍂': 'leaf', '🫘': 'bean', '🧴': 'bottle', '🦀': 'crab', '🥮': 'cake', '🥩': 'meat', '🥤': 'cup', '🥚': 'egg', '🟫': 'soil', '🟤': 'soil', '🟡': 'millet', '💧': 'water', '🐦': 'bird', '🐝': 'bug', '🐖': 'pig', '🍶': 'jar', '🍖': 'meat', '🍊': 'tangerine', '🌼': 'flower', '🌱': 'sprout', '🌬️': 'wind', '🌧️': 'rain', '〰️': 'wave', '⬇️': 'down', '⬅️': 'left', '➡️': 'right', '☁️': 'cloud', '❄️': 'frost', '🐛': 'bug', '☀️': 'sun', '🌺': 'flower', '➰': 'loop', '📰': 'paper', '🥛': 'cup', '🏺': 'jar' };
+    function ink(k) { return INK[k] ? '<svg class="ink" viewBox="0 0 24 24" aria-hidden="true">' + INK[k] + '</svg>' : ''; }
+    function emx(em) { if (!em) return ''; return EMO[em] ? ink(EMO[em]) : esc(em); }
+    function addMiss() { if (E) E.miss = (E.miss || 0) + 1; }
+    function lvl() { return Object.keys(SC.episodes).filter(function (id) { return epSt(id).solved; }).length; }
+    /* scenario-patch.js(스토리·난이도 보강)를 에피소드에 덮어씀 */
+    (function applyPatch() {
+      var P = global.SINROK_PATCH; if (!P || SC.__patched) return; SC.__patched = true;
+      Object.keys(SC.episodes).forEach(function (id) {
+        var ep = SC.episodes[id]; ep.games = ep.games || {};
+        if (P.games) {
+          var byEp = P.games[id] && !P.games[id].type ? P.games[id] : null;
+          Object.keys(ep.games).forEach(function (g) {
+            var ng = (byEp && byEp[g]) || (P.games[g] && P.games[g].type ? P.games[g] : null);
+            if (ng) { if (!ng.source && ep.games[g].source) ng.source = ep.games[g].source; ep.games[g] = ng; (ep.beats || []).forEach(function (bt) { if (bt.game === g && ng.before) bt.before = ng.before; }); }
+          });
+        }
+        if (P.bridge) Object.keys(ep.games).forEach(function (g) { if (P.bridge[g]) ep.games[g].bridge = P.bridge[g]; });
+        if (P.offerPrompt && P.offerPrompt[id] && ep.offer) ep.offer.prompt = P.offerPrompt[id];
+        if (P.pairQ && P.pairQ[id]) {
+          var pq = P.pairQ[id];
+          if (pq.need && pq.need.length === 2 && ep.clues[pq.need[0]] && ep.clues[pq.need[1]]) ep.pairQ = pq;
+        }
+      });
+    })();
 
     /* ---------- 작은 도우미 ---------- */
     function S() { return api.S(); }
@@ -209,7 +280,7 @@
 
     function stgHTML(st) {
       var k = stageNo(E.ep, st), lab = ['현장 살피기', '진실 추리', '신록 인장'];
-      var sub = ['board', 'probe', 'deduce', 'tell', 'offer'], subL = ['단서 판', '모순 짚기', '추리 3문', '풀이 고르기', '예 올리기'];
+      var sub = ['board', 'probe', 'deduce', 'tell', 'offer'], subL = ['단서 판', '모순 짚기', '추리', '풀이 고르기', '예 올리기'];
       return '<div class="stg3">' + lab.map(function (l, j) { return (j ? '<i>→</i>' : '') + '<span class="' + (j + 1 === k ? 'on' : j + 1 < k ? 'done' : '') + '">' + (j + 1) + '. ' + l + '</span>'; }).join('') + '</div>' +
         (k === 2 ? '<div class="stgSub">' + subL.map(function (l, j) { return '<span class="' + (sub[j] === st ? 'on' : '') + '">' + l + '</span>'; }).join(' · ') + '</div>' : '');
     }
@@ -330,7 +401,7 @@
       // [14-5] site1에서는 2단 방탈출 탐색부터 (닫으면 원래 단서 흐름 그대로)
       if (b.id === 'site1' && !E.explored && window.SINROK_EXPLORE && SINROK_EXPLORE[ep.spaceId]) {
         E.explored = 1; showPanel(null);
-        narr('살피기', '현장을 천천히 둘러보자. 반짝이는 곳을 눌러 보세요.', function () { exploreThen(show); });
+        gline({ s: '우리 아기, 현장을 천천히 둘러보자꾸나. 수상한 데가 보이면 눌러 보렴.', j: '현장 둘러보자! 수상한 데 보이면 바로 눌러 봐.' }, function () { exploreThen(show); });
         return;
       }
       show();
@@ -350,7 +421,8 @@
           '<div class="sc-explain"><b>' + api.icon('book') + ' 해설</b><p>' + esc(gd.prompt || gd.goal || '') + ' — 이 놀이는 이런 이야기에서 왔어요.</p><p class="sc-src2">' + esc(gd.source || '') + '</p></div>');
         bindZoom($('vnPanel'));
         setPortrait(gs());
-        say([{ who: 'guardian', s: '잘했구나, 우리 아기. 단서가 하나 더 늘었단다.', j: '해냈다! 단서가 하나 더 늘었어.' }], function () { choices([{ tag: '살피기', t: '다음', f: next }]); });
+        var brg = gd.bridge && typeof gd.bridge === 'object' ? gd.bridge : { s: '잘했구나, 우리 아기. 단서가 하나 더 늘었단다.', j: '해냈다! 단서가 하나 더 늘었어.' };
+        say([{ who: 'guardian', s: brg.s, j: brg.j }], function () { choices([{ tag: '살피기', t: '다음', f: next }]); });
         return;
       }
       showPanel('<p class="pk">작은 놀이 · ' + esc(b.title) + '</p><p class="pfine">' + esc(b.before || '') + '</p><div class="sc-mg" id="scMg"></div>');
@@ -397,7 +469,7 @@
         var p = stp.say[k];
         if (E.pick != null) return;
         if (!p.lie) {
-          sfx('no'); E.pw++; bt.classList.remove('shake'); void bt.offsetWidth; bt.classList.add('shake');
+          sfx('no'); E.pw++; addMiss(); bt.classList.remove('shake'); void bt.offsetWidth; bt.classList.add('shake');
           var w = stp.wrongPhrase ? { s: stp.wrongPhrase, j: stp.wrongPhrase } : { s: '그 구절은 거짓이 아닌 것 같구나. 다른 구절을 살펴보렴.', j: '그 구절은 아닌 것 같아. 다른 구절을 살펴보자!' };
           gline(typeof stp.wrongPhrase === 'object' ? stp.wrongPhrase : w, function () {}); draw(); return;
         }
@@ -409,7 +481,7 @@
         var owned = Object.keys(ep.clues).filter(function (id) { return es.clues[id]; });
         gline({ s: '이 구절이 앞뒤가 다르구나. 어떤 단서를 보여 드릴까?', j: '이 구절, 앞뒤가 달라! 어떤 단서를 보여 드릴까?' }, function () {
           choices(owned.map(function (id) {
-            var c = ep.clues[id], glow = (E.cw >= 2 || E.hintLv >= 2) && p.lie.indexOf(id) >= 0;
+            var c = ep.clues[id], glow = (E.cw >= (lvl() >= 5 ? 3 : 2) || E.hintLv >= 2) && p.lie.indexOf(id) >= 0;
             return { tag: '보여 드리기', t: c.name, cls: glow ? 'glow' : '', f: function (btn) {
               if (p.lie.indexOf(id) >= 0) {
                 sfx('ok');
@@ -418,7 +490,7 @@
                   if (E.ps >= P.steps.length) { E.ps = 0; next(); } else rProbe();
                 });
               } else {
-                sfx('no'); E.cw++; btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+                sfx('no'); E.cw++; addMiss(); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
                 var w = stp.wrongClue ? (typeof stp.wrongClue === 'object' ? stp.wrongClue : { s: stp.wrongClue, j: stp.wrongClue }) : { s: '그 단서로는 아직 약하구나. 다른 단서를 보여 주렴.', j: '그 단서로는 아직 약해. 다른 단서를 보여 줘!' };
                 gline(w, function () { clueChoices(p); });
               }
@@ -445,11 +517,42 @@
         choices(q.options.map(function (o, k) {
           var w = E.wrong[q.id + ':' + k], hd = (E.hintLv >= 2 && !o.ok && k === q.options.findIndex(function (x) { return !x.ok; })) || dim === k;
           return { tag: '여쭙기', t: o.t, locked: !!w, cls: hd ? 'faint' : '', f: function (btn) {
-            if (o.ok) { sfx('ok'); btn.classList.add('pop'); api.toast('맞았어!'); E.dq++; if (E.dq >= ep.deduction.length) { E.dq = 0; next(); } else rDeduce(); }
-            else { sfx('no'); E.wrong[q.id + ':' + k] = 1; btn.classList.add('shake'); setTimeout(rDeduce, 380); }
+            if (o.ok) { sfx('ok'); btn.classList.add('pop'); api.toast('맞았어!'); E.dq++; if (E.dq >= ep.deduction.length) { E.dq = 0; if (ep.pairQ && !E.pairDone) rPair(); else next(); } else rDeduce(); }
+            else { sfx('no'); addMiss(); E.wrong[q.id + ':' + k] = 1; btn.classList.add('shake'); setTimeout(rDeduce, 380); }
           } };
         }));
       }, { auto: true });
+    }
+
+    /* ---------- 6차 보강: 단서 잇기 — 두 단서를 합쳐야 풀리는 추리 ---------- */
+    function rPair() {
+      var ep = E.ep, es = epSt(ep.id), P2 = ep.pairQ; E.pp = E.pp || []; E.pw2 = E.pw2 || 0;
+      var owned = Object.keys(ep.clues).filter(function (id) { return es.clues[id]; });
+      var draw = function () {
+        showPanel('<p class="pk">추리 · 단서 잇기</p><h3 class="ph">' + esc(P2.q) + '</h3><p class="pfine">단서 두 장을 골라 이어 보세요 (' + E.pp.length + ' / 2)</p>' +
+          '<div class="pairs">' + owned.map(function (id) {
+            var c = ep.clues[id], on = E.pp.indexOf(id) >= 0, glow = (E.pw2 >= 2 || E.hintLv >= 2) && P2.need.indexOf(id) >= 0;
+            return '<button type="button" class="pc' + (on ? ' on' : '') + (glow ? ' glow' : '') + '" data-pc="' + esc(id) + '" aria-pressed="' + on + '"><b>' + esc(c.name) + '</b><small>' + esc(c.text || '') + '</small></button>';
+          }).join('') + '</div>' +
+          '<button type="button" class="btn o pairGo" id="pairGo"' + (E.pp.length === 2 ? '' : ' disabled') + '>두 단서 잇기</button>');
+        $('vnPanel').querySelectorAll('[data-pc]').forEach(function (bt) {
+          bt.onclick = function (e) { e.stopPropagation(); var id = bt.dataset.pc, k = E.pp.indexOf(id); if (k >= 0) E.pp.splice(k, 1); else { if (E.pp.length >= 2) E.pp.shift(); E.pp.push(id); } sfx('tap'); draw(); };
+        });
+        $('pairGo').onclick = function (e) {
+          e.stopPropagation(); if (E.pp.length !== 2) return;
+          var ok = P2.need.every(function (id) { return E.pp.indexOf(id) >= 0; });
+          if (ok) {
+            sfx('ok'); E.pairDone = true; api.toast('이어졌어!');
+            var okL = P2.ok || { s: '그래, 두 단서를 이으니 보이는구나.', j: '맞아, 둘을 이으니까 보여!' };
+            say([{ who: 'guardian', s: okL.s || okL, j: okL.j || okL.s || okL }], function () { E.pp = []; E.pw2 = 0; next(); });
+          } else {
+            sfx('no'); E.pw2++; addMiss(); E.pp = []; draw();
+            gline(P2.hint && typeof P2.hint === 'object' ? P2.hint : { s: P2.hint || '그 둘로는 아직 이어지지 않는구나. 다시 골라 보렴.', j: P2.hint || '그 둘은 안 이어져. 다시 골라 봐!' }, function () {});
+          }
+        };
+      };
+      draw(); setPortrait(null);
+      say([{ who: 'guardian', s: '이번엔 단서 둘을 이어야 보인단다. 찬찬히 골라 보렴.', j: '이번엔 단서 두 개를 이어야 풀려! 골라 봐.' }], function () {}, { auto: true });
     }
 
     /* ---------- 풀이 고르기 ---------- */
@@ -491,7 +594,7 @@
               sfx('ok'); F.k++; F.wrong = 0;
               if (F.k >= O.steps.length) { draw(); choices(null); sfx('win'); say(O.success || [], function () { E.of = null; next(); }); return; }
               draw(); offerChoices();
-            } else { sfx('no'); F.wrong++; btn.classList.add('shake'); draw(); setTimeout(offerChoices, 380); }
+            } else { sfx('no'); F.wrong++; addMiss(); btn.classList.add('shake'); draw(); setTimeout(offerChoices, 380); }
           } };
         }));
       };
@@ -559,7 +662,10 @@
         if (E.ctl) { E.ctl.happy(4200); }
         $('vnPortrait').classList.remove('hop'); void $('vnPortrait').offsetWidth; $('vnPortrait').classList.add('hop');
         try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
-        var list = [{ tag: '예 올리기', t: '신록에 적기 완료', cls: 'done', f: next }];
+        // 6차 보강: 헛짚은 횟수로 먹점 평가 — 기록 쪽지 화면은 그대로 두고, '완료'를 누른 뒤 알림으로 보여 줌
+        var mN = E.miss || 0, br = mN === 0 ? 3 : mN <= 3 ? 2 : 1, es2 = epSt(E.ep.id);
+        if (!es2.best || br > es2.best) es2.best = br; api.save();
+        var list = [{ tag: '예 올리기', t: '신록에 적기 완료', cls: 'done', f: function () { next(); setTimeout(function () { api.toast('추리 평가 ' + '●●●'.slice(0, br) + '○○○'.slice(br) + (mN ? ' · 헛짚음 ' + mN + '번 · 다시 하면 더 높일 수 있어요' : ' · 한 번에 꿰뚫었어요!'), 3200); }, 500); } }];
         choices(list);
       }
     }
@@ -623,7 +729,7 @@
       var lv = E.hintLv;
       if (st === 'arrive' || st === 'note') t = gl({ s: '문 밖에서 조용히. 신목 · 제물 · 돌담은 만지지 않는단다. 쪽지를 먼저 읽어 보렴.', j: '문 밖에서 조용히! 신목이랑 제물, 돌담은 안 만져. 쪽지부터 읽어 보자.' });
       else if (b && b.kind === 'game') { var gd = ep.games[b.game]; t = gl(gd && gd.hint); if (lv >= 2 && MG && MG.helpOn) MG.helpOn(); }
-      else if (b) t = gl({ s: '천천히 둘러보렴. 반짝이는 곳에 흔적이 있단다.', j: '천천히 둘러봐! 반짝이는 곳에 흔적이 있어.' });
+      else if (b) t = gl({ s: '천천히 둘러보렴. 수상한 데를 눌러 보면 흔적이 있단다. 막히면 위의 귀띔을 누르렴.', j: '천천히 둘러봐! 수상한 데 눌러 보면 흔적이 있어. 막히면 위에 귀띔 눌러!' });
       else if (st === 'board') t = gl({ s: '단서를 나란히 놓고, 서로 어긋나는 곳을 찾아보렴.', j: '단서를 나란히 놓고, 서로 어긋나는 곳을 찾아보자!' });
       else if (st === 'probe') { var ps = ep.probe.steps[E.ps || 0]; t = gl(ps.hint); if (lv >= 2 && E.probeDraw) E.probeDraw(); }
       else if (st === 'deduce') { t = gl(ep.deduction[E.dq || 0].hint); if (lv >= 2) rDeduce(); }
@@ -651,7 +757,11 @@
 
     /* ---------- 미니게임 (5차 엔진) ---------- */
     function stopGame() { if (!MG) return; MG.timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); MG = null; }
-    function gameTime(gd, help) { return gd.type === 'balance' ? 25 : Math.min(30, Math.max(20, gd.time || 20) + (help ? 5 : 0)); }
+    function gameTime(gd, help) {
+      var base = gd.type === 'balance' ? 25 : (gd.type === 'rhythm' || gd.type === 'match' || gd.type === 'trace') ? Math.max(28, gd.time || 30) : Math.min(30, Math.max(20, gd.time || 20));
+      var L = lvl(); base += L <= 1 ? 5 : L >= 5 ? -3 : 0;   // 6차 보강: 진행할수록 조금씩 빠듯하게
+      return Math.max(15, base + (help ? 5 : 0));
+    }
     function readyGame(b, gd, why) {
       stopGame();
       var box = $('scMg'); if (!box) return;
@@ -680,7 +790,7 @@
         setTimeout(render, 450);
       }
       function again(why) {
-        if (!MG || MG.done) return; MG.done = true; stopGame(); sfx('no');
+        if (!MG || MG.done) return; MG.done = true; stopGame(); sfx('no'); addMiss();
         E.tries[b.id] = tries + 1;
         readyGame(b, gd, why || '조금 아까웠어.');
       }
@@ -708,7 +818,7 @@
         var items = gd.good.map(function (o) { return { o: o, good: true }; }).concat(gd.bad.map(function (o) { return { o: o, good: false }; }));
         items.sort(function () { return Math.random() - .5; });
         var need = gd.good.length, got = 0, miss = 0;
-        box.innerHTML = head() + '<div class="sc-pick">' + items.map(function (x, k) { return '<button type="button" class="sc-item' + (help && x.good ? ' glow' : '') + '" data-k="' + k + '"' + (help && !x.good ? ' disabled' : '') + ' data-good="' + (x.good ? 1 : 0) + '"><span>' + x.o.em + '</span>' + esc(x.o.t) + '</button>'; }).join('') + '</div><p class="sc-cnt" id="scCnt">0 / ' + need + '</p>';
+        box.innerHTML = head() + '<div class="sc-pick">' + items.map(function (x, k) { return '<button type="button" class="sc-item' + (help && x.good ? ' glow' : '') + '" data-k="' + k + '"' + (help && !x.good ? ' disabled' : '') + ' data-good="' + (x.good ? 1 : 0) + '"><span>' + emx(x.o.em) + '</span>' + esc(x.o.t) + '</button>'; }).join('') + '</div><p class="sc-cnt" id="scCnt">0 / ' + need + '</p>';
         MG.helpOn = function () { box.querySelectorAll('[data-good="1"]').forEach(function (b2) { b2.classList.add('glow'); }); };
         box.querySelectorAll('[data-k]').forEach(function (bt) {
           bt.onclick = function (e) {
@@ -725,7 +835,7 @@
 
       if (gd.type === 'balance') {
         var hold = gd.time || 8, band = help ? .5 : .32, pos = 0, vel = 0, inside = 0, last = performance.now(), push = 0;
-        box.innerHTML = head() + '<div class="sc-bal"><div class="sc-band" style="left:' + (50 - band * 50) + '%;width:' + band * 100 + '%"></div><div class="sc-jar" id="scJar">' + (gd.em || '🏺') + '</div></div>' +
+        box.innerHTML = head() + '<div class="sc-bal"><div class="sc-band" style="left:' + (50 - band * 50) + '%;width:' + band * 100 + '%"></div><div class="sc-jar" id="scJar">' + emx(gd.em || '🏺') + '</div></div>' +
           '<div class="sc-in"><div class="sc-inbar"><i id="scIn"></i></div><span id="scInT">0 / ' + hold + '초</span></div>' +
           '<div class="sc-ctl"><button type="button" data-p="-1">' + api.icon('left') + ' 왼쪽으로</button><button type="button" data-p="1">오른쪽으로 ' + api.icon('right') + '</button></div>';
         MG.helpOn = function () { band = .5; var bd = box.querySelector('.sc-band'); if (bd) { bd.style.left = '25%'; bd.style.width = '50%'; } };
@@ -759,9 +869,9 @@
         var rm = (gd.remove || []).slice(), ord = gd.order, k2 = 0, removed = 0;
         var uniq = []; ord.forEach(function (o) { if (!uniq.some(function (u) { return u.t === o.t; })) uniq.push(o); });
         var btns = shuffle(uniq.slice());
-        box.innerHTML = head() + '<div class="sc-flower" id="scFl"><span class="fl">' + (gd.em || '🌺') + '</span>' + rm.map(function (r, i) { return '<button type="button" class="sc-pest" data-r="' + i + '" style="left:' + (18 + i * 28) + '%;top:' + (20 + (i % 2) * 34) + '%">' + r.em + '</button>'; }).join('') + '</div>' +
+        box.innerHTML = head() + '<div class="sc-flower" id="scFl"><span class="fl">' + emx(gd.em || '🌺') + '</span>' + rm.map(function (r, i) { return '<button type="button" class="sc-pest" data-r="' + i + '" style="left:' + (18 + i * 28) + '%;top:' + (20 + (i % 2) * 34) + '%" aria-label="' + esc(r.t) + ' 걷어 내기">' + emx(r.em) + '</button>'; }).join('') + '</div>' +
           '<p class="sc-cnt" id="scSq">' + (rm.length ? '먼저 ' + rm.map(function (r) { return r.t; }).join(' · ') + jx(rm[rm.length - 1].t, '을', '를') + ' 걷어 내요' : '차례대로 눌러요') + '</p>' +
-          '<div class="sc-ctl sc-ord" id="scOrd">' + btns.map(function (o) { return '<button type="button" data-s="' + esc(o.t) + '"' + (rm.length ? ' disabled' : '') + '>' + (o.em || '') + ' ' + esc(o.t) + '</button>'; }).join('') + '</div><p class="sc-seq" id="scSeqP"></p><p class="sc-slots" id="scSlots" aria-label="' + ord.length + '번 차례대로">' + ord.map(function () { return '<i></i>'; }).join('') + '</p>';
+          '<div class="sc-ctl sc-ord" id="scOrd">' + btns.map(function (o) { return '<button type="button" data-s="' + esc(o.t) + '"' + (rm.length ? ' disabled' : '') + '>' + emx(o.em || '') + ' ' + esc(o.t) + '</button>'; }).join('') + '</div><p class="sc-seq" id="scSeqP"></p><p class="sc-slots" id="scSlots" aria-label="' + ord.length + '번 차례대로">' + ord.map(function () { return '<i></i>'; }).join('') + '</p>';
         var fl = $('scFl');
         var nextHint = function () { if (!MG || !MG.help) return; box.querySelectorAll('[data-s]').forEach(function (bt) { bt.classList.toggle('glow', bt.dataset.s === ord[k2].t); }); };
         MG.helpOn = function () { MG.help = true; nextHint(); };
@@ -778,7 +888,7 @@
             if (bt.dataset.s === ord[k2].t) {
               sfx('ok'); bt.classList.remove('pop'); void bt.offsetWidth; bt.classList.add('pop');
               k2++; fl.style.setProperty('--grow', k2 / ord.length);
-              $('scSeqP').textContent = ord.slice(0, k2).map(function (o) { return o.em || o.t; }).join(' ');
+              $('scSeqP').innerHTML = ord.slice(0, k2).map(function (o) { return o.em ? emx(o.em) : esc(o.t); }).join(' ');
               box.querySelectorAll('#scSlots i').forEach(function (s, q) { s.classList.toggle('on', q < k2); });
               if (k2 >= ord.length) win(); else nextHint();
             } else { sfx('no'); fl.classList.remove('shake'); void fl.offsetWidth; fl.classList.add('shake'); k2 = 0; fl.style.setProperty('--grow', 0); $('scSeqP').textContent = ''; box.querySelectorAll('#scSlots i').forEach(function (s) { s.classList.remove('on'); }); api.toast(gl(gd.hint) || '차례가 달라요', 1800); nextHint(); }
@@ -788,11 +898,114 @@
         bindRevive(); countdown(function () { again('아직 차례가 엇갈렸어.'); });
       }
 
+      if (gd.type === 'rhythm') {
+        var pads = gd.pads || [{ t: '북', ic: 'drum' }, { t: '징', ic: 'gong' }], rounds = gd.rounds || [[0, 1, 0], [0, 0, 1, 0], [1, 0, 0, 1, 0]], ri = 0, pi = 0, playing = true, rmiss = 0;
+        box.innerHTML = head() + '<p class="sc-cnt" id="scRh">먼저 잘 보고 들어요</p><div class="sc-rdots">' + rounds.map(function (_, i) { return '<i data-rd="' + i + '"></i>'; }).join('') + '</div>' +
+          '<div class="sc-pads">' + pads.map(function (p, i) { return '<button type="button" class="sc-pad" data-pad="' + i + '" disabled>' + ink(p.ic) + '<span>' + esc(p.t) + '</span></button>'; }).join('') + '</div>';
+        var padEls = box.querySelectorAll('[data-pad]');
+        var flash = function (i) { var el2 = padEls[i]; if (!el2) return; el2.classList.remove('hit'); void el2.offsetWidth; el2.classList.add('hit'); sfx(i % 2 ? 'seal' : 'drum'); };
+        var showR = function () {
+          if (!MG || MG.done) return;
+          playing = true; pi = 0; padEls.forEach(function (b2) { b2.disabled = true; b2.classList.remove('glow'); });
+          var seq = rounds[ri], k = 0, gap = MG.help ? 820 : 640;
+          $('scRh').textContent = (ri + 1) + '번째 장단 · 잘 보고 들어요';
+          var tm = setInterval(function () {
+            if (!MG || MG.done) { clearInterval(tm); return; }
+            if (k >= seq.length) { clearInterval(tm); playing = false; padEls.forEach(function (b2) { b2.disabled = false; }); $('scRh').textContent = '이제 똑같이 쳐 봐요 · ' + seq.length + '번'; if (MG.help) padEls[seq[0]].classList.add('glow'); return; }
+            flash(seq[k]); k++;
+          }, gap);
+          MG.timers.push(tm);
+        };
+        padEls.forEach(function (bt) {
+          bt.onclick = function (e) {
+            e.stopPropagation(); if (!MG || MG.done || playing) return;
+            var i = +bt.dataset.pad, seq = rounds[ri]; flash(i); padEls.forEach(function (b2) { b2.classList.remove('glow'); });
+            if (i === seq[pi]) {
+              pi++; if (MG.help && pi < seq.length) padEls[seq[pi]].classList.add('glow');
+              if (pi >= seq.length) {
+                var d = box.querySelector('[data-rd="' + ri + '"]'); if (d) d.classList.add('on');
+                ri++; sfx('ok');
+                if (ri >= rounds.length) { win(); return; }
+                playing = true; $('scRh').textContent = '좋아요! 다음 장단이 와요'; MG.timers.push(setTimeout(showR, 800));
+              }
+            } else {
+              sfx('no'); bt.classList.remove('shake'); void bt.offsetWidth; bt.classList.add('shake'); rmiss++;
+              api.toast(gl(gd.hint) || '장단이 엇갈렸어. 다시 들어 보자', 1600);
+              if (rmiss >= 3) { again('장단이 세 번 엇갈렸어.'); return; }
+              playing = true; MG.timers.push(setTimeout(showR, 1000));
+            }
+          };
+        });
+        MG.helpOn = function () { MG.help = true; };
+        MG.timers.push(setTimeout(showR, 600));
+        bindRevive(); countdown(function () { again('장단이 끝나 버렸어.'); });
+      }
+
+      if (gd.type === 'match') {
+        var mp = gd.pairs || [], cards = shuffle(mp.concat(mp).map(function (p) { return { p: p, k: mp.indexOf(p) }; })), open1 = null, mlock = true, got2 = 0, mm = 0;
+        box.innerHTML = head() + '<p class="sc-cnt" id="scMt">자리를 잘 봐 두세요</p><div class="sc-cards">' + cards.map(function (c, i) {
+          return '<button type="button" class="sc-card up" data-c="' + i + '" aria-label="카드 ' + (i + 1) + '"><span class="bk">神</span><span class="fc">' + ink(c.p.ic) + '<em>' + esc(c.p.t) + '</em></span></button>';
+        }).join('') + '</div>';
+        var cEls = box.querySelectorAll('[data-c]');
+        MG.timers.push(setTimeout(function () { cEls.forEach(function (b2) { b2.classList.remove('up'); }); mlock = false; $('scMt').textContent = '두 장씩 뒤집어 같은 짝을 찾아요 · 0 / ' + mp.length; }, MG.help ? 4000 : 2200));
+        cEls.forEach(function (bt) {
+          bt.onclick = function (e) {
+            e.stopPropagation(); if (!MG || MG.done || mlock || bt.classList.contains('up')) return;
+            bt.classList.add('up'); sfx('tap');
+            var i = +bt.dataset.c; if (open1 === null) { open1 = i; return; }
+            var a = cards[open1], b3 = cards[i], ea = cEls[open1]; open1 = null;
+            if (a.k === b3.k) { ea.classList.add('ok'); bt.classList.add('ok'); sfx('ok'); got2++; $('scMt').textContent = '같은 짝을 찾았어요 · ' + got2 + ' / ' + mp.length; if (got2 >= mp.length) win(); }
+            else { mlock = true; mm++; sfx('no'); MG.timers.push(setTimeout(function () { ea.classList.remove('up'); bt.classList.remove('up'); mlock = false; }, 750)); if (mm === 4) api.toast(gl(gd.hint) || '자리를 잘 기억해 봐', 1800); }
+          };
+        });
+        MG.helpOn = function () { MG.help = true; };
+        bindRevive(); countdown(function () { again('짝을 다 찾기 전에 시간이 다 됐어.'); });
+      }
+
+      if (gd.type === 'trace') {
+        box.innerHTML = head() + '<p class="sc-cnt" id="scTr">붓끝 자리에 손가락을 대고 먹선을 따라 끝까지 그어요</p>' +
+          '<div class="sc-trace"><svg viewBox="0 0 100 100" id="scTrS"><path class="g" d="' + esc(gd.path) + '"/><path class="d" id="scTrD" d="' + esc(gd.path) + '"/><circle class="en" id="scTrB" r="4"/><circle class="st" id="scTrA" r="4.6"/><circle class="tip off" id="scTrT" r="3"/></svg></div>' +
+          '<div class="sc-in"><div class="sc-inbar"><i id="scTrP"></i></div></div>';
+        var sv = $('scTrS'), gp = sv.querySelector('.g'), dp = $('scTrD'), TL = gp.getTotalLength(), TN = 60, pts = [];
+        for (var q2 = 0; q2 <= TN; q2++) { var pt = gp.getPointAtLength(TL * q2 / TN); pts.push([pt.x, pt.y]); }
+        var setA = function () { var a2 = $('scTrA'); a2.setAttribute('cx', pts[prog][0]); a2.setAttribute('cy', pts[prog][1]); };
+        $('scTrB').setAttribute('cx', pts[TN][0]); $('scTrB').setAttribute('cy', pts[TN][1]);
+        dp.style.strokeDasharray = TL; dp.style.strokeDashoffset = TL;
+        var prog = 0, down = false, offN = 0, tol = function () { return MG && MG.help ? 11 : 8; };
+        setA(); sv.style.touchAction = 'none';
+        var loc = function (ev) { var rr = sv.getBoundingClientRect(); return [(ev.clientX - rr.left) / rr.width * 100, (ev.clientY - rr.top) / rr.height * 100]; };
+        var d2 = function (a, b4) { var dx = a[0] - b4[0], dy = a[1] - b4[1]; return dx * dx + dy * dy; };
+        sv.addEventListener('click', function (e) { e.stopPropagation(); });
+        sv.addEventListener('pointerdown', function (ev) {
+          if (!MG || MG.done) return; ev.stopPropagation();
+          var p = loc(ev);
+          if (d2(p, pts[prog]) <= Math.pow(tol() * 1.7, 2)) { down = true; $('scTrT').classList.remove('off'); try { sv.setPointerCapture(ev.pointerId); } catch (e2) {} $('scTr').textContent = '좋아요, 떼지 말고 끝까지'; }
+          else { $('scTr').textContent = '반짝이는 붓끝 자리에서 시작해요'; var a3 = $('scTrA'); a3.classList.remove('pulse'); void a3.offsetWidth; a3.classList.add('pulse'); }
+        });
+        sv.addEventListener('pointermove', function (ev) {
+          if (!down || !MG || MG.done) return; ev.preventDefault();
+          var p = loc(ev), tip = $('scTrT'); tip.setAttribute('cx', p[0]); tip.setAttribute('cy', p[1]);
+          var best = -1; for (var k = prog; k <= Math.min(TN, prog + 6); k++) { if (d2(p, pts[k]) <= tol() * tol()) best = k; }
+          if (best > prog) {
+            prog = best; dp.style.strokeDashoffset = TL * (1 - prog / TN); $('scTrP').style.width = (prog / TN * 100) + '%'; setA();
+            if (prog % 10 === 0) sfx('brush');
+            if (prog >= TN) win();
+          } else {
+            var near = false; for (var k3 = Math.max(0, prog - 3); k3 <= Math.min(TN, prog + 6); k3++) { if (d2(p, pts[k3]) <= Math.pow(tol() * 1.9, 2)) near = true; }
+            if (!near) { down = false; tip.classList.add('off'); sfx('no'); offN++; $('scTr').textContent = '선을 벗어났어요 · 멈춘 자리에서 다시 이어 그어요'; if (offN === 3) api.toast(gl(gd.hint) || '천천히, 선 위에서 그어 봐', 1800); }
+          }
+        });
+        var up = function () { down = false; };
+        sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up);
+        MG.helpOn = function () { MG.help = true; };
+        bindRevive(); countdown(function () { again('먹선을 다 잇기 전에 시간이 다 됐어.'); });
+      }
+
       if (gd.type === 'wave') {
         var paths = ['M0 20 L10 6 L14 34 L18 20 M30 20 L40 6 L44 34 L48 20 M60 20 L70 6 L74 34 L78 20', 'M0 20 C15 2 30 38 45 20 S75 2 90 20', 'M0 20 Q8 12 16 22 T32 18 T48 24 T64 16 T80 22', 'M0 20 Q22 4 45 20 T90 20'];
         box.innerHTML = head() + '<p class="sc-cnt">' + api.icon('sound') + ' 버튼으로 먼저 들어 보고 골라요</p><div class="sc-waves">' + gd.options.map(function (o, i) {
           return '<div class="sc-wrow"><button type="button" class="sc-hear" data-h="' + i + '" aria-label="' + esc(o.t) + ' 들어 보기">' + api.icon('sound') + '</button>' +
-            '<button type="button" class="sc-wave' + (help && o.ok ? ' glow' : '') + '" data-w="' + i + '"><svg viewBox="0 0 90 40"><path d="' + paths[i % 4] + '"/></svg><span>' + (o.em ? o.em + ' ' : '') + esc(o.t) + '</span></button></div>';
+            '<button type="button" class="sc-wave' + (help && o.ok ? ' glow' : '') + '" data-w="' + i + '"><svg viewBox="0 0 90 40"><path d="' + paths[i % 4] + '"/></svg><span>' + (o.em ? emx(o.em) + ' ' : '') + esc(o.t) + '</span></button></div>';
         }).join('') + '</div>';
         MG.helpOn = function () { gd.options.forEach(function (o, i) { if (o.ok) { var w2 = box.querySelector('[data-w="' + i + '"]'); if (w2) w2.classList.add('glow'); } }); };
         var wm = 0;

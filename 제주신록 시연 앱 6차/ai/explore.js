@@ -65,7 +65,7 @@
       var m = document.createElement('span'); m.className = 'exMiss'; m.style.left = x + '%'; m.style.top = y + '%';
       el.canvas.appendChild(m); setTimeout(function () { m.remove(); }, 750);
       exSfx('tick'); miss++;
-      if (el.guide) el.guide.textContent = miss === 1 ? '여긴 아무것도 없네… 다른 곳도 눌러 봐요' : '구석구석 눌러 살펴보세요';
+      if (el.guide) el.guide.textContent = exVoice(miss === 1 ? 'bMiss' : 'bAgain');
       if (miss % 3 === 0) exHint();
     });
     if (el.hintB) el.hintB.addEventListener('click', function (e) { e.stopPropagation(); exHint(true); });
@@ -77,7 +77,7 @@
       m.style.left = (ev.clientX - r.left) / r.width * 100 + '%'; m.style.top = (ev.clientY - r.top) / r.height * 100 + '%';
       el.bgA.appendChild(m); setTimeout(function () { m.remove(); }, 750);
       exSfx('tick'); miss++;
-      if (el.guide) el.guide.textContent = miss === 1 ? '여긴 아니네… 좌우로 밀며 더 찾아봐요' : '좌우로 밀며 수상한 곳을 찾아요';
+      if (el.guide) el.guide.textContent = exVoice(miss === 1 ? 'aMiss' : 'a');
       if (miss % 3 === 0) exHint();
     });
     // 좌우 패닝 버튼
@@ -293,7 +293,7 @@
     if (!data) return;
     var total = data.spots.length, n = exFoundCount(curSpace);
     var stepA = ex.dataset.step !== 'B';
-    if (el.guide && !miss) el.guide.textContent = stepA ? '좌우로 밀며 수상한 곳을 찾아요' : (n >= total ? '모두 찾았어요!' : '구석구석 눌러 숨은 단서를 찾아요');
+    if (el.guide && !miss) el.guide.textContent = exVoice(stepA ? 'a' : (n >= total ? 'done' : 'b'));
     if (el.hintB) el.hintB.hidden = !stepA && n >= total;
     if (el.count) el.count.textContent = '발견 ' + n + '/' + total;
     if (el.stage) el.stage.innerHTML = '<i></i>' + (n >= total ? '모두 살폈다 · 돌아가기' : '1. 현장 살피기');
@@ -301,6 +301,29 @@
   }
 
   /* ── 현재 수호신: S.g==='jacheongbi'면 자청비(j), 아니면 삼승할망(s) ── */
+  /* 6차: 탐색 안내 줄은 수호신이 직접 하는 말 — 삼승할망(다정한 할머니 반말 -렴·-단다), 자청비(발 빠른 처녀 반말 -야·-자) */
+  var EX_VOICE = {
+    samseung: {
+      a: '우리 아기, 좌우로 밀며 수상한 데를 찾아보렴',
+      aMiss: '거긴 아닌가 보구나. 천천히 더 둘러보렴',
+      b: '구석구석 눌러 보렴. 흔적이 숨어 있단다',
+      bMiss: '거긴 아무것도 없구나. 다른 데도 눌러 보렴',
+      bAgain: '서두르지 말고 구석구석 눌러 보렴',
+      hint: '이 할미가 짚어 주마. 반짝인 언저리를 보렴',
+      done: '다 찾았구나, 우리 아기!'
+    },
+    jacheongbi: {
+      a: '좌우로 밀어 봐! 수상한 데가 있을 거야',
+      aMiss: '거긴 아니야. 더 둘러보자!',
+      b: '구석구석 눌러 봐! 흔적이 숨어 있어',
+      bMiss: '거긴 없어. 다른 데 눌러 봐!',
+      bAgain: '봐 봐, 아직 남았어. 계속 눌러 보자!',
+      hint: '봐 봐, 저기쯤 반짝였어! 그 근처야',
+      done: '다 찾았어! 역시 눈썰미 있다니까'
+    }
+  };
+  function exVoice(k) { var g = exGuardian(); var v = EX_VOICE[g.gs] || EX_VOICE.samseung; return g.name + ' · ' + (v[k] || ''); }
+
   function exGuardian() {
     var gs = (window.S && S.g === 'jacheongbi') ? 'jacheongbi' : 'samseung';
     var name = gs === 'jacheongbi' ? '자청비' : '삼승할망';
@@ -360,7 +383,7 @@
     (stepA ? el.bgA : el.canvas).appendChild(g);
     setTimeout(function () { g.remove(); }, exStill() ? 3200 : 2600);
     var who = exGuardian();
-    if (el.guide) el.guide.textContent = who.name + ': 빛난 근처를 살펴봐요';
+    if (el.guide) el.guide.textContent = exVoice('hint');
     exSfx('chime');
     exIdle();
   }
