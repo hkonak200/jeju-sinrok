@@ -612,6 +612,34 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sc-quest .sc-rec{font-size:12.5px;color:#7a3a2c}
 .recStyle{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(166,57,47,.07);border:1px solid rgba(166,57,47,.25);display:flex;flex-direction:column;gap:2px}
 .recStyle small{font-size:12px;color:#8a6f55}.recStyle b{font-size:15px;color:#7a2f25;font-family:'Gowun Batang',serif}.recStyle span{font-size:12px;color:#6b5a48}
+/* 7차: 길동무 시선 · 본풀이 구절 · 금기 제물 · 이끼 걷기 · 흐르는 물길 */
+.sc-angle{margin:8px 0;padding:8px 10px;border-radius:10px;border-left:4px solid #d77a95;background:rgba(215,122,149,.09)}
+.sc-angle.j{border-left-color:#b08a2e;background:rgba(176,138,46,.1)}
+.sc-angle b{display:block;font-size:12px;color:#7a3a2c;margin-bottom:2px}.sc-angle p{margin:0;font-size:13.5px;line-height:1.45}
+.probe.verse .phr{font-family:'Gowun Batang',serif;background:rgba(246,239,224,.7);padding:8px;border-radius:10px}
+.probe.verse .spk::before{content:'🥁 '}
+.tb{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.tbHint{margin:0;padding:8px 10px;border-radius:10px;background:rgba(166,57,47,.08);font-size:13.5px;line-height:1.45}.tbHint b{color:#7a2f25;margin-right:4px}
+.tbTray{align-self:center;min-width:180px;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tbTray .em{font-size:34px}.tbTray b{font-size:15px}
+.tbBtns{display:flex;gap:8px;justify-content:center}.tbBtns .btn{flex:1;max-width:160px;min-height:46px}
+.tbPut{margin:0;font-size:12.5px;color:#6b5a48;text-align:center}
+.sc-scrub{position:relative;width:100%;border-radius:12px;overflow:hidden;border:2px solid #6b5a48;background:#d9d2c2;margin:6px 0}
+.sc-scrub .sc-rev{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sc-scrub .sc-rev svg{width:100%;height:100%}
+.sc-scrub canvas{position:absolute;inset:0;transition:opacity .9s}.sc-scrub canvas.gone{opacity:0}
+.sc-scrub.shown .sc-rev{animation:scRevGlow 1.3s ease}
+@keyframes scRevGlow{0%{filter:brightness(1)}40%{filter:brightness(1.25) drop-shadow(0 0 8px #f3d58a)}100%{filter:brightness(1)}}
+.sc-pipe{position:relative;overflow:hidden}.sc-pipe i{position:relative;z-index:1}
+.sc-pipe .wv{position:absolute;inset:0;opacity:0;font-style:normal;font-size:14px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;transition:opacity .3s}
+.sc-pipe.wet{background:repeating-linear-gradient(90deg,#cfeaf3 0 9px,#9fd2e4 9px 18px);background-size:36px 100%;animation:scFlow .9s linear infinite}
+.sc-pipe.wet .wv{opacity:1}
+.sc-pipes.leaf .sc-pipe.wet .wv{animation:scLeaf 2.2s ease-in-out infinite}
+@keyframes scFlow{to{background-position:36px 0}}
+@keyframes scLeaf{0%{transform:translateX(-14px) rotate(-10deg)}50%{transform:translateX(4px) rotate(8deg)}100%{transform:translateX(14px) rotate(-6deg)}}
+.sc-pipes.flowing .sc-pipe.wet{animation-duration:.45s}
+.sc-pipes.flowing .end.fl{animation:scRevGlow 1.2s ease 1;color:#1f6f8b}
+@media (prefers-reduced-motion:reduce){.sc-pipe.wet,.sc-pipes.leaf .sc-pipe.wet .wv{animation:none}}
 /* 7차: 복합 추리 */
 #vnPanel .cmbH{font-size:12.5px;font-weight:800;color:#7a3a2c;margin:8px 0 4px}
 #vnPanel .pairs.mem .pc{background:rgba(246,239,224,.9)}

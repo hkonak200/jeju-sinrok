@@ -390,13 +390,18 @@
         var got = award(b.clue);
         var c = ep.clues[b.clue];
         showPanel('<p class="pk">현장 · ' + esc(b.title) + '</p><div class="sc-scene">' + esc(b.text) + '</div>' +
+          (b.angle ? angleBox(b.angle) : '') +
           (c ? '<p class="sc-got">' + (got ? '단서를 얻었어요' : '이미 모은 단서예요') + '</p>' + clueCard(c, got) : ''));
         bindZoom($('vnPanel'));
         narr(b.kind === 'witness' ? '귀 기울이기 · ' + b.title : '살피기 · ' + b.title, b.text, function () {
+          if (b.angle && !E['ang_' + b.id]) { E['ang_' + b.id] = 1; say([{ who: 'guardian', s: b.angle.s, j: b.angle.j }], afterScene); return; }
+          afterScene();
+        });
+        function afterScene() {
           var list = [{ tag: '살피기', t: '다음', f: next }];
           if (window.SINROK_EXPLORE && SINROK_EXPLORE[SINROK_EXPLORE[ep.id] ? ep.id : ep.spaceId] && b.id === 'site2') list.push({ tag: '살피기', t: '현장을 한 번 더 둘러보기', f: function () { exploreThen(render); } });
           choices(list);
-        });
+        }
       };
       // [14-5] site1에서는 2단 방탈출 탐색부터 (닫으면 원래 단서 흐름 그대로)
       if (b.id === 'site1' && !E.explored && window.SINROK_EXPLORE && (SINROK_EXPLORE[ep.id] || SINROK_EXPLORE[ep.spaceId])) {
@@ -405,6 +410,11 @@
         return;
       }
       show();
+    }
+    // 7차: 길동무 시선 분기 — 같은 현장도 누구와 보느냐에 따라 짚는 결이 다름
+    function angleBox(a) {
+      var j = gs() === 'jacheongbi';
+      return '<div class="sc-angle ' + (j ? 'j' : 's') + '"><b>' + (j ? '🌾 자청비의 눈 · 곡식 · 일 · 약속' : '🌸 삼승할망의 눈 · 생명 · 꽃 · 아이') + '</b><p>' + esc(j ? a.j : a.s) + '</p></div>';
     }
     function exploreThen(after) {
       window.onExploreClose = function () { window.onExploreClose = null; after(); };
@@ -449,8 +459,8 @@
       var stp = P.steps[E.ps];
       var spk = stp.speaker || P.speaker || '';
       var draw = function () {
-        showPanel('<p class="pk">모순 짚기 ' + (E.ps + 1) + ' / ' + P.steps.length + '</p><h3 class="ph">[살피기] 어느 구절이 앞뒤가 다를까?</h3>' +
-          '<div class="probe"><b class="spk">' + esc(spk) + '</b><div class="phr">' + stp.say.map(function (p, k) {
+        showPanel('<p class="pk">' + (stp.verse ? '본풀이 구절 짚기 ' : '모순 짚기 ') + (E.ps + 1) + ' / ' + P.steps.length + '</p><h3 class="ph">' + (stp.verse ? '[귀 기울이기] 심방의 구절 속, 원전과 어긋난 낱말 하나는?' : '[살피기] 어느 구절이 앞뒤가 다를까?') + '</h3>' +
+          '<div class="probe' + (stp.verse ? ' verse' : '') + '"><b class="spk">' + esc(spk) + '</b><div class="phr">' + stp.say.map(function (p, k) {
             var cls = (E.pick === k ? ' struck' : '') + ((E.hintLv >= 2 || E.seg === k || E.pw >= 2) && p.lie && E.pick !== k ? ' dotted' : '');
             return '<button type="button" class="ph-b' + cls + '" data-p="' + k + '">' + esc(p.t) + '</button>';
           }).join(' ') + '</div></div>' +
@@ -474,7 +484,24 @@
           gline(typeof stp.wrongPhrase === 'object' ? stp.wrongPhrase : w, function () {}); draw(); return;
         }
         E.pick = k; E.cw = 0; sfx('brush'); draw();
+        if (stp.verse) return fixChoices(p);
         clueChoices(p);
+      }
+      function fixChoices(p) {
+        p.orig = p.orig || p.t;
+        gline({ s: '그 낱말이 어긋났구나. 본풀이에서는 뭐라고 하였더냐?', j: '그 낱말이 틀렸어! 본풀이에선 뭐라고 했지?' }, function () {
+          choices(p.fix.map(function (f) {
+            return { tag: '바로잡기', t: f.t, cls: (E.cw >= 2 || E.hintLv >= 2) && f.ok ? 'glow' : '', f: function (btn) {
+              if (f.ok) {
+                sfx('clue'); stp.say[E.pick].t = f.t; draw();
+                say(stp.success || [{ who: 'guardian', s: '그래, 그게 본풀이란다.', j: '맞아, 그게 본풀이야!' }], function () {
+                  stp.say[E.pick].t = p.orig || p.t; E.ps++; E.pick = null; E.seg = null;
+                  if (E.ps >= P.steps.length) { E.ps = 0; next(); } else rProbe();
+                });
+              } else { sfx('no'); E.cw++; addMiss(); btn.classList.add('shake'); gline(stp.hint || { s: '본풀이를 다시 떠올려 보렴.', j: '본풀이를 다시 떠올려 봐!' }, function () { fixChoices(p); }); }
+            } };
+          }));
+        });
       }
       function clueChoices(p) {
         var es = epSt(ep.id);
@@ -613,6 +640,15 @@
     function rOffer() {
       var ep = E.ep, O = ep.offer;
       if (!O || !O.steps) { next(); return; }
+      if (O.taboo && !E.tabooDone) {
+        showPanel('<p class="pk">예 올리기 · 금기 제물 피하기</p><h3 class="ph">' + esc(O.taboo.title || '상에 올릴 것만 올리자') + '</h3><div id="tbHost"></div>');
+        setPortrait(O.taboo.who || ep.seal.god);
+        say([{ who: O.taboo.who || ep.seal.god, t: O.taboo.say }], function () {
+          choices(null);
+          tabooRun($('tbHost'), O.taboo, E.hintLv >= 2, function () { E.tabooDone = 1; sfx('win'); api.toast('금기를 지켜 상을 차렸어!'); setTimeout(rOffer, 700); }, function () { addMiss(); E.rash = (E.rash || 0) + 1; });
+        }, { auto: true });
+        return;
+      }
       E.of = E.of || { k: 0, wrong: 0, order: shuffle(O.steps.map(function (_, i) { return i; })) };
       var F = E.of;
       var draw = function () {
@@ -639,6 +675,30 @@
       draw();
       setPortrait(null);
       say([{ who: 'guardian', s: '이제 손으로 예를 올려 보자꾸나. 차례가 중요하단다.', j: '이제 손으로 예를 올려 보자! 차례가 중요해.' }], offerChoices, { auto: true });
+    }
+    // 7차: 금기 제물 피하기 — 하나씩 들려 오는 제물을 '올리기 / 물리기'
+    function tabooRun(host, T, help, onWin, onMiss, onFail) {
+      var items = shuffle(T.good.map(function (o) { return { o: o, g: 1 }; }).concat(T.bad.map(function (o) { return { o: o, g: 0 }; }))), k = 0, put = [], miss = 0;
+      var who = T.who || E.ep.seal.god;
+      var draw = function () {
+        var x = items[k];
+        host.innerHTML = '<div class="tb"><p class="tbHint"><b>' + esc(api.nameOf(who)) + '의 귀띔</b> “' + esc(T.rule) + '”</p>' +
+          (x ? '<div class="tbTray pop"><span class="em">' + emx(x.o.em) + '</span><b>' + esc(x.o.t) + '</b></div>' +
+          '<div class="tbBtns"><button type="button" class="btn o' + (help && x.g ? ' glow' : '') + '" data-tb="1">상에 올리기</button><button type="button" class="btn' + (help && !x.g ? ' glow' : '') + '" data-tb="0">물리기</button></div>' : '') +
+          '<p class="tbPut">' + (put.length ? '올린 것 · ' + put.map(function (o) { return emx(o.em) + ' ' + esc(o.t); }).join(' · ') : '아직 올린 것이 없어요') + '</p><p class="sc-cnt">' + k + ' / ' + items.length + '</p></div>';
+        host.querySelectorAll('[data-tb]').forEach(function (bt) {
+          bt.onclick = function (e) {
+            e.stopPropagation(); var up = bt.dataset.tb === '1';
+            if (up === !!x.g) { sfx(up ? 'ok' : 'tap'); if (up) put.push(x.o); k++; if (k >= items.length) { draw(); onWin(); } else draw(); }
+            else {
+              sfx('no'); miss++; var tr = host.querySelector('.tbTray'); if (tr) { tr.classList.remove('shake'); void tr.offsetWidth; tr.classList.add('shake'); }
+              api.toast(up ? (x.o.why || '그건 금기란다.') : '그건 올려도 되는 정성이야.', 1900);
+              if (onMiss) onMiss(); if (onFail && miss >= 3) onFail();
+            }
+          };
+        });
+      };
+      draw();
     }
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } if (a.length > 1 && a.every(function (v, k) { return v === k; })) a.push(a.shift()); return a; }
 
@@ -1069,6 +1129,44 @@
         bindRevive(); countdown(function () { again('먹선을 다 잇기 전에 시간이 다 됐어.'); });
       }
 
+      if (gd.type === 'taboo') {
+        box.innerHTML = head() + '<div id="scTb"></div>';
+        tabooRun($('scTb'), gd, help, win, function () { addMiss(); }, function () { again('금기 제물을 세 번 올리려 했어.'); });
+        MG.helpOn = function () {};
+        bindRevive(); countdown(function () { again('시간이 다 됐어.'); });
+      }
+
+      if (gd.type === 'scrub') {
+        box.innerHTML = head() + '<p class="sc-cnt" id="scSc">' + esc(gd.how || '손가락으로 문질러 이끼를 걷어 내요') + '</p>' +
+          '<div class="sc-scrub"><div class="sc-rev">' + gd.reveal + '</div><canvas id="scCv"></canvas></div>' +
+          '<div class="sc-in"><div class="sc-inbar"><i id="scScP"></i></div></div>';
+        var cv = $('scCv'), wrap = cv.parentNode, W = wrap.clientWidth, Hh = Math.round(W * .62), dpr = window.devicePixelRatio || 1;
+        cv.width = W * dpr; cv.height = Hh * dpr; cv.style.width = W + 'px'; cv.style.height = Hh + 'px'; wrap.style.height = Hh + 'px';
+        var cx = cv.getContext('2d'); cx.scale(dpr, dpr);
+        var base = gd.cover || '#55683d'; cx.fillStyle = base; cx.fillRect(0, 0, W, Hh);
+        for (var q3 = 0; q3 < 140; q3++) { cx.fillStyle = gd.flecks ? gd.flecks[q3 % gd.flecks.length] : ['#6f8650', '#3f5230', '#82955c', '#4a5f36'][q3 % 4]; cx.globalAlpha = .55; cx.beginPath(); cx.arc(Math.random() * W, Math.random() * Hh, 3 + Math.random() * 14, 0, 7); cx.fill(); }
+        cx.globalAlpha = 1; cx.globalCompositeOperation = 'destination-out'; cx.lineCap = cx.lineJoin = 'round';
+        var lastP = null, scDone = false, pen = function () { return MG && MG.help ? 46 : 32; };
+        var at = function (ev) { var rr = cv.getBoundingClientRect(); return [ev.clientX - rr.left, ev.clientY - rr.top]; };
+        var rub = function (p) { cx.lineWidth = pen(); cx.beginPath(); cx.moveTo((lastP || p)[0], (lastP || p)[1]); cx.lineTo(p[0] + .1, p[1] + .1); cx.stroke(); lastP = p; };
+        var meas = function () {
+          if (scDone || !MG || MG.done) return;
+          var d = cx.getImageData(0, 0, cv.width, cv.height).data, tot = 0, clr = 0, st = 4 * 9;
+          for (var i3 = 3; i3 < d.length; i3 += st) { tot++; if (d[i3] < 40) clr++; }
+          var pc = clr / tot, need = MG.help ? .55 : .68; $('scScP').style.width = Math.min(100, pc / need * 100) + '%';
+          if (pc >= need) { scDone = true; cv.classList.add('gone'); wrap.classList.add('shown'); sfx('clue'); $('scSc').textContent = gd.done || '숨은 것이 드러났어요!'; MG.timers.push(setTimeout(win, 1300)); }
+        };
+        cv.style.touchAction = 'none';
+        cv.addEventListener('click', function (e) { e.stopPropagation(); });
+        cv.addEventListener('pointerdown', function (ev) { if (!MG || MG.done) return; ev.stopPropagation(); lastP = null; rub(at(ev)); try { cv.setPointerCapture(ev.pointerId); } catch (e3) {} cv.dataset.dn = 1; });
+        cv.addEventListener('pointermove', function (ev) { if (cv.dataset.dn !== '1' || !MG || MG.done) return; ev.preventDefault(); rub(at(ev)); });
+        var upS = function () { cv.dataset.dn = 0; lastP = null; meas(); if (Math.random() < .5) sfx('brush'); };
+        cv.addEventListener('pointerup', upS); cv.addEventListener('pointercancel', upS);
+        MG.timers.push(setInterval(meas, 400));
+        MG.helpOn = function () { MG.help = true; };
+        bindRevive(); countdown(function () { again('이끼를 다 걷기 전에 시간이 다 됐어.'); });
+      }
+
       if (gd.type === 'wave') {
         var paths = ['M0 20 L10 6 L14 34 L18 20 M30 20 L40 6 L44 34 L48 20 M60 20 L70 6 L74 34 L78 20', 'M0 20 C15 2 30 38 45 20 S75 2 90 20', 'M0 20 Q8 12 16 22 T32 18 T48 24 T64 16 T80 22', 'M0 20 Q22 4 45 20 T90 20'];
         box.innerHTML = head() + '<p class="sc-cnt">' + api.icon('sound') + ' 버튼으로 먼저 들어 보고 골라요</p><div class="sc-waves">' + gd.options.map(function (o, i) {
@@ -1091,19 +1189,24 @@
 
       if (gd.type === 'rotate') {
         var n = gd.pieces || 3, rot = [];
-        for (var i = 0; i < n; i++) { var goal = i === 0 ? 1 : 0; rot.push((goal + 1 + Math.floor(Math.random() * 3)) % 4); }
-        box.innerHTML = head() + '<div class="sc-pipes"><span class="end sea">' + esc(gd.from || '바닷물') + '</span>' + rot.map(function (r, i) { return '<button type="button" class="sc-pipe' + (help ? ' glow' : '') + '" data-p="' + i + '" aria-label="물길 조각 ' + (i + 1) + ' 돌리기"><i style="transform:rotate(' + r * 90 + 'deg)">' + (i === 0 ? api.icon('block') : api.icon('arrow')) + '</i></button>'; }).join('') + '<span class="end fl">' + esc(gd.to || '꽃밭') + '</span></div>' +
-          '<p class="sc-cnt">조각을 누를 때마다 돌아가요 · 첫 조각은 세로로 막고, 나머지 화살표는 오른쪽으로</p>';
+        var blk = gd.block !== false;
+        for (var i = 0; i < n; i++) { var goal = blk && i === 0 ? 1 : 0; rot.push((goal + 1 + Math.floor(Math.random() * 3)) % 4); }
+        box.innerHTML = head() + '<div class="sc-pipes"><span class="end sea">' + esc(gd.from || '바닷물') + '</span>' + rot.map(function (r, i) { return '<button type="button" class="sc-pipe' + (help ? ' glow' : '') + '" data-p="' + i + '" aria-label="물길 조각 ' + (i + 1) + ' 돌리기"><i style="transform:rotate(' + r * 90 + 'deg)">' + (blk && i === 0 ? api.icon('block') : api.icon('arrow')) + '</i><b class="wv" aria-hidden="true">' + (gd.leaf ? '🍃' : '') + '</b></button>'; }).join('') + '<span class="end fl">' + esc(gd.to || '꽃밭') + '</span></div>' +
+          '<p class="sc-cnt">' + esc(gd.how || (blk ? '조각을 누를 때마다 돌아가요 · 첫 조각은 세로로 막고, 나머지 화살표는 오른쪽으로' : '조각을 누를 때마다 돌아가요 · 화살표가 모두 오른쪽을 보면 물이 흘러요')) + '</p>';
+        var pipesEl = box.querySelector('.sc-pipes'); if (gd.leaf) pipesEl.classList.add('leaf');
+        var good1 = function (r2, j) { return blk && j === 0 ? r2 % 2 === 1 : r2 === 0; };
+        var wet = function () { var on = true; box.querySelectorAll('.sc-pipe').forEach(function (p, j) { on = on && good1(rot[j], j); p.classList.toggle('wet', on && !(blk && j === 0)); }); };
         MG.helpOn = function () { box.querySelectorAll('.sc-pipe').forEach(function (p) { p.classList.add('glow'); }); };
         box.querySelectorAll('[data-p]').forEach(function (bt) {
           bt.onclick = function (e) {
             e.stopPropagation();
             var i = +bt.dataset.p; rot[i] = (rot[i] + 1) % 4; sfx('tap');
             bt.querySelector('i').style.transform = 'rotate(' + rot[i] * 90 + 'deg)';
-            var ok = rot.every(function (r, j) { return j === 0 ? r % 2 === 1 : r === 0; });
-            var good = i === 0 ? rot[i] % 2 === 1 : rot[i] === 0;
+            var ok = rot.every(function (r, j) { return good1(r, j); });
+            var good = good1(rot[i], i);
             bt.classList.toggle('ok', good); if (good) { bt.classList.remove('pop'); void bt.offsetWidth; bt.classList.add('pop'); }
-            if (ok) win();
+            wet();
+            if (ok && !MG.flowing) { MG.flowing = true; pipesEl.classList.add('flowing'); sfx('wave'); MG.timers.push(setTimeout(win, 1400)); }
           };
         });
         bindRevive(); countdown(function () { again('물길이 아직 엇갈려 있어.'); });
@@ -1113,6 +1216,7 @@
       else if (gd.type === 'rotate') hunterHint('.sc-pipe:not(.ok)');
       else if (gd.type === 'balance') hunterHint('.sc-band');
       else if (gd.type === 'trace') hunterHint('#scTrA');
+      else if (gd.type === 'taboo') hunterHint('.tbBtns [data-tb]');
       else if (gd.type === 'match') hunterHint('.sc-card');
       else if (gd.type === 'rhythm') hunterHint('[data-pad]');
     }

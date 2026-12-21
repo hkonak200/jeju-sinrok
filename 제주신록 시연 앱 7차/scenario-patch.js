@@ -214,13 +214,15 @@ window.SINROK_PATCH = {
   games: {
     /* ep4 설문대할망 — 먹선 따라 긋기 */
     mgSoilOreum: {
-      type: 'trace',
-      title: '치마폭 흙길 따라 걷기',
-      before: '할망처럼 치마폭에 흙을 담아, 먹선을 따라 손끝으로 걸어 보자.',
-      prompt: '먹선을 따라 손끝을 떼지 말고 그어 보자. 걸음마다 흙이 새어 오름이 된단다.',
-      path: 'M12 84 L28 70 L22 52 L42 44 L56 58 L70 36 L88 18',
-      hint: { s: '서두르지 말고 먹선 위에 손끝을 얹은 채 천천히. 떼면 흙이 쏟아진단다.', j: '먹선 위에 손끝 딱 붙이고 천천히! 떼면 흙이 와르르 쏟아져.' },
-      source: '치마 구멍으로 떨어진 흙이 오름이 되었다 (한국민족문화대백과 「설문대할망 설화」)',
+      type: 'scrub',
+      title: '돌에 앉은 이끼 걷기',
+      before: '전시관 앞 오래된 돌에 이끼가 두껍게 앉았다. 문질러 걷어 내면 할망 이야기를 새긴 문양이 보일 거야.',
+      prompt: '돌에 앉은 이끼를 문질러 걷어 내자',
+      how: '손가락으로 문질러 이끼를 걷어 내요',
+      done: '치마폭에서 흙이 떨어져 오름이 되는 새김이 드러났어요',
+      reveal: '<svg viewBox="0 0 300 186" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="186" fill="#c9c1ae"/><g fill="none" stroke="#4a3f33" stroke-width="3" stroke-linecap="round"><circle cx="150" cy="30" r="12"/><path d="M150 42V70M130 56L170 56"/><path d="M150 70Q108 92 92 132Q150 120 208 132Q192 92 150 70Z" fill="#b6ad98"/></g><g fill="#6e4a2c"><circle cx="112" cy="140" r="3"/><circle cx="150" cy="146" r="3"/><circle cx="186" cy="140" r="3"/><circle cx="130" cy="152" r="2.5"/><circle cx="170" cy="152" r="2.5"/></g><path d="M24 182Q60 150 96 182M110 182Q150 140 190 182M200 182Q240 156 280 182" fill="#8a7a5c" stroke="#4a3f33" stroke-width="2"/><text x="150" y="20" font-family="Gowun Batang,serif" font-size="12" fill="#3b3228" text-anchor="middle" dy="-6">치마폭 흙 한 줌, 오름 하나</text></svg>',
+      hint: { s: '한 자리만 문지르지 말고, 붓질하듯 넓게 쓸어 보렴.', j: '한 군데만 말고 넓게 쓱쓱 쓸어 봐!' },
+      source: '[원전] 치마 터진 구멍으로 흙이 새어 오름이 됨(한국민족문화대백과 「설문대할망 설화」) + [연출] 이끼 낀 돌 새김',
       time: 25
     },
 
