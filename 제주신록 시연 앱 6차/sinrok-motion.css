@@ -1,0 +1,205 @@
+/* ==========================================================================
+   제주신록 (神錄) · v2 수묵담채 캐릭터 모션 스타일  —  sinrok-motion.css
+   frames/*.png (RGBA 투명 배경, 9신 × 4표정 = 36장) 위에 표정 프레임 전환 · 호흡 · 부유 ·
+   파티클(붉은 실 · 꽃잎 · 금빛 기운 등)을 얹는 CSS.
+   클래스 요약 (root = .srm):
+     .is-blink      → 눈 감음 프레임
+     .is-talking    → 말하는 중 (JS가 .is-mouth-open 을 번갈아 토글)
+     .is-happy      → 기쁨(눈웃음) 프레임 + 금빛 고동
+     .is-still      → 모든 움직임 끔 (스크린샷·인쇄·저모션)
+   ========================================================================== */
+
+.srm-host{position:relative;display:block;width:100%;aspect-ratio:3/4}
+.mpic .srm-host,.meet-pic .srm-host,.tk-av .srm-host,.srm-host--fill{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+/* design.html 의 '.meet-pic img{object-fit:cover}' 보다 우선해서 전신이 아치 안에 다 들어오게 */
+.meet-pic .srm-frame{object-fit:contain !important;object-position:50% 100% !important}
+.tk-av{position:relative;display:inline-block;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 60%,#FBE7D2,#F4ECD8 70%);border:1.5px solid var(--line,#CFC3AA)}
+.tk-av--sm{width:40px;height:40px}
+.tk-av--lg{width:64px;height:64px}
+
+.srm{
+  --srm-aura:rgba(247,198,90,.55);
+  --srm-aura2:rgba(184,50,42,.16);
+  --srm-glow:rgba(255,236,190,.85);
+  position:absolute;inset:0;display:block;isolation:isolate;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  font-size:0;line-height:0;
+}
+.srm *{box-sizing:border-box}
+
+/* ── 무대: 미세 부유(전체) + 아우라 + 바닥 그림자 ───────────────────── */
+.srm-stage{position:absolute;inset:0;z-index:1;animation:srm-float 7.5s ease-in-out infinite;will-change:transform}
+.srm-aura{
+  position:absolute;left:10%;right:10%;top:6%;bottom:8%;border-radius:50%;
+  background:radial-gradient(circle at 52% 44%, var(--srm-aura), var(--srm-aura2) 46%, transparent 72%);
+  filter:blur(16px);opacity:.55;z-index:0;pointer-events:none;
+  animation:srm-aura 5.8s ease-in-out infinite;will-change:transform,opacity;
+}
+.srm-shadow{
+  position:absolute;left:20%;right:20%;bottom:1.8%;height:4.2%;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(28,26,20,.34), rgba(28,26,20,0) 72%);
+  filter:blur(2px);z-index:0;pointer-events:none;
+  animation:srm-shadow 4.6s ease-in-out infinite;will-change:transform,opacity;
+}
+
+/* ── 몸: 숨쉬기 (발밑 축) ─────────────────────────────────────────────── */
+.srm-rig{position:absolute;inset:0;transform-origin:50% 94%;z-index:1;will-change:transform;
+  animation:srm-breathe 4.6s cubic-bezier(.37,0,.63,1) infinite}
+
+/* ── 표정 프레임 스택 (같은 3:4 캔버스 · object-fit:contain) ──────────── */
+.srm-frame{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  opacity:0;transition:opacity .085s linear;will-change:opacity;
+  pointer-events:none;-webkit-user-drag:none;user-select:none;
+}
+.srm-frame[data-frame="base"]{opacity:1}
+
+/* 눈 감음 */
+.srm.is-blink .srm-frame[data-frame="base"]{opacity:0}
+.srm.is-blink .srm-frame[data-frame="blink"]{opacity:1}
+
+/* 말하기: JS가 .is-mouth-open 을 리듬 있게 토글 → 입 벙긋 */
+.srm.is-talking .srm-frame[data-frame="base"]{opacity:1}
+.srm.is-talking.is-mouth-open .srm-frame[data-frame="base"]{opacity:0}
+.srm.is-talking.is-mouth-open .srm-frame[data-frame="talk"]{opacity:1;transition-duration:.06s}
+.srm.is-talking .srm-rig{animation:srm-breathe 4.6s cubic-bezier(.37,0,.63,1) infinite, srm-nod 1.05s ease-in-out infinite}
+.srm.is-talking .srm-aura{animation-duration:3.4s}
+
+/* 기쁨 (눈웃음) */
+.srm.is-happy .srm-frame[data-frame="base"],
+.srm.is-happy .srm-frame[data-frame="talk"],
+.srm.is-happy .srm-frame[data-frame="blink"]{opacity:0}
+.srm.is-happy .srm-frame[data-frame="happy"]{opacity:1;transition-duration:.2s}
+.srm.is-happy .srm-rig{animation:srm-breathe 4.6s cubic-bezier(.37,0,.63,1) infinite, srm-hop .78s cubic-bezier(.3,1.35,.5,1) 2}
+.srm.is-happy .srm-aura{opacity:.95;animation-duration:2.2s}
+.srm.is-happy .srm-shadow{animation:srm-shadow-hop .78s ease-in-out 2}
+
+/* 프레임이 없는 신(frames:false)도 표정 흉내: 말하면 살짝 끄덕, 기쁨이면 한 번 폴짝 (2026-12-19: 9신 전원 프레임 보유) */
+.srm.srm--noexpr.is-talking .srm-rig{animation:srm-breathe 4.6s cubic-bezier(.37,0,.63,1) infinite, srm-nod 1.05s ease-in-out infinite}
+.srm.srm--noexpr.is-happy .srm-rig{animation:srm-breathe 4.6s cubic-bezier(.37,0,.63,1) infinite, srm-hop .78s cubic-bezier(.3,1.35,.5,1) 2}
+
+/* ── 파티클 오버레이 ─────────────────────────────────────────────────── */
+.srm-fx{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.srm-fx.is-off{display:none}
+.srm-p{position:absolute;left:var(--x,50%);top:var(--y,70%);opacity:0;pointer-events:none;will-change:transform,opacity;
+  animation-duration:var(--d,7s);animation-delay:var(--dl,0s);animation-iteration-count:infinite;animation-timing-function:linear}
+
+/* 금빛 불티 · 아이들 (백주또) */
+.srm-p--ember{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+  background:radial-gradient(circle,#FFF6D0 0,#F7C65A 45%,rgba(240,160,60,0) 72%);
+  box-shadow:0 0 10px 3px rgba(247,198,90,.8);animation-name:srm-rise}
+.srm-p--ember::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#fff8dc}
+
+/* 꽃잎 (삼승할망) */
+.srm-p--petal{width:12px;height:7px;margin:-3px 0 0 -6px;border-radius:70% 20% 70% 20%;
+  background:linear-gradient(135deg,#FFE3EA,#F6A9BE 65%,#EE8FA8);
+  box-shadow:0 0 6px rgba(250,190,205,.6);animation-name:srm-drift}
+/* 곡식 씨앗·쌀알 (자청비 · 칠성신) */
+.srm-p--seed{width:8px;height:4.5px;margin:-2px 0 0 -4px;border-radius:50%;
+  background:linear-gradient(120deg,#FFE9A8,#E7B244);box-shadow:0 0 7px rgba(247,198,90,.75);animation-name:srm-rise}
+.srm-p--grain{width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  background:#FFE08A;box-shadow:0 0 8px 2px rgba(255,214,120,.85);animation-name:srm-twinkle}
+/* 흙먼지 · 풀잎 (설문대할망) */
+.srm-p--dust{width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  background:rgba(110,84,58,.7);animation-name:srm-drift}
+.srm-p--leaf{width:11px;height:5.5px;margin:-3px 0 0 -5px;border-radius:0 100% 0 100%;
+  background:linear-gradient(120deg,#A9C46C,#5F8B45);animation-name:srm-drift}
+/* 바람·바다 (영등할망 · 요왕) */
+.srm-p--bubble{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  border:1.5px solid rgba(196,236,240,.9);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(190,235,240,.15) 60%);
+  animation-name:srm-rise}
+.srm-p--ring{width:22px;height:8px;margin:-4px 0 0 -11px;border-radius:50%;
+  border:1.5px solid rgba(170,224,236,.8);animation-name:srm-ring}
+.srm-p--mote{width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  background:#EAF7F6;box-shadow:0 0 8px 2px rgba(190,236,240,.8);animation-name:srm-twinkle}
+/* 쇠불티 (궤네깃또) */
+.srm-p--spark{width:4px;height:9px;margin:-4px 0 0 -2px;border-radius:50%;
+  background:linear-gradient(#FFF1C2,#F08A2C);box-shadow:0 0 7px rgba(240,138,44,.8);animation-name:srm-rise}
+/* 깃털 (백조 십일도령) */
+.srm-p--feather{width:12px;height:5px;margin:-2.5px 0 0 -6px;border-radius:70% 30% 70% 30%;
+  background:linear-gradient(120deg,#FFFFFF,#DCE6EC);box-shadow:0 0 6px rgba(255,255,255,.7);animation-name:srm-drift}
+/* 금빛 기운 점 (공통) */
+.srm-p--light{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+  background:radial-gradient(circle,#FFF9E3 0,#FFE08A 40%,rgba(255,224,138,0) 70%);
+  animation-name:srm-twinkle}
+
+/* 붉은 실 오버레이 (백주또) — SVG 곡선 + 금빛 점선 흐름 */
+.srm-thread{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 3px rgba(255,210,130,.85))}
+.srm-thread path{fill:none;stroke:#C6432F;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:22 14;opacity:.78;
+  animation:srm-dash 3.6s linear infinite}
+.srm-thread path.thin{stroke-width:1.5;opacity:.55;animation-duration:5.2s;animation-direction:reverse}
+.srm-thread path.gold{stroke:#F6C35B;stroke-width:1.2;opacity:.8;stroke-dasharray:4 18;animation-duration:2.6s}
+
+/* ── 키프레임 ────────────────────────────────────────────────────────── */
+@keyframes srm-breathe{
+  0%,100%{transform:translate3d(0,0,0) scale(1,1)}
+  45%{transform:translate3d(0,-.5%,0) scale(.996,1.018)}
+  55%{transform:translate3d(0,-.5%,0) scale(.996,1.018)}
+}
+@keyframes srm-float{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-1.5%,0)}
+}
+@keyframes srm-hop{
+  0%{transform:translate3d(0,0,0) scale(1,1)}
+  32%{transform:translate3d(0,-3.6%,0) scale(.99,1.02)}
+  58%{transform:translate3d(0,0,0) scale(1.012,.988)}
+  76%{transform:translate3d(0,-1.3%,0) scale(.998,1.006)}
+  100%{transform:translate3d(0,0,0) scale(1,1)}
+}
+@keyframes srm-nod{
+  0%,100%{transform:rotate(0deg) translate3d(0,0,0)}
+  50%{transform:rotate(.55deg) translate3d(0,.35%,0)}
+}
+@keyframes srm-aura{
+  0%,100%{opacity:.42;transform:scale(.96)}
+  50%{opacity:.72;transform:scale(1.04)}
+}
+@keyframes srm-shadow{
+  0%,100%{opacity:.85;transform:scaleX(1)}
+  50%{opacity:.62;transform:scaleX(.93)}
+}
+@keyframes srm-shadow-hop{
+  0%,100%{opacity:.85;transform:scaleX(1)}
+  32%{opacity:.5;transform:scaleX(.8)}
+  58%{opacity:.95;transform:scaleX(1.04)}
+}
+@keyframes srm-rise{
+  0%{transform:translate3d(0,0,0) scale(.4);opacity:0}
+  10%{opacity:var(--o,.9);transform:translate3d(0,0,0) scale(.85)}
+  30%{transform:translate3d(calc(var(--dx,0px) * .3),calc(var(--rise,170px) * -.3),0) scale(var(--s,1))}
+  65%{transform:translate3d(calc(var(--dx,0px) * .75),calc(var(--rise,170px) * -.68),0) scale(var(--s,1));opacity:calc(var(--o,.9) * .75)}
+  100%{transform:translate3d(var(--dx,0px),calc(var(--rise,170px) * -1),0) scale(calc(var(--s,1) * .7));opacity:0}
+}
+@keyframes srm-drift{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  12%{opacity:var(--o,.9)}
+  50%{transform:translate3d(calc(var(--dx,40px) * .5),calc(var(--dy,14px) * .35),0) rotate(calc(var(--rot,360deg) * .5))}
+  88%{opacity:calc(var(--o,.9) * .8)}
+  100%{transform:translate3d(var(--dx,40px),var(--dy,14px),0) rotate(var(--rot,360deg));opacity:0}
+}
+@keyframes srm-twinkle{
+  0%,100%{opacity:0;transform:scale(.5)}
+  40%{opacity:var(--o,.95);transform:scale(var(--s,1.15))}
+  65%{opacity:calc(var(--o,.95) * .5);transform:scale(.8)}
+}
+@keyframes srm-ring{
+  0%{transform:scale(.3);opacity:0}
+  25%{opacity:.8}
+  100%{transform:scale(1.6);opacity:0}
+}
+@keyframes srm-dash{to{stroke-dashoffset:-72}}
+
+/* ── 멈춤 모드 · 저모션 ──────────────────────────────────────────────── */
+.srm.is-still .srm-stage,.srm.is-still .srm-rig,.srm.is-still .srm-aura,.srm.is-still .srm-shadow,
+.srm.is-still .srm-fx,.srm.is-still .srm-frame{animation:none !important;transition:none !important}
+.srm.is-still .srm-p,.srm.is-still .srm-thread path{animation:none !important;opacity:0}
+.srm.is-still .srm-aura{opacity:.5}
+.srm.is-paused .srm-stage,.srm.is-paused .srm-rig,.srm.is-paused .srm-aura,.srm.is-paused .srm-shadow,
+.srm.is-paused .srm-p,.srm.is-paused .srm-thread path{animation-play-state:paused !important}
+
+@media (prefers-reduced-motion: reduce){
+  .srm .srm-stage,.srm .srm-rig,.srm .srm-aura,.srm .srm-shadow,.srm .srm-p,.srm .srm-thread path{animation:none !important}
+  .srm .srm-p{opacity:0}
+  .srm .srm-frame{transition:none !important}
+}
