@@ -14,6 +14,13 @@
     '</svg>';
 
   var ex = null, el = {}, sayTimer = null, zoomTimer = null, curSpace = null;
+  /* 6차 수정: 숨은 단서 찾기 — 2단계 B의 물건 자리는 처음엔 보이지 않는다.
+     구석구석 눌러 찾고, 헛짚으면 먹물 물결만. 세 번 헛짚거나 14초 동안 못 찾으면(또는 '귀띔'을 누르면)
+     수호신이 '그 근처'를 넓게 한 번 반짝여 준다 (정확한 점이 아니라 근처). */
+  var miss = 0, idleT = null, HINT_IDLE = 14000;
+  var FOUND_INNER = function () {
+    return '<span class="halo"></span><span class="ring"></span><span class="core"><span class="stamp">✓</span></span><span class="tag">발견</span>';
+  };
 
   function $(id) { return document.getElementById(id); }
   function exData(spaceId) { return (window.SINROK_EXPLORE || {})[spaceId] || null; }
@@ -48,8 +55,20 @@
       title: $('exTitle'), guide: $('exGuide'), count: $('exCount'),
       stage: $('exStage'), back: $('exBack'), note: $('exNote'), noteN: $('exNoteN'),
       say: $('exSay'), obs: $('exObs'), god: $('exGod'), godName: $('exGodName'), godLine: $('exGodLine'),
-      panL: $('exPanL'), panR: $('exPanR')
+      panL: $('exPanL'), panR: $('exPanR'), hintB: $('exHintB')
     };
+    // 헛짚기: 그림의 빈 곳을 누르면 먹물 물결 + 세 번마다 귀띔
+    if (el.canvas) el.canvas.addEventListener('click', function (ev) {
+      if (ex.dataset.step !== 'B' || ev.target.closest('.hot')) return;
+      var r = el.canvas.getBoundingClientRect(); if (!r.width) return;
+      var x = (ev.clientX - r.left) / r.width * 100, y = (ev.clientY - r.top) / r.height * 100;
+      var m = document.createElement('span'); m.className = 'exMiss'; m.style.left = x + '%'; m.style.top = y + '%';
+      el.canvas.appendChild(m); setTimeout(function () { m.remove(); }, 750);
+      exSfx('tick'); miss++;
+      if (el.guide) el.guide.textContent = miss === 1 ? '여긴 아무것도 없네… 다른 곳도 눌러 봐요' : '구석구석 눌러 살펴보세요';
+      if (miss % 3 === 0) exHint();
+    });
+    if (el.hintB) el.hintB.addEventListener('click', function (e) { e.stopPropagation(); exHint(true); });
     // 좌우 패닝 버튼
     function panBy(dir) {
       var w = el.panA.clientWidth || 390;
@@ -133,6 +152,7 @@
   function closeExplore() {
     if (!ex) return;
     ex.hidden = true; ex.setAttribute('aria-hidden', 'true');
+    clearTimeout(idleT);
     if (sayTimer) clearTimeout(sayTimer);
     if (zoomTimer) clearTimeout(zoomTimer);
     // ← 탐색을 닫고 beat 대화로 돌아가는 콜백이 필요하면 여기서 호출
@@ -157,6 +177,7 @@
     void el.layerB.offsetWidth;                    // 리플로우 후 전환 시작
     el.layerB.classList.add('in');
     if (!exStill()) el.layerA.classList.add('out');
+    miss = 0; exIdle();
     exUpdateUi();
     exSfx('brush');
     if (zoomTimer) clearTimeout(zoomTimer);
@@ -168,6 +189,7 @@
   function exBackToA() {
     if (!ex) return;
     ex.dataset.step = 'A';
+    clearTimeout(idleT);
     el.layerB.hidden = true; el.layerB.classList.remove('in');
     el.layerA.hidden = false; el.layerA.classList.remove('out');
     exUpdateUi();
@@ -177,15 +199,13 @@
   function makeHot(spaceId, s, isFound) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'hot' + (isFound ? ' found' : '');
+    b.className = 'hot' + (isFound ? ' found' : ' hid');
     b.style.left = s.x + '%';
     b.style.top = s.y + '%';
     b.dataset.spot = s.id;
-    b.setAttribute('aria-label', (isFound ? '발견한 곳 — ' : '수상한 곳 — ') + s.name);
-    b.innerHTML = '<span class="halo"></span><span class="dash"></span><span class="ring"></span>' +
-      '<span class="core">' + (isFound ? '<span class="stamp">✓</span>' : STAR_SVG) + '</span>' +
-      (isFound ? '<span class="tag">발견</span>' : '') +
-      '<span class="tw t1"></span><span class="tw t2"></span>';
+    // 찾기 전에는 보이지 않는 터치 자리만 (키보드·화면 읽기 프로그램은 '살펴볼 곳'으로 닿는다)
+    b.setAttribute('aria-label', isFound ? '발견한 곳 — ' + s.name : '살펴볼 곳');
+    b.innerHTML = isFound ? FOUND_INNER() : '';
     b.addEventListener('click', function (ev) { exTapSpot(spaceId, s, b, ev); });
     return b;
   }
@@ -194,13 +214,13 @@
     ev.stopPropagation();
     if (btn.classList.contains('found')) { exSay(s); return; }   // 이미 찾은 곳은 설명 + 수호신 한마디만 다시
 
-    btn.classList.add('found');
+    btn.classList.remove('hid', 'hinted');
+    btn.classList.add('found', 'reveal');
     btn.setAttribute('aria-label', '발견한 곳 — ' + s.name);
-    var core = btn.querySelector('.core');
-    if (core) core.innerHTML = '<span class="stamp">✓</span>';
-    if (!btn.querySelector('.tag')) {
-      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = '발견'; btn.appendChild(tag);
-    }
+    btn.innerHTML = FOUND_INNER();
+    setTimeout(function () { btn.classList.remove('reveal'); }, 700);
+    ex.querySelectorAll('.exGlint').forEach(function (n) { n.remove(); });
+    miss = 0; exIdle();
 
     // 저장: S.explore[spaceId][spotId] = true
     if (window.S) {
@@ -256,7 +276,8 @@
     if (!data) return;
     var total = data.spots.length, n = exFoundCount(curSpace);
     var stepA = ex.dataset.step !== 'B';
-    if (el.guide) el.guide.textContent = stepA ? '좌우로 밀어 둘러보세요' : '수상한 곳을 눌러 보세요';
+    if (el.guide && (stepA || !miss)) el.guide.textContent = stepA ? '좌우로 밀어 둘러보세요' : (n >= total ? '모두 찾았어요!' : '구석구석 눌러 숨은 단서를 찾아요');
+    if (el.hintB) el.hintB.hidden = stepA || n >= total;
     if (el.count) el.count.textContent = '발견 ' + n + '/' + total;
     if (el.stage) el.stage.innerHTML = '<i></i>' + (n >= total ? '모두 살폈다 · 돌아가기' : '1. 현장 살피기');
     if (el.noteN) el.noteN.textContent = String(typeof clueCount === 'function' ? clueCount() : n);
@@ -295,7 +316,33 @@
       Math.max(2800, Math.min(7000, 1400 + len * 55)));
   }
 
+  /* 귀띔: 아직 못 찾은 곳 하나의 '근처'를 넓고 흐린 빛으로 한 번 */
+  function exIdle() {
+    clearTimeout(idleT);
+    idleT = setTimeout(function () { if (ex && !ex.hidden && ex.dataset.step === 'B') exHint(); }, HINT_IDLE);
+  }
+  function exHint(asked) {
+    if (!ex || ex.dataset.step !== 'B') return;
+    var data = exData(curSpace), found = exFound(curSpace);
+    var left = data ? data.spots.filter(function (s) { return !found[s.id]; }) : [];
+    if (!left.length) return;
+    var s = left[0];
+    ex.querySelectorAll('.exGlint').forEach(function (n) { n.remove(); });
+    var g = document.createElement('span'); g.className = 'exGlint';
+    // 정확한 자리가 아니라 근처: 가로세로 ±6% 안에서 비켜 놓는다
+    var j = function () { return (Math.random() * 12 - 6); };
+    g.style.left = Math.max(10, Math.min(90, s.x + j())) + '%';
+    g.style.top = Math.max(10, Math.min(90, s.y + j())) + '%';
+    el.canvas.appendChild(g);
+    setTimeout(function () { g.remove(); }, exStill() ? 3200 : 2600);
+    var who = exGuardian();
+    if (el.guide) el.guide.textContent = who.name + ': 빛난 근처를 살펴봐요';
+    exSfx('chime');
+    exIdle();
+  }
+
   function exComplete() {
+    clearTimeout(idleT);
     // 모두 찾았을 때: 가운데 한 번 반짝임 대신 하단 단계 표시 변경(exUpdateUi에서 처리)
     exSfx('ok');
   }
