@@ -118,6 +118,23 @@ h2{font-size:84px;margin-bottom:56px}
 /* 넘기기 안내 (마우스를 움직일 때만 잠깐) */
 #hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);color:#EFE4CC;font:500 14px "Noto Sans KR",sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}
 body.mv #hint{opacity:.7}
+.printShot,.printCap{display:none}
+/* ===== 인쇄(PDF): 한 쪽에 슬라이드 하나, 모든 움직임이 다 나타난 모습 ===== */
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{height:auto;overflow:visible;background:none}
+ #stage{position:static;transform:none!important;width:1920px;height:auto;background:none}
+ .slide{position:relative!important;display:block!important;width:1920px;height:1080px;break-after:page;page-break-after:always;background:var(--paper)}
+ #s3{display:grid!important}
+ [data-step]{opacity:1!important}
+ *{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #hint{display:none}
+ #s3 .wrap{transform:none!important}
+ #s3 ol li{opacity:1!important}
+ #s3 .phone iframe,#s3 .phone .ph,#s3 .phone .hit{display:none!important}
+ #s3 .printShot{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ #s3 .printCap{display:block;position:absolute;left:0;right:0;bottom:0;padding:26px 20px;background:rgba(31,26,20,.78);color:#FFF6EA;font-size:30px;font-weight:700;line-height:1.4;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -163,7 +180,7 @@ body.mv #hint{opacity:.7}
  <!-- 3장 · 시연 (55초) — 시연 캡처는 ⑤단계에서 휴대폰 틀 안에 넣음 -->
  <section class="slide" id="s3" aria-label="3장 시연">
   <div class="wrap">
-  <div class="phone" title="두 번 누르면 크게 · 작게"><iframe id="demoFrame" title="제주신록 자동 시연" tabindex="-1"></iframe><div class="hit"></div><div class="ph" id="demoPh">시연 화면</div></div>
+  <div class="phone" title="두 번 누르면 크게 · 작게"><iframe id="demoFrame" title="제주신록 자동 시연" tabindex="-1"></iframe><div class="hit"></div><div class="ph" id="demoPh">시연 화면</div><img class="printShot" src="../제주신록 시연 앱 7차/img/illus/illus_scene_seocheon.png" alt=""><span class="printCap">발표 때는 이 자리에서<br>실제 앱이 자동으로 시연돼요</span></div>
   <div>
    <p class="kick">시연</p>
    <h2>직접 펼쳐 볼게요</h2>
