@@ -36,7 +36,16 @@
     for (var i = 1; i <= text.length; i++) { inp.value = text.slice(0, i); await W(110); }
   }
 
+  /* 이 브라우저에 로그인된 아이디가 있어도, 시연은 아무도 로그인하지 않은 첫 화면으로 보여요 (로그아웃은 하지 않아요) */
+  try { if (window.SinrokDB) window.SinrokDB.me = function () { return Promise.resolve(null); }; } catch (e) {}
+  async function plainGate() {
+    for (var k = 0; k < 40 && !vis($('#gGuest')); k++) await W(100);
+
+  }
+
   async function run() {
+    await plainGate();
+    await W(1000);
     await W(1500);
     /* 1. 첫 화면: 바로 펼쳐 보기 → 수호신 삼승할망 */
     tell(1);

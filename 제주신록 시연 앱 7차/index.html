@@ -1427,6 +1427,7 @@ html.demo body:has(#talk.show) #presBtn{opacity:.35;top:calc(var(--st) + 60px);b
 <!-- 5차: 가입 · 로그인 · 내 기록은 Supabase에 (공개용 키만, supabase/schema.sql의 RLS로 내 것만) -->
 <script src="supabase-config.js"></script>
 <script src="sinrok-db.js"></script>
+<script src="demo-autoplay.js"></script>
 <script src="ai/materials.js"></script>
 <script src="ai/ai.js"></script>
 <!-- 4차: 에피소드 시나리오 자료 → 구동기 (빼면 3차 만남 흐름으로 돌아감) -->
@@ -2681,6 +2682,5 @@ if(/[?&]demo=1\b/.test(location.search)){window.SINROK_DEMO_OPEN=true}
 if(S.loc)geoStart();
 }
 </script>
-<script src="demo-autoplay.js"></script>
 </body>
 </html>
