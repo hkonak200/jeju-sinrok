@@ -153,12 +153,21 @@
       }, 55) };
     }
     function stopType() { if (TY) { clearInterval(TY.t); TY = null; } if (E && E.ctl) E.ctl.stopTalking(); }
-    function finishType() { var t = TY && TY.text; stopType(); if (t != null) $('vnLine').textContent = t; $('vnNext').classList.add('on'); if (E.qi >= E.q.length - 1 && E.qDone && E.qOpt.auto) { var d = E.qDone; E.qDone = null; d(); } }
+    function finishType() { var t = TY && TY.text; stopType(); if (t != null) $('vnLine').textContent = t; $('vnNext').classList.toggle('on', !!(E && E.q && (E.qi < E.q.length - 1 || E.qDone))); if (E.qi >= E.q.length - 1 && E.qDone && E.qOpt.auto) { var d = E.qDone; E.qDone = null; d(); } }
     function advance() {
       if (!E || !E.q) return;
       if (TY) { finishType(); return; }
       if (E.qi < E.q.length - 1) { E.qi++; sfx('brush'); showLine(); return; }
-      if (E.qDone) { var d = E.qDone; E.qDone = null; d(); }
+      if (E.qDone) { var d = E.qDone; E.qDone = null; d(); return; }
+      nudgeTargets();
+    }
+    // 6차 조작 정리: 대사가 끝났는데 대사창을 누르면, 지금 눌러야 할 버튼을 반짝여 알려 준다
+    function nudgeTargets() {
+      var tg = document.querySelectorAll('#vnChoices.on .vc, #vnPanel .ph-b:not(.struck), #scMg button:not([disabled])');
+      if (!tg.length) return;
+      sfx('tick');
+      tg.forEach(function (b) { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); });
+      setTimeout(function () { tg.forEach(function (b) { b.classList.remove('nudge'); }); }, 900);
     }
     function narr(name, t, done) { say([{ who: 'narr', name: name, t: t }], done); }
     function gline(o, done) { say([{ who: 'guardian', s: o.s, j: o.j }], done); }
@@ -468,7 +477,7 @@
       var F = E.of;
       var draw = function () {
         showPanel('<p class="pk">예 올리기</p><h3 class="ph">' + esc(O.title) + '</h3><p class="pfine">' + esc(O.prompt || '차례대로 손을 놀려 보자.') + '</p>' +
-          '<ol class="slots">' + O.steps.map(function (s, i) { return '<li class="' + (i < F.k ? 'on' : '') + '"><span>' + (i + 1) + '</span>' + (i < F.k ? esc(s.t) : '') + '</li>'; }).join('') + '</ol>' +
+          '<ol class="slots">' + O.steps.map(function (s, i) { return '<li class="' + (i < F.k ? 'on' : i === F.k ? 'now' : '') + '"><span>' + (i + 1) + '</span>' + (i < F.k ? esc(s.t) : i === F.k ? '<em>' + esc(s.hint || '') + '</em>' : '') + '</li>'; }).join('') + '</ol>' +
           '<div class="offFx k' + F.k + '" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
           (hasSkill('chilseong') && !skillUsed('cs') && F.k === 0 ? '<button type="button" class="skillB" id="skCs">✦ 칠성신의 가호 · 곳간의 넉넉함 (첫 칸 미리)</button>' : '') +
           (F.wrong ? '<div class="note p">💡 ' + esc(O.steps[F.k] && O.steps[F.k].hint || O.wrong || '') + '</div>' : ''));
@@ -752,14 +761,14 @@
         var btns = shuffle(uniq.slice());
         box.innerHTML = head() + '<div class="sc-flower" id="scFl"><span class="fl">' + (gd.em || '🌺') + '</span>' + rm.map(function (r, i) { return '<button type="button" class="sc-pest" data-r="' + i + '" style="left:' + (18 + i * 28) + '%;top:' + (20 + (i % 2) * 34) + '%">' + r.em + '</button>'; }).join('') + '</div>' +
           '<p class="sc-cnt" id="scSq">' + (rm.length ? '먼저 ' + rm.map(function (r) { return r.t; }).join(' · ') + jx(rm[rm.length - 1].t, '을', '를') + ' 걷어 내요' : '차례대로 눌러요') + '</p>' +
-          '<div class="sc-ctl sc-ord" id="scOrd">' + btns.map(function (o) { return '<button type="button" data-s="' + esc(o.t) + '"' + (rm.length ? ' disabled' : '') + '>' + (o.em || '') + ' ' + esc(o.t) + '</button>'; }).join('') + '</div><p class="sc-seq" id="scSeqP"></p>';
+          '<div class="sc-ctl sc-ord" id="scOrd">' + btns.map(function (o) { return '<button type="button" data-s="' + esc(o.t) + '"' + (rm.length ? ' disabled' : '') + '>' + (o.em || '') + ' ' + esc(o.t) + '</button>'; }).join('') + '</div><p class="sc-seq" id="scSeqP"></p><p class="sc-slots" id="scSlots" aria-label="' + ord.length + '번 차례대로">' + ord.map(function () { return '<i></i>'; }).join('') + '</p>';
         var fl = $('scFl');
         var nextHint = function () { if (!MG || !MG.help) return; box.querySelectorAll('[data-s]').forEach(function (bt) { bt.classList.toggle('glow', bt.dataset.s === ord[k2].t); }); };
         MG.helpOn = function () { MG.help = true; nextHint(); };
         box.querySelectorAll('[data-r]').forEach(function (bt) {
           bt.onclick = function (e) {
             e.stopPropagation(); sfx('ok'); bt.remove(); removed++;
-            if (removed >= rm.length) { $('scSq').textContent = '이제 차례대로'; box.querySelectorAll('[data-s]').forEach(function (s) { s.disabled = false; }); nextHint(); }
+            if (removed >= rm.length) { $('scSq').textContent = '이제 물과 햇살을 차례대로 · 칸 ' + ord.length + '개를 채워요'; box.querySelectorAll('[data-s]').forEach(function (s) { s.disabled = false; }); nextHint(); }
           };
         });
         box.querySelectorAll('[data-s]').forEach(function (bt) {
@@ -770,8 +779,9 @@
               sfx('ok'); bt.classList.remove('pop'); void bt.offsetWidth; bt.classList.add('pop');
               k2++; fl.style.setProperty('--grow', k2 / ord.length);
               $('scSeqP').textContent = ord.slice(0, k2).map(function (o) { return o.em || o.t; }).join(' ');
+              box.querySelectorAll('#scSlots i').forEach(function (s, q) { s.classList.toggle('on', q < k2); });
               if (k2 >= ord.length) win(); else nextHint();
-            } else { sfx('no'); fl.classList.remove('shake'); void fl.offsetWidth; fl.classList.add('shake'); k2 = 0; fl.style.setProperty('--grow', 0); $('scSeqP').textContent = ''; api.toast(gl(gd.hint) || '차례가 달라요', 1800); nextHint(); }
+            } else { sfx('no'); fl.classList.remove('shake'); void fl.offsetWidth; fl.classList.add('shake'); k2 = 0; fl.style.setProperty('--grow', 0); $('scSeqP').textContent = ''; box.querySelectorAll('#scSlots i').forEach(function (s) { s.classList.remove('on'); }); api.toast(gl(gd.hint) || '차례가 달라요', 1800); nextHint(); }
           };
         });
         if (rm.length === 0) nextHint();
@@ -802,7 +812,7 @@
         var n = gd.pieces || 3, rot = [];
         for (var i = 0; i < n; i++) { var goal = i === 0 ? 1 : 0; rot.push((goal + 1 + Math.floor(Math.random() * 3)) % 4); }
         box.innerHTML = head() + '<div class="sc-pipes"><span class="end sea">' + esc(gd.from || '바닷물') + '</span>' + rot.map(function (r, i) { return '<button type="button" class="sc-pipe' + (help ? ' glow' : '') + '" data-p="' + i + '" aria-label="물길 조각 ' + (i + 1) + ' 돌리기"><i style="transform:rotate(' + r * 90 + 'deg)">' + (i === 0 ? api.icon('block') : api.icon('arrow')) + '</i></button>'; }).join('') + '<span class="end fl">' + esc(gd.to || '꽃밭') + '</span></div>' +
-          '<p class="sc-cnt">첫 조각은 세로로 세워 막고, 나머지 화살표는 오른쪽을 향하게</p>';
+          '<p class="sc-cnt">조각을 누를 때마다 돌아가요 · 첫 조각은 세로로 막고, 나머지 화살표는 오른쪽으로</p>';
         MG.helpOn = function () { box.querySelectorAll('.sc-pipe').forEach(function (p) { p.classList.add('glow'); }); };
         box.querySelectorAll('[data-p]').forEach(function (bt) {
           bt.onclick = function (e) {
