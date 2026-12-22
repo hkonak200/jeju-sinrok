@@ -244,7 +244,7 @@ body.mv #hint{opacity:.7}
   else if(dOn){dF.src='about:blank';dF.parentElement.classList.remove('live');dOn=false;mark(0);clearTimeout(window.__bigT);document.getElementById('s3').classList.remove('big')}
  }
  function mark(n){dOl.classList.toggle('playing',n>0&&n<5);[...dOl.children].forEach((li,k)=>li.classList.toggle('now',k+1===n))}
- addEventListener('message',e=>{const n=e.data&&e.data.sinrokDemo;if(n&&dOn)mark(n)});
+ addEventListener('message',e=>{const n=e.data&&e.data.sinrokDemo;if(n&&dOn)mark(n);if(n===5&&dOn){if(demoFrame)demoFrame.blur();window.focus()}}); // 시연이 끝나면 키보드를 슬라이드로 돌려줘요
  // 휴대폰 화면 크게 보기: 휴대폰을 두 번 누르거나 Z 키 (다시 하면 원래대로)
  const s3=document.getElementById('s3');s3.querySelector('.phone .hit').addEventListener('dblclick',()=>s3.classList.toggle('big'));
  const _show=show;show=function(n,all){_show(n,all);demo(slides[i].id==='s3')};

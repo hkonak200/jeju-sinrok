@@ -63,7 +63,9 @@
     await W(1600);
     await advanceTo(function () { return $('.site'); }, 4000); await W(1500);
     var hot = [].slice.call(document.querySelectorAll('button.hot')).filter(vis);
-    await tap(hot[1] || hot[0], 600); await W(3200);
+    /* 꽃사발(E2C1) 자리: 클로즈업 액자(#clueFrame, 2.8초)가 뜨는 단서 */
+    var flower = hot.filter(function (b) { return b.dataset.spot === 'flower'; })[0];
+    await tap(flower || hot[0], 600); await W(3400);
 
     /* 3. 인장: 진실이 밝혀지고 신록에 인장 */
     tell(3);
@@ -88,6 +90,7 @@
     var inp = $('#tkText'); if (inp) { ring(inp); inp.focus(); await typeIn(inp, '꽃밭 이야기가 궁금해요'); await W(400);
       var f = $('#tkIn'); var sb = f && f.querySelector('button'); if (sb) await tap(sb, 400); else f.requestSubmit(); }
     await W(7000);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); try { parent.focus(); } catch (e) {}
     tell(5);
   }
   if (document.readyState === 'complete') run(); else addEventListener('load', run);
